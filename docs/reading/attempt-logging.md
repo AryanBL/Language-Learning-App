@@ -1,6 +1,6 @@
 # Reading attempt logging
 
-The bank generation pipeline keeps one journal per candidate attempt in `READING_ATTEMPT_LOG_DIRECTORY`. The default is `artifacts/reading-attempts` relative to the application process. The journal starts before configuration resolution or inference. A UUID identifies the attempt independently of its database module IDs. A regenerated candidate receives a new UUID and records its parent and retry number. Scoped refinement records successive module revisions in the same journal.
+The bank generation pipeline keeps one journal per candidate attempt in `READING_ATTEMPT_LOG_DIRECTORY`. The default is `artifacts/reading-attempts` relative to the application process. The journal starts before configuration resolution or inference. A UUID identifies the attempt independently of its database module IDs. A regenerated candidate receives a new UUID, a fresh session ID and reset operation, HTTP, deadline and stage-attempt budgets, and records its parent and retry number. Scoped refinement records successive module revisions in the same journal and session.
 
 ```text
 artifacts/reading-attempts/

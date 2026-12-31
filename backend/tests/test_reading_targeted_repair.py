@@ -134,8 +134,10 @@ class RepairScenario(Content):
             finding(response, "reference", [self.target], "The original target is ambiguous.")
         elif self.mode == "reference_option":
             option = next(o for o in unit["option_evaluations"] if o["option"] == "b")
-            option["distractor_check"]["semantic"] = False
-            option["explanation"] = "The cabinet cannot fill the intended semantic role."
+            option.update(
+                support="supported", defensible=True, ambiguous=True,
+                explanation="The cabinet can also fill the intended semantic role.",
+            )
         elif self.mode == "synthesis":
             unit["synthesis"]["requires_combination"] = False
             unit["synthesis"]["explanation"] = "One paragraph can answer this alone."

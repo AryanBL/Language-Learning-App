@@ -1,12 +1,15 @@
 """Offline regression coverage for preferred and reduced Reading allocations."""
 
+import psycopg
 import pytest
+from psycopg.rows import dict_row
 from test_reading_attempt_logging import Content, journal_events, read_journal, root
 from test_reading_reviewer_refinement import RecordingBank
 
 from app.assessment.reading import bank, preflight
 from app.assessment.reading.fixtures import blind_draft
 from app.assessment.text_ai.configuration import ProviderError
+from app.migrate import migrate
 
 
 class CompactContent(Content):
@@ -136,10 +139,47 @@ def test_empty_revision_stops_instead_of_repeating_the_same_deficit():
     assert row["deficits"]["question_shortfall"] > 0
 
 
-def test_tight_budget_still_allows_authoring_and_blind_review(monkeypatch):
+@pytest.mark.parametrize("bypass", [False, True])
+def test_tight_budget_allows_authoring_with_or_without_blind_review(monkeypatch, bypass):
     monkeypatch.setenv("READING_MAX_CALLS_PER_MODULE", "6")
+    monkeypatch.setenv("READING_BYPASS_BLIND_REVIEW", str(bypass))
     content, store = CompactContent("B2", 8, "qualified"), RecordingBank()
     result = bank.generate(store, "en", "B2", content, fixture=True)
     assert result.module_id, result.reasons
-    assert content.calls == ["passage", *preflight.STAGES, "questions", "review"]
+    expected_calls = ["passage", *preflight.STAGES, "questions"]
+    if not bypass:
+        expected_calls.append("review")
+    assert content.calls == expected_calls
+    stages = store.rows[result.module_id]["provenance"]["stages"]
+    assert (stages.get("blind_review") == "bypassed") is bypass
     assert len(store.accepted[0]["scoring_units"]) == 8
+
+
+def test_interrupted_candidate_keeps_its_blind_review_setting(database, monkeypatch):
+    class Interrupted(BaseException):
+        pass
+
+    def interrupt(_assembly):
+        raise Interrupted
+
+    content = CompactContent("B2", 8, "qualified")
+    migrate(database)
+    with psycopg.connect(database, autocommit=True, row_factory=dict_row) as db:
+        with monkeypatch.context() as settings:
+            settings.setenv("READING_BYPASS_BLIND_REVIEW", "true")
+            settings.setattr(bank, "_bypass_blind_review", interrupt)
+            with pytest.raises(Interrupted):
+                bank.generate(db, "en", "B2", content, fixture=True)
+
+        monkeypatch.setenv("READING_BYPASS_BLIND_REVIEW", "false")
+        bank.get_settings.cache_clear()
+        module_id = str(db.execute("SELECT id FROM reading_modules").fetchone()["id"])
+        calls_before_resume = list(content.calls)
+        result = bank.resume_review(db, module_id, content)
+        assert result.module_id == module_id, result.reasons
+        row = db.execute("SELECT status, provenance FROM reading_modules").fetchone()
+
+    assert row["status"] == "accepted"
+    assert row["provenance"]["stages"]["blind_review"] == "bypassed"
+    assert "review" not in calls_before_resume
+    assert content.calls == calls_before_resume

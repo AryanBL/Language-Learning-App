@@ -91,6 +91,32 @@ def test_agreement_and_high_confidence_cannot_approve_an_unsupported_selection(a
         bank.validate_review(assembly.candidate, review)
 
 
+def test_reviewer_quality_metadata_is_reconciled_without_rejecting_the_item(assessment):
+    assembly, response = assessment
+    response["findings"].append({
+        "dimension": "cefr", "severity": "major", "affected": ["q-a-5"],
+        "reason": "The wording is slightly easier than the assigned band.",
+        "distractor_check": {"ruled_out": True},
+    })
+    option = response["units"][4]["option_evaluations"][1]
+    option["distractor_check"]["plausible"] = False
+    option["distractor_check"].pop("difficulty_appropriate")
+    review = canonical(assembly, response)
+    warnings = []
+    bank.validate_review(assembly.candidate, review, warnings=warnings)
+    assert review.quality.cefr_plausible is False
+    assert review.findings[0].severity == "advisory"
+    assert {"review_cefr", "review_distractor_quality"} <= set(warnings)
+
+
+def test_invalid_optional_extract_does_not_invalidate_the_independent_answer(assessment):
+    assembly, response = assessment
+    response["units"][0]["equivalent_answers"] = ["a phrase absent from the source"]
+    review = canonical(assembly, response)
+    assert review.units[0].equivalent_answers == []
+    bank.validate_review(assembly.candidate, review)
+
+
 @pytest.mark.parametrize("single_citation", [True, False])
 def test_synthesis_requires_combination_even_with_two_valid_citations(assessment, single_citation):
     assembly, response = assessment

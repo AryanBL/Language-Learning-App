@@ -174,8 +174,8 @@ def test_260_modern_profile_all_flags():
     assert profile.preserve_candidate_on_review_failure
     assert profile.difficulty_requires_finding
     assert profile.max_review_attempts == 3
-    assert profile.max_refinements == 3
-    assert profile.max_stalled_refinements == 2
+    assert profile.max_refinements == 6
+    assert profile.max_stalled_refinements == 4
     with pytest.raises(ReadingError, match="unsupported_reading_skill_version"):
         for_skill("2.5.0")
 
@@ -932,7 +932,7 @@ def test_recovery_attempts_bounded():
     """Recovery attempts terminate within max_review_attempts."""
     profile = for_skill("2.6.0")
     assert profile.max_review_attempts == 3
-    assert profile.max_refinements == 3
+    assert profile.max_refinements == 6
 
 
 # ---------------------------------------------------------------------------

@@ -36,8 +36,8 @@ MODERN = ValidationProfile(
     preserve_candidate_on_review_failure=True,
     difficulty_requires_finding=True,
     max_review_attempts=3,
-    max_refinements=3,
-    max_stalled_refinements=2,
+    max_refinements=6,
+    max_stalled_refinements=4,
 )
 
 def for_skill(skill_version: str | None) -> ValidationProfile:

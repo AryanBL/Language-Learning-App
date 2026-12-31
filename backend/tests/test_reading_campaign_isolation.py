@@ -258,3 +258,44 @@ def test_length_repairs_do_not_consume_candidate_attempts(monkeypatch):
     for row in store.rows.values():
         assert row["status"] == "rejected"
         assert row["provenance"]["stages"]["passage_length_check"] == "failed"
+
+
+def test_candidate_retry_starts_a_fresh_session_and_budget(monkeypatch):
+    monkeypatch.setenv("READING_CANDIDATE_ATTEMPTS", "2")
+    monkeypatch.setenv("READING_LENGTH_REPAIRS", "2")
+    monkeypatch.setenv("READING_MAX_CALLS_PER_MODULE", "6")
+    store = CampaignBank()
+    passages = 0
+
+    def underlength_first(segment, value):
+        nonlocal passages
+        if segment == "passage":
+            passages += 1
+        if passages == 1 and segment in {"passage", "length_repair"}:
+            rows = (
+                value["passages"][0]["paragraphs"]
+                if segment == "passage" else value["replacements"]
+            )
+            for row in rows:
+                row["text"] = "Very short."
+        return value
+
+    result = bank.generate(
+        store, "en", "B2", Content(underlength_first), fixture=True,
+    )
+    assert result.module_id, result.reasons
+    rows = sorted(store.rows.values(), key=lambda row: row["provenance"]["retry_count"])
+    assert len(rows) == 2
+    first, second = (row["provenance"] for row in rows)
+    assert first["session_id"] != second["session_id"]
+    assert 0 < first["content_operations"] == first["request_budget_used"] < 6
+    assert second["content_operations"] == second["request_budget_used"] == 6
+    assert second["budgets"]["operations"] == 6
+    journals = {
+        metadata["session_id"]: metadata for _, metadata in read_journal(root())
+    }
+    assert set(journals) == {first["session_id"], second["session_id"]}
+    assert (
+        journals[second["session_id"]]["parent_attempt_id"]
+        == journals[first["session_id"]]["attempt_id"]
+    )

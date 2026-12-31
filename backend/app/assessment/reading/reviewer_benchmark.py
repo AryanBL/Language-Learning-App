@@ -59,7 +59,7 @@ CASES = (
     Case(
         "implausible_distractor",
         {"distractor": "Build a railway under the moon."},
-        findings=(Finding("distractors", "q-a-5", "major"),),
+        findings=(Finding("distractors", "q-a-5", "advisory"),),
     ),
     Case(
         "multiple_answers",

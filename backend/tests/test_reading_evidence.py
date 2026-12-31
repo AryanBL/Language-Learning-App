@@ -134,6 +134,24 @@ def test_two_occurrences_cannot_be_chosen_without_context():
     assert "longer unique exact context" in error.value.defects[0].expected
 
 
+@pytest.mark.parametrize(("citation", "sentence_ids"), [
+    ({"sentence_id": "a1", "context": "The ferry left. The market opened."}, []),
+    ({"sentence_id": "a2"}, ["a1", "a2"]),
+])
+def test_review_recovers_exact_excerpt_using_frozen_citations(citation, sentence_ids):
+    text = "The ferry left. The market opened."
+    passage = PassageRefs({"id": "p"}, {"a": {"id": "a", "text": text}},
+                          sentences=sentence_index({"a": text}))
+    evidence = TextEvidence(
+        anchors=[{"paragraph": "a", "text": "The ferry left.", **citation}],
+        sentence_ids=sentence_ids,
+    )
+    result = _evidence(evidence, passage, "test", "q-a-3", stage="review_response_evidence")
+    assert result["anchors"][0]["text"] == "The ferry left."
+    with pytest.raises(DraftFailure, match="excerpt_not_found"):
+        _evidence(evidence, passage, "test", "q-a-3")
+
+
 @pytest.mark.parametrize(("evidence", "code", "classification", "reason"), [
     ({"sentence_ids": ["a9"]}, "invalid_reference", "missing_sentence_identifier", None),
     ({"anchors": [{"paragraph": "c", "text": "The ferry left."}]},

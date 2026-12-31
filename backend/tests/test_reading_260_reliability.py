@@ -699,7 +699,9 @@ def test_benchmark_blind_contract_and_measurement():
     assert runs["wrong_key"]["runs"][0]["answer_agreement"]["value"] == 0.9
     assert runs["wrong_key"]["runs"][0]["accepted"] is False
     assert runs["advisory"]["runs"][0]["findings"]["false_negative"] == 1
-    assert runs["implausible_distractor"]["runs"][0]["false_acceptance"]["value"] == 1
+    assert runs["implausible_distractor"]["runs"][0]["decision"] == "correct_acceptance"
+    assert runs["implausible_distractor"]["runs"][0]["findings"]["false_negative"] == 1
+    assert runs["multiple_answers"]["runs"][0]["false_acceptance"]["value"] == 1
     assert len(seen) == 2 * (len(reviewer_benchmark.CASES) - 1)
 
 
@@ -760,11 +762,12 @@ def test_benchmark_counts_correct_and_false_findings():
         return value, {}
 
     clean, defective = [r["runs"][0] for r in reviewer_benchmark.run(reviewer, examples)]
-    assert clean["false_rejection"]["value"] == 1
+    assert clean["false_rejection"]["value"] == 0
     assert clean["findings"] == {"true_positive": 0, "false_positive": 1, "false_negative": 0}
     assert defective["precision"]["value"] == defective["recall"]["value"] == 1
     assert defective["f1"]["value"] == defective["severity_accuracy"]["value"] == 1
     assert defective["mechanical_actionability"]["value"] == 1
+    assert defective["accepted"] is True
 
 
 def test_frozen_prose_is_immutable_even_for_a_group_scope():

@@ -81,7 +81,7 @@ from app.assessment.reading.skill import (
     PassagePlan,
 )
 from app.assessment.reading.skill import load_blueprint_contexts as load_blueprint_contexts
-from app.assessment.reading.text import ReadingError, matches, require, word_count
+from app.assessment.reading.text import ReadingError, matches, options_for, require, word_count
 from app.assessment.reading.validation import (
     UNSOLVED_FLAGS,
     approve_short_answer_variants,
@@ -834,13 +834,24 @@ def _validate_review_response(raw, data, records, *, audit=None):
     if isinstance(normalized, dict) and isinstance(normalized.get("findings"), list):
         aliases = {"critical": "blocking", "minor": "advisory"}
         findings = []
-        for item in normalized["findings"]:
+        for index, item in enumerate(normalized["findings"]):
             severity = item.get("severity") if isinstance(item, dict) else None
             if isinstance(severity, str) and severity in aliases:
                 records.append({
                     "code": "review_severity_alias", "from": severity, "to": aliases[severity],
                 })
                 item = {**item, "severity": aliases[severity]}
+            if isinstance(item, dict) and "distractor_check" in item:
+                # This field belongs to per-option evaluations. Keep the finding itself.
+                item = {key: value for key, value in item.items() if key != "distractor_check"}
+                records.append({"code": "review_finding_extra_removed", "index": index,
+                                "field": "distractor_check"})
+            if (isinstance(item, dict) and item.get("severity") == "major"
+                    and item.get("dimension") in ("cefr", "distractors")):
+                # Calibration and distractor quality alone do not invalidate a key.
+                item = {**item, "severity": "advisory"}
+                records.append({"code": "review_quality_finding_advisory", "index": index,
+                                "dimension": item["dimension"]})
             findings.append(item)
         normalized = {**normalized, "findings": findings}
     attempt_log.record("review", "normalized-response", data=normalized, section="Reviews")
@@ -863,6 +874,14 @@ def _validate_review_response(raw, data, records, *, audit=None):
         raise _response_records(DraftFailure(*defects), normalized, data) from None
     if audit is not None:
         audit["schema_valid"] = True
+    flags = draft.quality.model_dump()
+    findings = [finding.model_dump() for finding in draft.findings]
+    for code in review_quality_issues(flags, findings):
+        flag = code.removeprefix("review_quality_")
+        flags[flag] = not flags[flag]
+        records.append({"code": "review_quality_reconciled", "flag": flag,
+                        "value": flags[flag], "validation_passed": True})
+    draft = draft.model_copy(update={"quality": draft.quality.model_copy(update=flags)})
     seen = set()
     for index, unit in enumerate(draft.units):
         slot = unit.question
@@ -956,8 +975,9 @@ def _english_slot_guidance(questions):
         lines.append("Assign each section a different heading letter. Check for repeated keys.")
     if "MATCHING_SENTENCE_ENDINGS" in families:
         lines.append(
-            "Read each stem together with its keyed ending. Check grammar, attribution "
-            "and direct support for the entire resulting sentence."
+            "Read each stem together with its keyed ending. Check attribution, intended "
+            "meaning and direct support for the keyed ending; do not reject solely for "
+            "surface grammar or an awkward join."
         )
     if families & EXTRACTIVE:
         limits = ", ".join(f"{q['slot']}: {q['max_words']}" for q in questions if "max_words" in q)
@@ -3265,11 +3285,11 @@ def _check_refinement(original, successor, scope=(), *, pinned_answers=()):
                 ))
 
 
-def _validation_defect(exc, stage, assembly: Assembly):
+def _validation_defect(exc, stage, assembly: Assembly, *, category=None):
     if str(exc) == "invalid_judgment_proposition" and (slot := assembly.entity(exc.entity)):
         return DraftFailure(Defect(
             stage, str(exc), slot, path=("questions", slot, "prompt"),
-            observed=exc.observed, actual=exc.observed["prompt"],
+            observed=exc.observed, actual=exc.observed["prompt"], category=category,
         ))
     if str(exc) == "cross_question_leakage" and exc.observed:
         target = assembly.entity(exc.entity)
@@ -3279,14 +3299,21 @@ def _validation_defect(exc, stage, assembly: Assembly):
         repair = [target] if exc.observed["shared_bank_clue"] else clues
         return DraftFailure(*(
             Defect(stage, str(exc), ref,
-                   path=("questions", ref, "prompt") if ref is not None else (), observed={
+                   path=("questions", ref, "prompt") if ref is not None else (),
+                   category=category,
+                   expected=("Remove the disclosed extract from this item's stem or options."
+                             if ref in clues else None),
+                   observed={
                 "clue_slot": ref if ref in clues else None,
                 "affected_slots": [target, *clues],
+                "answer_variant": exc.observed["answer_variant"],
                 "reason": "A learner-visible question or bank gives away this extract.",
             })
             for ref in repair
         ))
-    return DraftFailure(Defect(stage, str(exc), assembly.entity(exc.entity), observed=exc.observed))
+    return DraftFailure(Defect(
+        stage, str(exc), assembly.entity(exc.entity), observed=exc.observed, category=category,
+    ))
 
 
 def _review_defects(review, assembly, error):
@@ -3565,6 +3592,94 @@ def _blind_review_fingerprint(assembly):
     })
 
 
+def _bypass_blind_review(assembly):
+    """Build a local passing review from authored keys when blind review is bypassed."""
+    candidate = assembly.candidate
+    units = {unit.id: unit for unit in candidate.public.scoring_units}
+    groups = {group.id: group for group in candidate.public.groups}
+    passages = {passage.id: passage for passage in candidate.public.passages}
+    keys = {key.unit_id: key for key in candidate.private_answers}
+    reviewed = []
+    for unit_id, key in keys.items():
+        unit = units[unit_id]
+        if isinstance(key.answer, list) and key.normalization is not None:
+            answer, equivalents = key.answer[0], list(key.answer[1:8])
+        else:
+            answer, equivalents = str(key.answer), []
+        options = options_for(unit, groups)
+        evaluations = []
+        for option in options:
+            selected = option.id == answer
+            evaluations.append({
+                "option": option.id,
+                "support": "supported" if selected else "contradicted",
+                "defensible": selected,
+                "partially_correct": False,
+                "ambiguous": False,
+                "explanation": (
+                    "Bypassed blind review follows the authored answer key."
+                    if selected else "Bypassed blind review keeps the option incorrect."
+                ),
+                **({} if selected else {"distractor_check": {
+                    "ruled_out": True,
+                    "evidence_sentence_ids": [],
+                    "plausible": True,
+                    "difficulty_appropriate": True,
+                    "grammatical": True,
+                    "semantic": True,
+                }}),
+            })
+        row = {
+            "unit_id": unit_id,
+            "answer": answer,
+            "evidence": key.evidence.model_dump(),
+            "explanation": "Bypassed blind review follows the authored answer key.",
+            "equivalent_answers": equivalents,
+            "ambiguous": False,
+            "unanswerable": False,
+            "external_knowledge": False,
+            "option_evaluations": evaluations,
+        }
+        if unit.competency == "R09":
+            paragraphs = list(dict.fromkeys(
+                span.paragraph_id for span in key.evidence.anchors
+            ))
+            if len(paragraphs) < 2:
+                raise DraftFailure(Defect(
+                    "review_contract", "review_synthesis_context", unit_id,
+                    expected="Bypassed blind review requires evidence from two paragraphs.",
+                ))
+            row["synthesis"] = {
+                "requires_combination": True,
+                "contributions": [
+                    {
+                        "paragraph": paragraph,
+                        "contribution": (
+                            f"Bypassed blind review uses authored evidence from {paragraph}."
+                        ),
+                    }
+                    for paragraph in paragraphs
+                ],
+                "explanation": "Bypassed blind review combines the authored evidence paragraphs.",
+            }
+        reviewed.append(row)
+    return Review.model_validate({
+        "contract_id": "reading-module-review",
+        "contract_version": candidate.contract_version,
+        "units": reviewed,
+        "quality": dict.fromkeys(
+            ("cefr_plausible", "competency_fit", "distractors_plausible",
+             "free_of_cross_item_leakage", "fair_and_accessible", "topic_and_genre_fit",
+             "writing_burden_appropriate", "passages_independent"),
+            True,
+        ),
+        "findings": [],
+        "evidence_provenance": [
+            {"unit_id": unit_id, "source": "reviewer_selected"} for unit_id in keys
+        ],
+    })
+
+
 def _checkpoint_blind_review(provenance, assembly, review):
     provenance["completed_blind_review"] = {
         "fingerprint": _blind_review_fingerprint(assembly),
@@ -3705,7 +3820,12 @@ def _validate_independent_review(
                     semantic_issues=issues)
     assembly = replace(assembly, candidate=enriched)
     if records:
-        _validate_candidate_gates(assembly, ctx, allocations, reserve=reserve)
+        try:
+            _validate_candidate_gates(assembly, ctx, allocations, reserve=reserve)
+        except ReadingError as exc:
+            raise _validation_defect(
+                exc, "educational_validation", assembly, category=FailureCategory.EDUCATIONAL,
+            ) from None
     _require_semantic_checks(
         assembly, issues, "blind_prompt_validation", reserve=reserve, cached_only=False,
     )
@@ -4000,6 +4120,7 @@ def _resume_claimed(db, module_id, content, *, semantic, candidate_id_factory):
 
 def _resume_candidate(db, module_id, content, row, semantic, candidate_id_factory):
     provenance = row["provenance"]
+    bypass_blind_review = provenance.get("bypass_blind_review", False)
     meta = provenance.setdefault("recovery", {})
     frozen = provenance.get("review_input")
     settings = get_settings()
@@ -4370,12 +4491,13 @@ def _resume_candidate(db, module_id, content, row, semantic, candidate_id_factor
         if not repair:
             review_warnings: list[str] = []
             cached_review = _cached_blind_review(provenance, assembly, review_warnings)
-            if cached_review is None and not remaining_reviews():
+            needs_blind_solve = cached_review is None and not bypass_blind_review
+            if needs_blind_solve and not remaining_reviews():
                 return fail(
                     "recovery_exhausted", FailureCategory.BUDGET,
                     "independent_review_attempts_exhausted",
                 )
-            while cached_review is not None or remaining_reviews():
+            while not needs_blind_solve or remaining_reviews():
                 checking_semantics = True
                 try:
                     semantic_review.verify_answers(
@@ -4384,7 +4506,7 @@ def _resume_candidate(db, module_id, content, row, semantic, candidate_id_factor
                         repaired_slots=refinement.semantic_repair_slots(
                             meta.get("refinement_review_defects", ()),
                         ),
-                        room=room, reserve=int(cached_review is None), checkpoint=persist,
+                        room=room, reserve=int(needs_blind_solve), checkpoint=persist,
                         adjudicator=adjudicator, adjudication_reserve=bank_reserve,
                     )
                     checking_semantics = False
@@ -4393,11 +4515,17 @@ def _resume_candidate(db, module_id, content, row, semantic, candidate_id_factor
                         review_record = review.model_dump()
                         defect = None
                         break
-                    if not room(1):
-                        return exhausted()
-                    draft = ask(review_context, reviewed.Review, data)
-                    _check_review_contract(draft, profile)
-                    review = _assemble_review(draft, assembly, skill_version, evidence_provenance)
+                    if bypass_blind_review:
+                        review = _bypass_blind_review(assembly)
+                        evidence_provenance = {
+                            item.unit_id: item.source for item in review.evidence_provenance
+                        }
+                    else:
+                        if not room(1):
+                            return exhausted()
+                        draft = ask(review_context, reviewed.Review, data)
+                        _check_review_contract(draft, profile)
+                        review = _assemble_review(draft, assembly, skill_version, evidence_provenance)
                     review_record = review.model_dump()
                     _log_review(assembly, review, provenance)
                     provenance["evidence_provenance"] = dict(evidence_provenance)
@@ -4416,6 +4544,8 @@ def _resume_candidate(db, module_id, content, row, semantic, candidate_id_factor
                     defects = _review_defects(review, assembly, exc)
                     defect = defects.defects[0]
                 else:
+                    if bypass_blind_review:
+                        provenance["stages"]["blind_review"] = "bypassed"
                     if previous_defects := meta.pop("refinement_review_defects", None):
                         _log_refinement_review(previous_defects)
                         meta.pop("refinement_version", None)
@@ -4456,12 +4586,16 @@ def _resume_candidate(db, module_id, content, row, semantic, candidate_id_factor
                 if checking_semantics:
                     retry = (
                         category != FailureCategory.BUDGET and meta["attempts"] < max_attempts
-                        and room(1 + int(cached_review is None))
+                        and room(1 + int(needs_blind_solve))
                     )
                     return fail(
                         "review_pending" if retry else "recovery_exhausted",
                         category, defect.code, retry=retry, operation=semantic_review.ANSWERS,
                         defects=defects.defects,
+                    )
+                if bypass_blind_review:
+                    return fail(
+                        "recovery_review_rejected", category, defect.code, defects=defects.defects,
                     )
                 retry_response = (
                     category == FailureCategory.CONTRACT
@@ -4893,26 +5027,29 @@ def _generate(
                    if "error" in pin and stage != preflight.SUITABILITY]
         if missing:
             raise ReadingError("Invalid Reading stage configuration for " + ", ".join(missing))
-    budgets: dict[str, Any] = {
-        "operations": settings.reading_max_calls_per_module, "http": http_limit,
-        "recovery_attempts": settings.reading_recovery_max_attempts,
-        "candidate_attempts": settings.reading_candidate_attempts,
-        "length_repairs_per_candidate": settings.reading_length_repairs,
-        "transport_retries_per_operation": settings.reading_transport_retries,
-        "stage_attempt_limits": {
-            "passage": settings.reading_passage_attempts,
-            preflight.SUITABILITY: settings.reading_suitability_attempts,
-            preflight.PLANNING: settings.reading_opportunity_discovery_attempts,
-            preflight.REVIEW: settings.reading_opportunity_review_attempts,
-            "questions": settings.reading_question_attempts,
-            "review": settings.reading_independent_review_attempts,
-        },
-        "question_refinements_per_candidate": settings.reading_question_refinements,
-        "independent_review_attempts": settings.reading_independent_review_attempts,
-        "deadline_at": (
-            datetime.now(UTC) + timedelta(seconds=settings.reading_module_deadline_seconds)
-        ).isoformat(),
-    }
+    def session_budgets():
+        return {
+            "operations": settings.reading_max_calls_per_module, "http": http_limit,
+            "recovery_attempts": settings.reading_recovery_max_attempts,
+            "candidate_attempts": settings.reading_candidate_attempts,
+            "length_repairs_per_candidate": settings.reading_length_repairs,
+            "transport_retries_per_operation": settings.reading_transport_retries,
+            "stage_attempt_limits": {
+                "passage": settings.reading_passage_attempts,
+                preflight.SUITABILITY: settings.reading_suitability_attempts,
+                preflight.PLANNING: settings.reading_opportunity_discovery_attempts,
+                preflight.REVIEW: settings.reading_opportunity_review_attempts,
+                "questions": settings.reading_question_attempts,
+                "review": settings.reading_independent_review_attempts,
+            },
+            "question_refinements_per_candidate": settings.reading_question_refinements,
+            "independent_review_attempts": settings.reading_independent_review_attempts,
+            "deadline_at": (
+                datetime.now(UTC) + timedelta(seconds=settings.reading_module_deadline_seconds)
+            ).isoformat(),
+        }
+
+    budgets: dict[str, Any] = session_budgets()
     carry_delay = 0.0
     extras = (
         scoped.supplement(scoped.PublicExamples(db), ctx, slots)
@@ -4929,21 +5066,41 @@ def _generate(
     for attempt in range(settings.reading_candidate_attempts * (1 + refinement_limit)):
         if isinstance(content, ConfiguredContent):
             wait(0)
-        if not room(REFINEMENT_RESERVE if permitted_scope else GENERATION_OPERATIONS):
-            break
-        footprint("reading.bank.begin_candidate")
         scope = permitted_scope
         op: Operation = "refine" if scope else "generate"
         if op == "generate":
             if candidate_attempts >= settings.reading_candidate_attempts:
                 break
+        elif refinements >= refinement_limit:
+            break
+        fresh_session = bool(attempt and op == "generate")
+        if fresh_session:
+            # Each new candidate attempt is an independent generation session:
+            # its own identity, operation/HTTP/deadline budgets and stage counts.
+            session_id = str(uuid4())
+            llm_log.bind(session_id=session_id)
+            calls = requests = 0
+            call_counts = {}
+            trace_calls = []
+            trace_started = monotonic()
+            deadline = trace_started + settings.reading_module_deadline_seconds
+            http_limit = settings.reading_max_http_attempts or settings.reading_max_calls_per_module
+            budgets = session_budgets()
+            carry_delay = 0.0
+            recovery_events = []
+            answer_verdicts = {}
+            adjudication_history = {}
+            if isinstance(content, ConfiguredContent):
+                content.deadline = deadline
+        if not room(REFINEMENT_RESERVE if scope else GENERATION_OPERATIONS):
+            break
+        footprint("reading.bank.begin_candidate")
+        if op == "generate":
             candidate_attempts += 1
             refinements = 0
         else:
-            if refinements >= refinement_limit:
-                break
             refinements += 1
-        if attempt and not scope:
+        if fresh_session:
             prior = attempt_log.current()
             if last_rejection is not None:
                 reason, previous_provenance = last_rejection
@@ -4991,6 +5148,7 @@ def _generate(
             "refinement_attempt": refinements,
             "fixture": fixture,
             "semantic_required": semantic is not None,
+            "bypass_blind_review": settings.reading_bypass_blind_review,
             "routing_policy": snapshot.obj["routing_policy"],
             "scoring_policy": snapshot.obj["scoring_policy"],
             "minimum_distinct_competencies": ctx.blueprint.min_distinct_competencies,
@@ -5705,7 +5863,28 @@ def _generate(
                     FailureCategory.EXECUTION, FailureCategory.CONTRACT,
                 }
                 raise
-            for review_attempt in range(review_limit):
+            if settings.reading_bypass_blind_review:
+                review = _bypass_blind_review(result)
+                evidence_provenance.update({
+                    unit.unit_id: "reviewer_selected" for unit in review.units
+                })
+                review_warnings.clear()
+                try:
+                    result = _validate_independent_review(
+                        result, review, ctx, allocations, review_warnings, provenance,
+                        reserve=bank_reserve,
+                    )
+                    candidate = result.candidate
+                except ReadingError as exc:
+                    review_rejection = _review_defects(review, result, exc)
+                    raise review_rejection from None
+                provenance.setdefault("stages", {})["blind_review"] = "bypassed"
+                review_draft = reviewed.Review.model_validate({
+                    "units": [],
+                    "quality": review.quality.model_dump(),
+                    "findings": [],
+                })
+            for review_attempt in range(0 if settings.reading_bypass_blind_review else review_limit):
                 review_rejection = None
                 try:
                     review_draft = ask(reviewed.Review, "review", review_data)

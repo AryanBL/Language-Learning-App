@@ -148,8 +148,9 @@ class Settings(BaseSettings):
     reading_question_attempts: int = Field(default=3, ge=1)
     reading_length_repairs: int = Field(default=2, ge=0, le=2)
     reading_transport_retries: int = Field(default=2, ge=0, le=2)
-    reading_question_refinements: int = Field(default=3, ge=0, le=3)
+    reading_question_refinements: int = Field(default=6, ge=0, le=10)
     reading_independent_review_attempts: int = Field(default=3, ge=1, le=3)
+    reading_bypass_blind_review: bool = False
     reading_passage_model: str = ""
     reading_passage_repair_model: str = ""
     reading_questions_model: str = ""
@@ -215,7 +216,7 @@ class Settings(BaseSettings):
     reading_review_thinking: OptionalBool = None
     reading_review_reasoning_effort: str = ""
     reading_review_thinking_budget: OptionalInt = None
-    reading_review_max_completion_tokens: OptionalInt = 12000
+    reading_review_max_completion_tokens: OptionalInt = 24000
     reading_review_timeout_seconds: OptionalSeconds = None
     reading_review_deadline_seconds: OptionalSeconds = None
     reading_review_output_mode: OptionalOutputMode = None
@@ -244,8 +245,8 @@ class Settings(BaseSettings):
     # A module that spends a retry on passage, suitability and opportunity review
     # needs ten operations to reach its first blind review, and three more to
     # refine, re-check the answers and solve blindly again.
-    reading_max_calls_per_module: int = Field(default=24, ge=2)
-    reading_max_http_attempts: int | None = Field(default=36, ge=2)
+    reading_max_calls_per_module: int = Field(default=32, ge=2)
+    reading_max_http_attempts: int | None = Field(default=48, ge=2)
     reading_attempt_log_directory: str = "artifacts/reading-attempts"
     reading_provider_failure_threshold: int = Field(default=2, ge=1, le=10)
     reading_provider_cooldown_seconds: int = Field(default=60, ge=1, le=3600)

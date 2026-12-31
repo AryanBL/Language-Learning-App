@@ -28,6 +28,12 @@ from app.assessment.reading.text import ReadingError
 from app.assessment.reading.validation import validate_evidence
 
 
+def test_sentence_completion_review_relaxes_surface_grammar():
+    instructions = semantic_review.INSTRUCTIONS[semantic_review.ANSWERS]
+    assert "must be grammatical as written" not in instructions
+    assert "Do not reject an item solely for a grammar" in instructions
+
+
 def _proposal(id_):
     return SimpleNamespace(
         id=id_, concept="Fixture concept", reasoning="Fixture reasoning",

@@ -894,7 +894,7 @@ def validate_review(
             if result.answer is None:
                 raise ReadingError("review_missing_answer")
             require(matches(keys[result.unit_id], result.answer), "review_disagreement")
-    if issue := next(independent_review_issues(candidate, review), None):
+    if issue := next(independent_review_issues(candidate, review, warnings=warnings), None):
         raise issue
     if warnings is not None:
         warnings.extend(
@@ -910,7 +910,7 @@ def validate_review(
         _semantic_issue(issue, semantic_issues)
 
 
-def independent_review_issues(candidate, review):
+def independent_review_issues(candidate, review, *, warnings=None):
     """Translate independent claims into backend verdicts without consulting confidence."""
     units = {unit.id: unit for unit in candidate.public.scoring_units}
     keys = {key.unit_id: key for key in candidate.private_answers}
@@ -925,10 +925,14 @@ def independent_review_issues(candidate, review):
                 normalization(value, key.normalization)
                 for value in (result.answer, *result.equivalent_answers)
             }
-            if declared != verified:
+            unverified = declared - verified
+            extra = verified - declared
+            # Optional gap completions may fit the passage but require a separate
+            # check against the stem before they can be added to a frozen key.
+            if unverified or (extra and isinstance(units[result.unit_id], ShortAnswer)):
                 yield ReadingError("review_extract_variants", entity=result.unit_id, observed={
-                    "unverified_variants": sorted(declared - verified),
-                    "independently_supported_variants": sorted(verified - declared),
+                    "unverified_variants": sorted(unverified),
+                    "independently_supported_variants": sorted(extra),
                 })
         for option in result.option_evaluations:
             data = option.model_dump()
@@ -939,15 +943,22 @@ def independent_review_issues(candidate, review):
                     yield ReadingError("review_ambiguity", entity=result.unit_id, observed=data)
             elif option.defensible or option.ambiguous:
                 yield ReadingError("review_distractor", entity=result.unit_id, observed=data)
-            elif (check := option.distractor_check) is not None and (
-                not check.ruled_out or False in (
-                    check.plausible, check.difficulty_appropriate,
-                    check.grammatical, check.semantic,
-                )
-            ):
-                yield ReadingError("review_distractor", entity=result.unit_id, observed={
-                    **data, "evidence_identifiers": check.evidence_sentence_ids,
-                })
+            elif (check := option.distractor_check) is not None:
+                if not check.ruled_out:
+                    yield ReadingError("review_distractor", entity=result.unit_id, observed={
+                        **data, "evidence_identifiers": check.evidence_sentence_ids,
+                    })
+                elif (
+                    warnings is not None and "review_distractor_quality" not in warnings
+                    and units[result.unit_id].family not in {
+                        "TRUE_FALSE_NOT_GIVEN", "YES_NO_NOT_GIVEN",
+                    }
+                    and False in (
+                        check.plausible, check.difficulty_appropriate,
+                        check.grammatical, check.semantic,
+                    )
+                ):
+                    warnings.append("review_distractor_quality")
         if result.synthesis is not None and not result.synthesis.requires_combination:
             yield ReadingError("review_synthesis", entity=result.unit_id, observed={
                 "explanation": result.synthesis.explanation,

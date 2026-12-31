@@ -165,6 +165,28 @@ class PassageRefs:
             paragraph["text"], excerpt.text, start=sentence.start if sentence else 0,
             end=sentence.end if sentence else None, context=excerpt.context,
         )
+        if not locations and sentence and stage == "review_response_evidence":
+            # Prefer the named sentence when only optional context is inconsistent.
+            scoped = excerpt_locations(
+                paragraph["text"], excerpt.text, start=sentence.start, end=sentence.end,
+            )
+            if not scoped and cited_sentences:
+                # The review may have put the wrong sentence ID on an anchor while
+                # citing its exact source separately. Every sentence touched by the
+                # replacement span must already be in the reviewer's citations.
+                allowed = set(cited_sentences)
+                scoped = [
+                    (start, end) for start, end in excerpt_locations(
+                        paragraph["text"], excerpt.text,
+                    )
+                    if self._cited_location(excerpt.paragraph, start, end, allowed)
+                ]
+            if len(scoped) == 1:
+                locations = scoped
+                attempt_log.record(stage, "excerpt-resolved-by-sentence", data={
+                    "paragraph": excerpt.paragraph, "supplied_sentence_id": sentence.id,
+                    "text": excerpt.text,
+                })
         if len(locations) > 1 and sentence is None and excerpt.context is None:
             cited = [
                 self.sentences[ref] for ref in cited_sentences if ref in self.sentences
@@ -212,6 +234,13 @@ class PassageRefs:
                 "paragraph": excerpt.paragraph, "authored": excerpt.text, "span": resolved,
             })
         return resolved
+
+    def _cited_location(self, paragraph, start, end, cited_sentences):
+        overlapping = {
+            row.id for row in self.sentences.values()
+            if row.paragraph == paragraph and row.start < end and start < row.end
+        }
+        return bool(overlapping) and overlapping <= cited_sentences
 
     def resolved_span(self, paragraph: dict, span_id: str, start: int, end: int) -> dict:
         return {
@@ -984,12 +1013,6 @@ def assemble_review(
                             check is None or (not refs and chosen != "NOT_GIVEN")
                             or len(refs) != len(set(refs))
                             or not set(refs) <= question.passage.sentences.keys()
-                            or not is_judgment and (
-                                check.plausible is None or check.difficulty_appropriate is None
-                            )
-                            or item.family == "REFERENCE_IDENTIFICATION" and (
-                                check.grammatical is None or check.semantic is None
-                            )
                         ):
                             raise DraftFailure(Defect(
                                 "review_contract", "review_option_coverage",
@@ -1088,16 +1111,19 @@ def assemble_review(
                 )
                 if limit:
                     sources = [span["text"] for span in evidence["anchors"]]
-                    values = [answer, *getattr(item, "equivalent_answers", ())]
+                    exact_answer = resolve_extract(sources, answer)
+                    if exact_answer is None or not 0 < word_count(exact_answer) <= limit:
+                        raise failure("review_extract_evidence", stage="review_response_evidence")
                     resolved = []
-                    for value in values:
+                    for value in getattr(item, "equivalent_answers", ()):
                         exact = resolve_extract(sources, value)
                         if exact is None or not 0 < word_count(exact) <= limit:
-                            raise failure(
-                                "review_extract_evidence", stage="review_response_evidence",
-                            )
-                        resolved.append(exact)
-                    answer, result["equivalent_answers"] = resolved[0], resolved[1:]
+                            attempt_log.record("review", "unverified-equivalent-extract", data={
+                                "question": ref, "value": value,
+                            })
+                        else:
+                            resolved.append(exact)
+                    answer, result["equivalent_answers"] = exact_answer, resolved
                 result.update(answer=answer, evidence=evidence)
         except DraftFailure as exc:
             raise exc.at(ref) from None

@@ -1492,8 +1492,9 @@ FAMILY_ANSWERS = {
     "MATCHING_INFORMATION": "One existing lower-case paragraph ref per member. Reuse is allowed.",
     "MATCHING_FEATURES": "One keyed person, group or feature label per member in a shared bank.",
     "MATCHING_SENTENCE_ENDINGS": (
-        "One keyed ending per stem in a shared bank. Check that the entire completed sentence "
-        "is grammatical and supported."
+        "One keyed ending per stem in a shared bank. Check that the keyed ending expresses "
+        "the intended meaning and is supported; do not reject solely for surface grammar or "
+        "an awkward grammatical join."
     ),
     "REFERENCE_IDENTIFICATION": (
         "Use null answer. Supply the reference kind, exact target and exact, complete antecedent "
@@ -1758,8 +1759,9 @@ def instruction(stage):
             "on a repair, return only target_competencies and leave retained_records "
             "unchanged. Classify each as strong when clear defensible opportunities exist, "
             "moderate when careful construction is needed, or unsuitable when evidence or "
-            "content is insufficient. Cite only relevant existing sentence IDs, up to all "
-            "distinct sentences in the passage. "
+            "content is insufficient. Keep workable but borderline leads as moderate when "
+            "ordinary item writing could make them usable. Cite relevant existing sentence IDs, "
+            "up to all distinct sentences in the passage. "
             "Supply up to 20 concepts (800 characters each) and a justification of up to 1200 "
             "characters. These are maximums; prefer a few specific concepts and a brief reason. "
             "List only genuinely promising families from the contract. For grouped families "
@@ -1785,7 +1787,9 @@ def instruction(stage):
     if stage == PLANNING:
         return (
             "Read the entire frozen passage. Use suitability findings as leads and challenge "
-            "them with the text. Return at most candidate_limit new opportunities total, counting "
+            "them with the text. Include workable opportunities even if their difficulty is "
+            "approximate or the final wording still needs polishing. Return at most "
+            "candidate_limit new opportunities total, counting "
             "every revised and grouped member separately. Use the assessment contract to meet the "
             "scoring-unit count, coverage, difficulty and format limits. "
             "Without allocation_feedback, propose at least two candidates at every difficulty "
@@ -1814,8 +1818,10 @@ def instruction(stage):
         "Independently evaluate every requested opportunity against the complete frozen passage. "
         "Determine the defensible reading before checking the proposal's citations. Check the "
         "family, competency, reasoning and difficulty. For approved candidates use strong or "
-        "adequate quality and null rejection_code. Reject genuinely unsupported, ambiguous, "
-        "misclassified or unsuitable concepts with the closest code and an actionable reason. "
+        "adequate quality and null rejection_code. Accept adequate concepts with a unique, "
+        "grounded answer when concerns are limited to wording, adjacent difficulty bands or "
+        "alternatives that can be improved during authoring. Reject material errors in support, "
+        "uniqueness, required competency or family with an actionable reason. "
         "Settle any trimming or correction of an answer or reference in reason, then write that "
         "final value in answer or reference. "
         + family_contract

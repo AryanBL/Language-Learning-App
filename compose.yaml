@@ -40,15 +40,16 @@ services:
       READING_GENERATION_CONCURRENCY: ${READING_GENERATION_CONCURRENCY:-2}
       READING_STOCK_PER_BAND: ${READING_STOCK_PER_BAND:-3}
       # Allow targeted repairs and independent review within bounded budgets.
-      READING_MAX_CALLS_PER_MODULE: ${READING_MAX_CALLS_PER_MODULE:-24}
-      READING_MAX_HTTP_ATTEMPTS: ${READING_MAX_HTTP_ATTEMPTS:-36}
-      READING_QUESTION_REFINEMENTS: ${READING_QUESTION_REFINEMENTS:-3}
+      READING_MAX_CALLS_PER_MODULE: ${READING_MAX_CALLS_PER_MODULE:-32}
+      READING_MAX_HTTP_ATTEMPTS: ${READING_MAX_HTTP_ATTEMPTS:-48}
+      READING_QUESTION_REFINEMENTS: ${READING_QUESTION_REFINEMENTS:-6}
+      READING_BYPASS_BLIND_REVIEW: ${READING_BYPASS_BLIND_REVIEW:-false}
       READING_INDEPENDENT_REVIEW_ATTEMPTS: ${READING_INDEPENDENT_REVIEW_ATTEMPTS:-3}
       READING_MODULE_DEADLINE_SECONDS: ${READING_MODULE_DEADLINE_SECONDS:-900}
       # The full module review judges every option of every unit, so its reply is
       # the longest in the pipeline. Too small a cap truncates the JSON mid-object
       # and spends all three review attempts on an unparseable response.
-      READING_REVIEW_MAX_COMPLETION_TOKENS: ${READING_REVIEW_MAX_COMPLETION_TOKENS:-12000}
+      READING_REVIEW_MAX_COMPLETION_TOKENS: ${READING_REVIEW_MAX_COMPLETION_TOKENS:-24000}
     depends_on:
       db:
         condition: service_healthy
@@ -68,6 +69,7 @@ services:
       READING_ATTEMPT_LOG_DIRECTORY: /srv/reading-attempts
       DATABASE_URL: postgresql://language:language_dev_only@db:5432/language
       FRONTEND_ORIGIN: ${FRONTEND_ORIGIN:-http://localhost:3000}
+      READING_BYPASS_BLIND_REVIEW: ${READING_BYPASS_BLIND_REVIEW:-false}
       AUDIO_DIRECTORY: /srv/private-audio
       SMTP_HOST: mailpit
       SMTP_PORT: "1025"

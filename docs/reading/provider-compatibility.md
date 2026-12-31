@@ -16,7 +16,7 @@ The offline fixture route uses provider `fixture` and model `synthetic-v1` for a
 
 ## Active stage budgets
 
-The default completion allowances are 3,500 tokens for passage authoring or paragraph repair, 16,000 for suitability, 12,000 for discovery, 14,000 for opportunity review, 8,000 for question authoring, and 12,000 for final blind review. Provider-specific settings still apply. The schema defines maximum record counts and text lengths. Prompts ask for concise content within those limits. A provider interruption or truncated JSON can leave no parseable records to recover, so the worker uses its bounded response retry.
+The default completion allowances are 3,500 tokens for passage authoring or paragraph repair, 16,000 for suitability, 12,000 for discovery, 14,000 for opportunity review, 8,000 for question authoring, and 24,000 for final blind review. Provider-specific settings still apply. The schema defines maximum record counts and text lengths. Prompts ask for concise content within those limits. A provider interruption or truncated JSON can leave no parseable records to recover, so the worker uses its bounded response retry.
 
 Each of the six stages has an independent setting for up to three attempts including the initial
 call. The settings are `READING_PASSAGE_ATTEMPTS`, `READING_SUITABILITY_ATTEMPTS`,

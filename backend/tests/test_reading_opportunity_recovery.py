@@ -346,7 +346,8 @@ def test_choice_answer_mismatch_repairs_the_original_opportunity(outcome, monkey
         ]
     else:
         assert result.reasons == (
-            "opportunity_answer_changed", "opportunity_answer_changed", "refinement_unchanged",
+            "opportunity_answer_changed", "opportunity_answer_changed",
+            "refinement_unchanged", "refinement_unchanged",
         )
         assert not result.module_id and "review" not in content.calls
 

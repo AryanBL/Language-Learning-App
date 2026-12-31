@@ -171,6 +171,24 @@ class ReadingSkillContext:
                 compiled.extend(f"{family}: {rules[family]}" for family in sorted(set(families)))
             else:
                 compiled.append(fragment.content)
+        if self.operation == "review":
+            # Runtime review guidance applies to both new and already pinned attempts.
+            compiled.append(
+                "Apply this grading policy to the review above. Keep the independent solve, "
+                "unique answer and passage evidence requirements. Treat awkward wording, "
+                "approximate CEFR estimates and weak alternatives as advisory when scoring "
+                "and the intended reading operation are sound. Shared-bank options may be "
+                "easy to rule out for members they were not written for. Ordinary elimination "
+                "under a reuse rule does not establish leakage; identify the clue that gives "
+                "away another answer. For fixed judgment labels, assess only the relation "
+                "between the proposition and the passage.\n"
+                "Use sentence IDs for full sentences. For a shorter excerpt, use exact text "
+                "inside its cited sentence and add context only to distinguish repetitions. "
+                "List equivalent extracts only if each appears as a contiguous source span "
+                "within the word cap. Put distractor_check only in option_evaluations. "
+                "On correction, return the whole review, with a unit for every slot and the "
+                "root quality and findings fields."
+            )
         return "\n\n".join(compiled)
 
 

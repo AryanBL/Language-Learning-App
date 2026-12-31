@@ -322,7 +322,14 @@ def test_stale_individual_attempt_can_be_archived_to_start_with_current_blueprin
     assert archived.status_code == 200 and archived.json()["reading"]["state"] == "archived"
     assert start(client, profile) != attempt
 
-def test_new_attempt_runs_to_completion_with_only_c1_stock(configured_reading_site):
+@pytest.mark.parametrize("bypass", [False, True])
+def test_new_attempt_runs_to_completion_with_only_c1_stock(
+    configured_reading_site, monkeypatch, bypass,
+):
+    from app.config import get_settings
+
+    monkeypatch.setenv("READING_BYPASS_BLIND_REVIEW", str(bypass))
+    get_settings.cache_clear()
     client, db = configured_reading_site
     attempt = start(client, make_profile(client))
     attempt_path = f"/api/attempts/{attempt}"
@@ -339,12 +346,16 @@ def test_new_attempt_runs_to_completion_with_only_c1_stock(configured_reading_si
     module = db.execute(
         "SELECT * FROM reading_modules WHERE id=%s", (generated["module_id"],)
     ).fetchone()
+    assert (module["provenance"]["stages"].get("blind_review") == "bypassed") is bypass
+    calls = module["provenance"]["calls"]
+    assert any(call["segment"] == "review" for call in calls) is not bypass
 
     ready = client.post(phases, json={"stage": 1}).json()["reading"]
     assert (ready["passage_count"], ready["duration_seconds"]) == (1, 900)
     body = dict(delivery_id=ready["delivery_id"], confirmed=True)
     view = client.post(delivery + "/start", json=body).json()["reading"]
     assert len(view["module"]["passages"]) == 1
+    assert all("answer" not in unit for unit in view["module"]["scoring_units"])
     draft = dict(delivery_id=ready["delivery_id"], request_id=str(uuid4()),
                  base_revision=0, changes=answers(module))
     assert client.patch(delivery + "/draft", json=draft).json()["revision"] == 1

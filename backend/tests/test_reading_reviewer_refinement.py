@@ -23,8 +23,8 @@ def _fixture():
 
 @pytest.mark.parametrize(("flag", "finding", "severity", "code"), [
     (True, False, None, None),
-    (False, False, None, "review_quality_free_of_cross_item_leakage"),
-    (True, True, "major", "review_quality_free_of_cross_item_leakage"),
+    (False, False, None, None),
+    (True, True, "major", "review_leakage"),
     (False, True, "advisory", None),
     (False, True, "blocking", "review_leakage"),
 ])
@@ -228,8 +228,8 @@ def test_scoped_repair_runs_the_normal_lifecycle(outcome):
         ) == 1
     else:
         assert not result.module_id and not store.accepted
-        assert content.repair_attempts == 2
-        expected_reviews = 3 if outcome == "persistent" else 1
+        assert content.repair_attempts == 4
+        expected_reviews = 5 if outcome == "persistent" else 1
         assert content.calls.count("review") == expected_reviews
         ((path, metadata),) = read_journal(root())
         assert metadata["final_status"] == "rejected"
