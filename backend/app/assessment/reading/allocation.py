@@ -38,9 +38,11 @@ def validate_revision(bp, allocations):
     require(len(allocations) == 1, "allocation")
     (plan,) = allocations
     (spec,) = bp.specs
+    size = len(plan.families)
     require(
         plan.genre in spec.genre_purposes
         and plan.topic in spec.allowed_topics
+        and bp.scoring_unit_bounds.includes(size)
         and {
             len(column)
             for column in (
@@ -51,7 +53,7 @@ def validate_revision(bp, allocations):
                 plan.task_ids,
             )
         }
-        == {spec.scoring_units_per_passage}
+        == {size}
         and len(set(plan.opportunity_ids)) == len(plan.opportunity_ids)
         and spec.accepts_difficulties(plan.difficulties)
         and family_mix(plan.families, bp)
@@ -121,9 +123,15 @@ def _conflict(left, right):
 
 def select_opportunities(
     bp, metadata, pool, *, fixed=(), excluded=(), admissible=None, feedback=None,
+    target_count=None, allow_smaller=False,
 ):
     """Maximize independent quality over legal task packages within a bounded search."""
     (spec,) = bp.specs
+    target = spec.scoring_units_per_passage if target_count is None else target_count
+    size_bounds = bp.scoring_unit_bounds
+    require(size_bounds.includes(target), "allocation")
+    minimum = size_bounds.min if allow_smaller else target
+    units = target
     fixed = tuple(fixed)
     items = {a.proposal.id: a for a in pool}
     items.update({a.proposal.id: a for a, _ in fixed})
@@ -142,7 +150,6 @@ def select_opportunities(
         and not any(clashes(a, b) for a, _ in p for b, _ in fixed)
     ]
     bounds = spec.difficulty_ranges
-    units = spec.scoring_units_per_passage
     caps = {"MULTIPLE_CHOICE": bp.max_multiple_choice_units}
     options = [
         (package, Counter(item.proposal.difficulty for item, _ in package),
@@ -235,18 +242,22 @@ def select_opportunities(
 
     fixed_bands = Counter(item.proposal.difficulty for item, _ in fixed)
     fixed_families = Counter(family for _, family in fixed)
-    if (all(band in bounds and n <= bounds[band].max for band, n in fixed_bands.items())
+    if (len(fixed) <= target
+            and all(band in bounds and n <= bounds[band].max for band, n in fixed_bands.items())
             and fixed_families["MULTIPLE_CHOICE"] <= bp.max_multiple_choice_units
             and sum(fixed_families[f] for f in EXTRACTIVE) <= bp.extractive_units.max
             and not any(clashes(a, b) for i, (a, _) in enumerate(fixed) for b, _ in fixed[:i])):
-        search(
-            fixed, options, fixed_bands, fixed_families,
-            {item.proposal.competency for item, _ in fixed},
-            sum(item.score_for(family) for item, family in fixed),
-        )
+        fixed_competencies = {item.proposal.competency for item, _ in fixed}
+        fixed_score = sum(item.score_for(family) for item, family in fixed)
+        for units in range(target, max(minimum, len(fixed)) - 1, -1):
+            search(fixed, options, fixed_bands, fixed_families, fixed_competencies, fixed_score)
+            if best is not None or visited >= MAX_SEARCH_NODES:
+                break
     if best is None:
         if feedback is not None:
-            feedback.update(_allocation_deficits(bp, spec, packages, fixed, conflicts, pool))
+            feedback.update(
+                _allocation_deficits(bp, spec, packages, fixed, conflicts, pool, target),
+            )
             feedback["allocation_search_exhausted"] = visited >= MAX_SEARCH_NODES
         raise ReadingError(
             "allocation_search_limit" if visited >= MAX_SEARCH_NODES else "no_feasible_allocation"
@@ -257,9 +268,8 @@ def select_opportunities(
 
 
 
-def _allocation_deficits(bp, spec, packages, fixed, conflicts, pool):
+def _allocation_deficits(bp, spec, packages, fixed, conflicts, pool, units):
     """Describe a jointly selectable partial allocation under the actual upper limits."""
-    units = spec.scoring_units_per_passage
     caps = dict.fromkeys(spec.allowed_families, units)
     caps["MULTIPLE_CHOICE"] = bp.max_multiple_choice_units
     minimum = Counter({band: r.min for band, r in spec.difficulty_ranges.items()})

@@ -60,6 +60,12 @@ def _edit_rule(record, question):
     field = record["path"][2:]
     observed = record.get("observed")
     reference = question["family"] == "REFERENCE_IDENTIFICATION"
+    if code == "judgment_proposition_changed":
+        return "restore_judgment_proposition", [["prompt"], ["judgment"], ["justification"]]
+    if code == "judgment_key_changed":
+        return "correct_answer_and_evidence", [["judgment"], ["justification"]]
+    if code == "judgment_opportunity_unresolved":
+        return "replace_opportunity", None
     if code == "invalid_judgment_proposition":
         return "rewrite_judgment_proposition", [["prompt"]]
     if code == "opportunity_answer_changed" and record["stage"] == "answer_semantics":
@@ -107,7 +113,10 @@ def _edit_rule(record, question):
         evidence = ["judgment", "evidence"] if "judgment" in question else ["evidence"]
         return "correct_evidence", [evidence]
     if code == "review_disagreement":
-        fields = [["judgment"]] if "judgment" in question else [["answer"], ["evidence"]]
+        fields = (
+            [["judgment"], ["justification"]] if "judgment" in question
+            else [["answer"], ["evidence"]]
+        )
         return "correct_answer_and_evidence", fields
     if code == "review_synthesis" or code == "synthesis_span":
         return "reconstruct_synthesis", None

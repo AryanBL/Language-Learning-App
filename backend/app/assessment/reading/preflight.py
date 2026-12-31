@@ -20,7 +20,16 @@ from .draft_contracts import DraftReference, Excerpt, Ref
 from .evidence import excerpt_locations, resolve_excerpt, spans_overlap
 from .sentences import FrozenPassageIndex
 from .skill import COMPATIBLE
-from .text import judgment_label, normal, resolve_extract, word_count
+from .text import (
+    JudgmentRelation,
+    judgment_key,
+    judgment_label,
+    judgment_wording,
+    normal,
+    resolve_extract,
+    word_count,
+)
+from .validation import judgment_proposition
 
 SUITABILITY = "passage_suitability"
 PLANNING = "question_feasibility"
@@ -507,6 +516,7 @@ class Opportunity(Contract):
     explanation: ExplanationText
     feasibility: Literal["promising", "uncertain"]
     task_id: Ref | None = None
+    judgment_proposition: ConceptText | None = None
 
 
 class FeasibilityResponse(Contract):
@@ -527,6 +537,8 @@ class OpportunityVerdict(Contract):
     # Field order is the order the model writes: reasoning settles before the key.
     reason: ReviewText
     answer: ConceptText | None = None
+    judgment_relation: JudgmentRelation | None = None
+    searched_full_passage: StrictBool = False
     evidence_sentence_ids: EvidenceRefs = Field(default_factory=list)
     estimated_difficulty: Band
     quality: Literal["strong", "adequate", "rejected"]
@@ -574,6 +586,17 @@ class ApprovedOpportunity(Contract):
             or self.verdict.rejection_code is not None or self.verdict.quality == "rejected"
         ):
             raise ValueError("An approved opportunity requires a feasible verdict for its ID")
+        if self.proposal.judgment_proposition is not None and (
+            self.proposal.family not in JUDGMENT
+            or not judgment_proposition(self.proposal.judgment_proposition)
+            or (relation := self.verdict.judgment_relation) is None
+            or self.verdict.answer != judgment_key(self.proposal.family, relation)
+            or (relation == "unstated" and (
+                self.verdict.evidence_sentence_ids or not self.verdict.searched_full_passage
+            ))
+            or (relation != "unstated" and not self.verdict.evidence_sentence_ids)
+        ):
+            raise ValueError("An approved judgment requires a grounded verdict for its proposition")
         return self
 
     @property
@@ -714,7 +737,16 @@ def partial_response(schema, payload):
 
 
 def _raw(item):
-    return item.model_dump() if isinstance(item, Contract) else item
+    if not isinstance(item, Contract):
+        return item
+    data = item.model_dump()
+    # Keep legacy opportunity records stable for cached verdicts and recovery.
+    if isinstance(item, Opportunity) and item.judgment_proposition is None:
+        data.pop("judgment_proposition")
+    if isinstance(item, OpportunityVerdict) and item.judgment_relation is None:
+        data.pop("judgment_relation")
+        data.pop("searched_full_passage")
+    return data
 
 
 def _task_for(defects):
@@ -848,6 +880,7 @@ def without_derived_context(raw):
 
 def qualified_proposals(
     response, index, spec, *, limit=INITIAL_OPPORTUNITIES, existing=(), retained=(),
+    require_judgment_proposition=False,
 ):
     response = verify_discovery(response, index, limit)
     raw = [_raw(item) for item in response.opportunities]
@@ -901,6 +934,16 @@ def qualified_proposals(
             item.task_id in reserved_tasks and item not in retained
         ):
             issue = "invalid_task_package", CORRECTIONS["invalid_task_package"]
+        elif item.family in JUDGMENT and (
+            item.judgment_proposition is not None or require_judgment_proposition
+        ) and not judgment_proposition(item.judgment_proposition or ""):
+            issue = "invalid_judgment_proposition", (
+                "Supply the exact standalone declarative statement in judgment_proposition."
+            )
+            field = "judgment_proposition"
+        elif item.family not in JUDGMENT and item.judgment_proposition is not None:
+            issue = "incompatible_task", "Use judgment_proposition only for judgment families."
+            field = "judgment_proposition"
         elif blank := next((name for name in ("concept", "reasoning", "explanation")
                             if not getattr(item, name).strip()), None):
             issue = "incomplete_opportunity", f"Supply a nonblank {blank}."
@@ -998,7 +1041,10 @@ def _prune_tasks(index, proposals, found, rejected, *, reserved=()):
 def blind_opportunities(proposals, index=None):
     rows = []
     for item in proposals.values():
-        row = item.model_dump(exclude={"feasibility", "explanation"})
+        excluded = {"feasibility", "explanation"}
+        if item.judgment_proposition is not None:
+            excluded.update({"concept", "reasoning"})
+        row = item.model_dump(exclude=excluded, exclude_none=True)
         if index is not None:
             row["reading_scope"] = reading_scope(index, item)
         rows.append(row)
@@ -1012,12 +1058,13 @@ def _substantiated_conflict(link, index, proposals):
         return False
     source = proposals[support.source]
     target_id = link.right if link.left == support.source else link.left
-    if not excerpt_locations(proposals[target_id].concept, support.target_text,
+    target = proposals[target_id]
+    if not excerpt_locations(target.judgment_proposition or target.concept, support.target_text,
                              whole_words=True):
         return False
     if link.reason == "answer_leakage":
         return support.sentence_id is None and bool(excerpt_locations(
-            source.concept, support.clue, whole_words=True,
+            source.judgment_proposition or source.concept, support.clue, whole_words=True,
         ))
     return (
         support.sentence_id in source.evidence_sentence_ids
@@ -1280,7 +1327,12 @@ def _canonical_verdict(item, verdict, index):
         answer = _opportunity_extract(verdict, index)
         return verdict.model_copy(update={"answer": answer})
     if item.family in JUDGMENT:
-        return verdict.model_copy(update={"answer": judgment_label(verdict.answer or "")})
+        relation = verdict.judgment_relation
+        answer = (
+            judgment_key(item.family, relation) if item.judgment_proposition and relation
+            else judgment_label(verdict.answer or "")
+        )
+        return verdict.model_copy(update={"answer": answer})
     return verdict
 
 
@@ -1319,7 +1371,16 @@ def _verdict_hard_issue(item, verdict, index, spec):
         return "incomplete_opportunity", "Provide a reasoned judgment."
     answer = verdict.answer
     if item.family in JUDGMENT:
-        answer = judgment_label(answer or "")
+        if item.judgment_proposition:
+            if not verdict.judgment_relation:
+                return "invalid_judgment_outcome", (
+                    "Classify the judgment_proposition as supported, contradicted, or unstated."
+                )
+            answer = judgment_key(item.family, verdict.judgment_relation)
+            if answer == "NOT_GIVEN" and not verdict.searched_full_passage:
+                return "invalid_judgment_outcome", "Check all paragraphs for both relations."
+        else:
+            answer = judgment_label(answer or "")
         labels = {"TRUE", "FALSE"} if item.family == "TRUE_FALSE_NOT_GIVEN" else {"YES", "NO"}
         if answer not in labels | {"NOT_GIVEN"}:
             expected_labels = ", ".join([*sorted(labels), "NOT_GIVEN"])
@@ -1375,7 +1436,7 @@ def _reference_case(item, index, relationship):
     )
     return adjudication.Case(
         replace(defect, stage=REVIEW, path=("verdicts", item.id, "reference")),
-        {"opportunity": item.model_dump(), "reference": relationship.model_dump(exclude={"slot"})},
+        {"opportunity": _raw(item), "reference": relationship.model_dump(exclude={"slot"})},
         tuple(relationship.context_sentence_ids),
         tuple(sorted({relationship.target.sentence_id, relationship.antecedent.sentence_id})),
     )
@@ -1398,7 +1459,7 @@ def _verdict_cases(item, verdict, index):
     cases = [
         adjudication.Case(
             _opportunity_defect(index, item, code, rule, verdict=verdict),
-            {"opportunity": item.model_dump(), "independent_verdict": verdict.model_dump()},
+            {"opportunity": _raw(item), "independent_verdict": _raw(verdict)},
             tuple(verdict.evidence_sentence_ids or item.evidence_sentence_ids),
         )
         for code, rule in rules.items()
@@ -1457,6 +1518,7 @@ def passage_requirements(bp, operations):
     (spec,) = bp.specs
     return {
         "scoring_units": bp.scoring_unit_count,
+        "minimum_scoring_units": bp.scoring_unit_bounds.min,
         "difficulty_ranges": {b: r.model_dump() for b, r in spec.difficulty_ranges.items()},
         "minimum_distinct_competencies": bp.min_distinct_competencies,
         "competencies": {
@@ -1488,6 +1550,7 @@ class Preparation:
     adjudicator: adjudication.Adjudicator | None = dataclass_field(
         default=None, compare=False, repr=False,
     )
+    allocation_fallback_reason: str | None = None
 
     @property
     def references(self):
@@ -1531,6 +1594,8 @@ class Preparation:
                 "competency": item.competency, "difficulty": item.difficulty,
                 "tested_concept": item.concept, "required_reasoning": item.reasoning,
                 "correct_answer": verdict.answer,
+                **({"judgment_proposition": item.judgment_proposition}
+                   if item.judgment_proposition is not None else {}),
                 "supporting_sentence_ids": verdict.evidence_sentence_ids,
                 "reading_scope": reading_scope(
                     self.index, item, evidence_ids=verdict.evidence_sentence_ids,
@@ -1607,6 +1672,7 @@ class Preparation:
         items = {item.proposal.id: item for item in self.pool}
         selected = {slot: items[id_] for slot, id_, _ in self.selected}
         cases = []
+        failures = []
         for question in draft.questions:
             if question.family not in JUDGMENT | {"MATCHING_INFORMATION"}:
                 continue
@@ -1614,6 +1680,17 @@ class Preparation:
             data = question.model_dump()
             answer = data.get("answer") or data["judgment"]["answer"]
             expected = item.verdict.answer
+            proposition = item.proposal.judgment_proposition
+            if proposition is not None and judgment_wording(question.prompt) != judgment_wording(
+                proposition,
+            ):
+                failures.append(Defect(
+                    "reference_resolution", "judgment_proposition_changed", question.slot,
+                    path=("questions", question.slot, "prompt"),
+                    observed={"prompt": question.prompt, "approved_proposition": proposition},
+                    expected="Use the reviewed proposition and key from the blueprint.",
+                ))
+                continue
             if answer != expected:
                 defect = Defect(
                     "opportunity_answer_binding", "opportunity_answer_changed", question.slot,
@@ -1625,17 +1702,56 @@ class Preparation:
                 )
                 cases.append(adjudication.Case(
                     defect,
-                    {"draft": data, "opportunity": item.proposal.model_dump(),
-                     "independent_verdict": item.verdict.model_dump()},
+                    {"draft": data, "opportunity": _raw(item.proposal),
+                     "independent_verdict": _raw(item.verdict)},
                     tuple(item.verdict.evidence_sentence_ids),
+                    judgment_binding=adjudication.JudgmentBinding(
+                        question.family, question.prompt, answer, expected,
+                    ) if question.family in JUDGMENT else None,
                 ))
         grants = self.adjudicator.approve(
             self.index, cases, reserve=reserve, cached_only=cached_only,
         ) if cases and self.adjudicator else set()
-        failures = [
-            replace(case.defect, stage="reference_resolution")
-            for case in cases if case.key not in grants
-        ]
+        for case in cases:
+            if case.key in grants:
+                continue
+            defect = replace(case.defect, stage="reference_resolution")
+            binding = case.judgment_binding
+            if binding is None:
+                failures.append(defect)
+                continue
+            if cached_only and self.adjudicator and not case.content["opportunity"].get(
+                "judgment_proposition",
+            ):
+                # Older pending candidates can still use an already saved grant on restore.
+                legacy = replace(case, judgment_binding=None)
+                if legacy.key in self.adjudicator.approve(
+                    self.index, [legacy], reserve=0, cached_only=True,
+                ):
+                    continue
+            review = (
+                self.adjudicator.judgment_result(self.index, case) if self.adjudicator else None
+            )
+            if review and binding.solved_key(review, self.index) == binding.approved_key:
+                failures.append(replace(
+                    defect, code="judgment_key_changed",
+                    observed={
+                        "answer": binding.authored_key,
+                        "approved_answer": binding.approved_key,
+                        "explanation": review.explanation,
+                        "evidence_identifiers": [c.sentence_id for c in review.evidence],
+                    },
+                    expected=(
+                        f"Keep the proposition and set the key to {binding.approved_key!r}. "
+                        "Use the corroborated evidence and update the justification."
+                    ),
+                ))
+            else:
+                failures.append(replace(
+                    defect, code="judgment_opportunity_unresolved",
+                    expected="Use a different reviewed opportunity for this slot.",
+                    category=FailureCategory.EDUCATIONAL,
+                ))
         if failures:
             raise DraftFailure(*failures)
 
@@ -1681,7 +1797,10 @@ def instruction(stage):
             "band that has a minimum in assessment_contract.difficulty_ranges, including the "
             "easiest and hardest, because review may discard one. "
             + family_contract
-            + "Omit task_id for standalone candidates. Keep the key out of the reviewer-visible "
+            + "For each judgment candidate put the exact learner-facing declarative statement "
+            "in judgment_proposition, with all negation, attribution and scope included. Use a "
+            "statement rather than a topic or a question. For other families omit this field. "
+            "Omit task_id for standalone candidates. Keep the key out of the reviewer-visible "
             "concept and reasoning. For an extract, first verify that the intended response can "
             "be copied as a single passage span within the word cap. Propose the shortest span "
             "that "
@@ -1705,7 +1824,14 @@ def instruction(stage):
         "Settle any trimming or correction of an answer or reference in reason, then write that "
         "final value in answer or reference. "
         + family_contract
-        + "Supply the independently solved key in answer for each matching or choice member. "
+        + "For a judgment, evaluate the exact judgment_proposition, including its polarity and "
+        "attribution. Return judgment_relation as supported if the full statement follows, "
+        "contradicted if the passage establishes an incompatible statement, or unstated if "
+        "neither follows. For example, evidence that a reply does not prove the plan wrong "
+        "contradicts 'The reply proves the plan wrong.' For unstated, search all paragraphs "
+        "for both relations and set searched_full_passage to true. Leave answer null for "
+        "judgments. The backend derives the label. Supply the independently solved key in "
+        "answer for each matching or choice member. "
         "Options are written later, so none are supplied: state the correct answer as option "
         "text in your own words, except MATCHING_INFORMATION uses the paragraph ref. Never "
         "leave answer null for an approved matching or choice member. "
@@ -1720,8 +1846,9 @@ def instruction(stage):
         "other families. Report at most one conflict per pair. For duplication name the exact "
         "duplicated fact or reading operation. For answer_leakage or answer_dependency include "
         "support with source (the revealing opportunity ID), target_text (an exact excerpt of "
-        "the affected opportunity's concept), and clue. For leakage the clue is exact prospective "
-        "learner-facing text from the source concept and sentence_id is null. For dependency the "
+        "the affected opportunity's judgment_proposition or concept), and clue. For leakage "
+        "the clue is exact learner-facing text from the source judgment_proposition or concept "
+        "and sentence_id is null. For dependency the "
         "clue is an exact premise from a cited sentence of the source opportunity, and sentence_id "
         "identifies that sentence. Explain how the clue reveals the answer or which indispensable "
         "premise is supplied by solving the other opportunity. Use overlapping_evidence for a "

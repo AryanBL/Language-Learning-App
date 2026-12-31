@@ -263,8 +263,8 @@ export default function PhasedReading<T extends { reading: ResponseReading | nul
         "داریم ارزیابی خواندن را آماده می‌کنیم و به‌طور خودکار دوباره بررسی می‌کنیم.",
       )} /> : <section className="reading-ready">
         <p>{t(
-          "Read two passages with 10 questions each in one timed session. Questions range from A1 to C2, and harder questions are worth more points.",
-          "در یک نوبت زمان‌دار دو متن بخوانید و به ۱۰ پرسش برای هر متن پاسخ دهید. سطح پرسش‌ها از A1 تا C2 است و پرسش‌های دشوارتر امتیاز بیشتری دارند.",
+          "Read two passages with 8–10 questions each in one timed session. Questions range from A1 to C2, and harder questions are worth more points.",
+          "در یک نوبت زمان‌دار دو متن بخوانید و به ۸ تا ۱۰ پرسش برای هر متن پاسخ دهید. سطح پرسش‌ها از A1 تا C2 است و پرسش‌های دشوارتر امتیاز بیشتری دارند.",
         )}</p>
         <button type="button" disabled={busy} onClick={() => void assignPhase()}>
           {t("Prepare reading assessment", "آماده‌سازی ارزیابی خواندن")}

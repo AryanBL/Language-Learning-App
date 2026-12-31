@@ -120,8 +120,9 @@ def view(db, a, review_available, archived):
             stage DESC LIMIT 1""",
         (a["id"],),
     ).fetchone()
-    data = dict(stage=1, purpose="base", version=5, max_units=2 * policy_v6.UNITS_PER_PASSAGE,
-                max_stages=1, completed_units=0)
+    max_units = len(row["unit_ids"]) if row else 2 * policy_v6.UNITS_PER_PASSAGE
+    data = dict(stage=1, purpose="base", version=5, max_units=max_units, max_stages=1,
+                completed_units=0)
     if archived or a["reading_abandoned_at"]:
         return ReadingView(**data, state="archived")
     if a["state"] == "complete":

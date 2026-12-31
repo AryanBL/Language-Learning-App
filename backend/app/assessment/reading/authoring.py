@@ -4,6 +4,7 @@ from typing import Annotated, Literal
 
 from pydantic import BeforeValidator, Field
 
+from . import policy_v6
 from .contracts import Contract, Normalization, Text
 from .draft_contracts import (
     AbsenceJudgment,
@@ -97,7 +98,9 @@ QuestionDraft = Annotated[
 
 class Generation(Contract):
     passages: list[PassageDraft] = Field(min_length=1, max_length=1)
-    questions: Annotated[list[QuestionDraft], Field(min_length=10, max_length=10)]
+    questions: list[QuestionDraft] = Field(
+        min_length=policy_v6.MIN_UNITS_PER_PASSAGE, max_length=policy_v6.UNITS_PER_PASSAGE,
+    )
     rationale: Text
 
 

@@ -317,9 +317,29 @@ def test_recorded_recovery_targets_b1_and_protects_reviews(campaign, available):
     calls = []
     budget = 2 + available
     attempts_left = dict.fromkeys(preflight.OPPORTUNITY_STAGES, 2) | {preflight.SUITABILITY: 0}
-    first = data["discovery"]["opportunities"][:preflight.INITIAL_OPPORTUNITIES]
+    first = deepcopy(data["discovery"]["opportunities"][:preflight.INITIAL_OPPORTUNITIES])
+    review = deepcopy(data["review"])
+    yes_no_statements = {
+        "rw-yn-uneven-benefits": "The author regards remote work's benefits as reaching all staff.",
+        SUBSIDY: "The author endorses the company's direct subsidy of local businesses.",
+    }
+    propositions = {}
+    for row in first:
+        if row["family"] in {"TRUE_FALSE_NOT_GIVEN", "YES_NO_NOT_GIVEN"}:
+            row["judgment_proposition"] = (
+                yes_no_statements.get(row["id"]) or row["concept"].removeprefix("Statement: ")
+            )
+            propositions[row["id"]] = row["judgment_proposition"]
+    relations = {
+        "True": "supported", "Yes": "supported", "False": "contradicted", "No": "contradicted",
+        "Not Given": "unstated",
+    }
+    for row in review["verdicts"]:
+        if row["id"] in propositions and row["answer"] in relations:
+            row.update(judgment_relation=relations[row["answer"]],
+                       searched_full_passage=row["answer"] == "Not Given", answer=None)
     original = next(row for row in first if row["id"] == TRAFFIC)
-    original_verdict = next(row for row in data["review"]["verdicts"] if row["id"] == TRAFFIC)
+    original_verdict = next(row for row in review["verdicts"] if row["id"] == TRAFFIC)
     new_id = None
 
     def room(count):
@@ -353,10 +373,10 @@ def test_recorded_recovery_targets_b1_and_protects_reviews(campaign, available):
             assert [row["id"] for row in packet["opportunities"]] == [new_id]
             assert len(packet["compare_to"]) == 12
             assert all("answer" not in row for row in packet["compare_to"])
-            response = {**data["review"], "conflicts": [], "passage_repairs": [],
+            response = {**review, "conflicts": [], "passage_repairs": [],
                         "verdicts": [corrected_traffic({**original_verdict, "id": new_id})]}
         else:
-            response = {**data["review"], "passage_repairs": []}
+            response = {**review, "passage_repairs": []}
         return validate(bank._validate_response(schema, response), packet)
 
     metadata = bank.passage_plan(blueprint)

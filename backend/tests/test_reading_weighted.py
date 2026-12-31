@@ -54,7 +54,7 @@ def test_weighted_blueprints_accept_inclusive_difficulty_ranges(blueprint):
 
 
 @pytest.mark.parametrize("blueprint", policy_v6.BLUEPRINTS)
-def test_passage_requires_ten_questions_with_pinned_difficulty(blueprint):
+def test_passage_enforces_question_count_and_pinned_difficulty(blueprint):
     ctx = load_reading_skill(
         "generate", "en", blueprint, "2.6.0", skill_version=MODERN.skill_version,
     )
@@ -89,7 +89,7 @@ def test_duplicate_prompt_identifies_the_repeated_unit():
     assert caught.value.entity == second.id
 
 
-@pytest.mark.parametrize("mode", ("perfect", "timeout", "combined", "flexible"))
+@pytest.mark.parametrize("mode", ("perfect", "timeout", "combined", "flexible", "mixed"))
 def test_single_stage_reports_and_preserves_saved_draft(request, monkeypatch, mode):
     from app.assessment.diagnostics import finalize
     from app.assessment.reading import fixtures
@@ -102,6 +102,22 @@ def test_single_stage_reports_and_preserves_saved_draft(request, monkeypatch, mo
             return [plan]
 
         monkeypatch.setattr(fixtures, "fixture_allocations", flexible_plan)
+
+    sizes = [8, 9] if mode == "mixed" else [10, 10]
+    total = sum(sizes)
+    if mode == "mixed":
+        discover = fixtures.ReadingFixture._discover
+
+        def compact_discovery(self, data):
+            payload = discover(self, data)
+            omitted = {"o-02", "o-11"}
+            if self.plan["band"] == "B2":
+                omitted.add("o-03")
+            return {**payload, "opportunities": [
+                row for row in payload["opportunities"] if row["id"] not in omitted
+            ]}
+
+        monkeypatch.setattr(fixtures.ReadingFixture, "_discover", compact_discovery)
 
     client, db = request.getfixturevalue("configured_reading_site")
     profile = make_profile(client)
@@ -127,6 +143,24 @@ def test_single_stage_reports_and_preserves_saved_draft(request, monkeypatch, mo
             .fetchone()
         )
     assert compatible_pair(*modules)
+    if mode == "mixed":
+        old_count = db.execute(
+            """SELECT reading_module_compatible(
+                    m, %s::jsonb #- '{blueprints,B2,definition,min_scoring_unit_count}'
+               ) AS compatible
+               FROM reading_modules m WHERE id=%s""",
+            (snapshot, modules[0]["id"]),
+        ).fetchone()
+        assert not old_count["compatible"]
+        missing_key = db.execute(
+            """SELECT reading_module_compatible(
+                    jsonb_populate_record(m, jsonb_build_object('frozen_keys', m.frozen_keys - 0)),
+                    %s
+               ) AS compatible
+               FROM reading_modules m WHERE id=%s""",
+            (snapshot, modules[0]["id"]),
+        ).fetchone()
+        assert not missing_key["compatible"]
     if mode == "timeout":
         guard = db.execute(
             "SELECT pg_get_functiondef('reading_phase_guard'::regproc) AS ddl"
@@ -134,11 +168,12 @@ def test_single_stage_reports_and_preserves_saved_draft(request, monkeypatch, mo
         db.execute(guard.replace("1800*","2*"))
     ready = client.post(phases, json={"stage": 1}).json()["reading"]
     assert ready["version"] == 5 and ready["max_stages"] == 1
-    assert (ready["passage_count"], ready["question_count"], ready["module"]) == (2, 20, None)
+    assert (ready["passage_count"], ready["question_count"], ready["module"]) == (2, total, None)
+    assert ready["max_units"] == total
     body = dict(delivery_id=ready["delivery_id"], confirmed=True)
     view = client.post(delivery + "/start", json=body).json()["reading"]
     public = view["module"]["scoring_units"]
-    assert sorted(Counter(u["passage_id"] for u in public).values()) == [10, 10]
+    assert sorted(Counter(u["passage_id"] for u in public).values()) == sizes
     assert all(not {"difficulty", "target_band", "answer"} & u.keys() for u in public)
     if mode == "timeout":
         sleep(2.1)
@@ -155,7 +190,7 @@ def test_single_stage_reports_and_preserves_saved_draft(request, monkeypatch, mo
         completed = client.post(delivery + "/submit", json={**body, "expected_revision": 1})
     assert completed.status_code == 200, completed.text
     view = completed.json()["reading"]
-    assert view["state"] == "complete" and view["completed_units"] == 20
+    assert view["state"] == "complete" and view["completed_units"] == view["max_units"] == total
     assert client.post(phases, json={"stage": 2}).status_code == 409
     decision = client.post(attempt_path + "/reading/v4/decision", json={"decision": "start"})
     assert decision.status_code == 404
@@ -203,7 +238,7 @@ def test_single_stage_reports_and_preserves_saved_draft(request, monkeypatch, mo
     assert result["result_version"] == 3
     assert result["assessment_versions"]["skill_version"] == MODERN.skill_version
     evidence = result["weighted"]
-    expected_max = 78 if mode == "flexible" else 77
+    expected_max = {"flexible": 78, "mixed": 68}.get(mode, 77)
     assert evidence["max_points"] == expected_max
     if mode == "flexible":
         assert evidence["difficulty"]["A2"]["total"] == 4
@@ -219,7 +254,7 @@ def test_single_stage_reports_and_preserves_saved_draft(request, monkeypatch, mo
         )
     else:
         assert (result["level"], evidence["reason"], evidence["correct"], evidence["points"]) == (
-            "C2", "manual", 20, expected_max,
+            "C2", "manual", total, expected_max,
         )
     if mode == "combined":
         older = []

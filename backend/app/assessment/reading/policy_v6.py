@@ -14,6 +14,7 @@ VERSION = "reading-routing-7"
 SCORING_VERSION = "reading-objective-8"
 TIMING = "reading-timing-4"
 BLUEPRINTS = ("B2", "C1")
+MIN_UNITS_PER_PASSAGE = 8
 UNITS_PER_PASSAGE = 10
 WEIGHTS = dict(zip(BANDS, range(1, 7), strict=True))
 DIFFICULTY_RANGES = {

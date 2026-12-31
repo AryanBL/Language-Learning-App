@@ -1615,7 +1615,7 @@ def _prepare_passage(
     approved, rejected, seen = (), {}, dict(queued)
     replacement_of = {}
     # Reserve two calls after qualification for authoring and final blind review.
-    downstream = 2
+    initial_downstream = downstream = 2
     hints, passage_issue = {}, None
     discovery_data = {
         **source, "blueprint": blueprint.model_dump(), "assessment_contract": contract,
@@ -1701,6 +1701,7 @@ def _prepare_passage(
                                validate=fit_to_limit)
             candidates, defects = preflight.qualified_proposals(
                 response, index, spec, limit=limit, retained=keep,
+                require_judgment_proposition=True,
                 existing=tuple(value for key, value in seen.items()
                                if key not in {item.id for item in keep}),
             )
@@ -1894,17 +1895,28 @@ def _prepare_passage(
 
     diagnosis = {}
 
-    def allocate():
-        nonlocal diagnosis
-        diagnosis = {}
+    def allocate(*, fallback_reason=None):
+        bounds = blueprint.scoring_unit_bounds
+        target_count = bounds.max - 1 if fallback_reason is not None else bounds.max
+        if target_count < bounds.min:
+            return None
         check()
         try:
-            selected = select_opportunities(blueprint, metadata, approved, feedback=diagnosis)
+            selected = select_opportunities(
+                blueprint, metadata, approved, target_count=target_count,
+                allow_smaller=fallback_reason is not None,
+                feedback=diagnosis if fallback_reason is None else None,
+            )
         except ReadingError as exc:
-            diagnosis["reason"] = str(exc)
-            audit("allocation-deficits", **diagnosis)
+            if fallback_reason is None:
+                diagnosis["reason"] = str(exc)
+                audit("allocation-deficits", **diagnosis)
+            else:
+                audit("allocation-fallback-unavailable", reason=str(exc), target_count=target_count)
             return None
         audit("allocation-succeeded",
+              selected_count=len(selected), preferred_count=bounds.max, minimum_count=bounds.min,
+              fallback_reason=fallback_reason,
               opportunities=[{"id": item.proposal.id, "family": family}
                              for item, family in selected],
               competencies=sorted({item.proposal.competency for item, _ in selected}),
@@ -1960,6 +1972,7 @@ def _prepare_passage(
         }
 
     terminal_reason = None
+    attempted_recovery = False
     while selected is None:
         feedback = allocation_feedback()
         downstream = ALLOCATION_RECOVERY_RESERVE
@@ -2007,12 +2020,33 @@ def _prepare_passage(
         )
         prefix = f"revision-{remaining[preflight.PLANNING]}"
         revisions = targets_for(batch, prefix)
+        attempted_recovery = True
         revised, _ = discover(
             "combined-opportunity-revision", len(revisions) + preflight.SUPPLEMENT_OPPORTUNITIES,
             targets=revisions, allocation_feedback=feedback,
         )
+        proposed = len(revised)
         qualify(revised, revised=True)
+        diagnosis.clear()
         selected = allocate()
+        if selected is None and not proposed:
+            # An empty revision repeats the same deficits, so another round cannot
+            # allocate where this one could not.
+            terminal_reason = "revision_added_no_opportunities"
+            audit("recovery-skipped", operation="combined-opportunity-revision",
+                  reason=terminal_reason, deficits=diagnosis, defects=feedback["rejected"],
+                  targets=feedback["targets"], required_calls=downstream + 2,
+                  budget=recovery_budget(downstream + 1))
+            break
+
+    if selected is None and diagnosis["reason"] == "no_feasible_allocation":
+        if not attempted_recovery:
+            downstream = initial_downstream
+        if room(downstream):
+            selected = allocate(fallback_reason=terminal_reason)
+        else:
+            audit("allocation-fallback-unavailable", reason="insufficient_requests",
+                  budget=recovery_budget(downstream))
 
     feedback = allocation_feedback() if selected is None else {}
     if selected is not None and passage_issue:
@@ -2071,8 +2105,9 @@ def _prepare_passage(
                                       *item.verdict.evidence_sentence_ids)
                       },
                       "content_plan_revision": revision},
-            expected="Provide ten compatible questions spanning at least six competencies "
-                     "and satisfying the difficulty ranges and format limits.",
+            expected=f"Provide {blueprint.scoring_unit_bounds.min} to "
+                     f"{blueprint.scoring_unit_count} compatible questions spanning at least six "
+                     "competencies and satisfying the difficulty ranges and format limits.",
         ))
     attempt_log.record("passage", "passage-retained", status="passed", data={
         "passage_version": index.version,
@@ -2089,7 +2124,7 @@ def _prepare_passage(
     preparation = preflight.Preparation(index, approved, tuple(
         (f"q-a-{i}", item.proposal.id, family)
         for i, (item, family) in enumerate(selected, 1)
-    ), adjudicator=adjudicator)
+    ), adjudicator=adjudicator, allocation_fallback_reason=terminal_reason)
     return preparation, allocation, downstream - 1
 
 
@@ -3009,6 +3044,10 @@ def _repair_opportunities(preparation, scope, defects, *, history=()):
             continue
         selected = by_id[installed[slot][0]].proposal
         defect["opportunity_id"] = selected.id
+        if selected.judgment_proposition and defect["repair_action"] not in {
+            "restore_judgment_proposition", "correct_evidence", "correct_answer_and_evidence",
+        }:
+            defect.update(repair_action="replace_opportunity", editable_fields=None)
         if refinement.pins_answer(defect):
             if history and (before := history[-1]["before"].get(slot)):
                 defect["previous_repair_input"] = before
@@ -3095,6 +3134,7 @@ def _replacement_plan(
             fixed=fixed,
             excluded=excluded,
             admissible=admissible,
+            target_count=len(selected),
         )
     except ReadingError:
         return None
@@ -3117,7 +3157,11 @@ def _replacement_plan(
 
 
 def _maybe_reassign(ctx, preparation, allocations, scope, defects, previous, *, previous_repairs):
-    scope = scope - refinement.pinned_answer_slots(defects)
+    fixed_repairs = {
+        item.get("slot_id") for item in defects
+        if item["code"] in {"judgment_key_changed", "judgment_proposition_changed"}
+    }
+    scope = scope - refinement.pinned_answer_slots(defects) - fixed_repairs
     if not scope:
         return None
     defects = [item for item in defects if item.get("slot_id") in scope]
@@ -3126,7 +3170,9 @@ def _maybe_reassign(ctx, preparation, allocations, scope, defects, previous, *, 
     ):
         return None
     replace_first = any(
-        item.get("repair_action") in {"reconstruct_reference", "regenerate_for_competency"}
+        item.get("repair_action") in {
+            "reconstruct_reference", "regenerate_for_competency", "replace_opportunity",
+        }
         or item["code"] == "opportunity_answer_changed"
         for item in defects
     )
@@ -3153,6 +3199,14 @@ def _maybe_reassign(ctx, preparation, allocations, scope, defects, previous, *, 
                 "retired": revised.retired, "selected": revised.selected,
             },
         )
+    elif required := next(
+        (item for item in defects if item.get("repair_action") == "replace_opportunity"), None,
+    ):
+        raise DraftFailure(Defect(
+            "refinement", "judgment_replacement_unavailable", required["slot_id"],
+            expected="Find a compatible reviewed opportunity for this judgment slot.",
+            category=FailureCategory.EDUCATIONAL,
+        ))
     return trial
 
 
@@ -3752,9 +3806,11 @@ def _log_refinement_review(previous_defects, current_defects=()):
         "refine", "fresh-review-decision", status="rejected" if remaining else "passed",
         data={
             "original_defects_resolved": not prior.intersection(remaining),
+            # Report the fresh review's record, not the pre-refinement snapshot.
+            # The latter contains the old answer and becomes misleading after a repair.
             "remaining_original_defects": [
-                defect for defect in previous_defects
-                if (defect["code"], defect.get("entity")) in remaining
+                defect.record() for defect in current_defects
+                if (defect.code, defect.entity) in prior
             ],
             "new_blocking_defects": [
                 defect.record() for defect in current_defects
@@ -3777,6 +3833,7 @@ def _freeze_review_input(snapshot, allocations, slots, assembly, draft, examples
             "pool": [row.model_dump() for row in assembly.preparation.pool],
             "selected": [list(row) for row in assembly.preparation.selected],
             "retired": list(assembly.preparation.retired),
+            "allocation_fallback_reason": assembly.preparation.allocation_fallback_reason,
         } if assembly.preparation else None,
         "examples": examples,
         "counterpart": {
@@ -3819,6 +3876,7 @@ def _restore_assembly(candidate: Candidate, frozen: dict, adjudicator=None) -> A
             tuple(preflight.ApprovedOpportunity.model_validate(row) for row in stored["pool"]),
             tuple(tuple(row) for row in stored["selected"]), tuple(stored["retired"]),
             adjudicator=adjudicator,
+            allocation_fallback_reason=stored.get("allocation_fallback_reason"),
         )
     for entry in frozen["passages"]:
         paragraphs = dict(entry["paragraphs"])
@@ -4164,7 +4222,7 @@ def _resume_candidate(db, module_id, content, row, semantic, candidate_id_factor
         configuration.check_context(config, blueprint_id, context)
         operation = context.operation
         segment = data.get("segment", operation)
-        reserve = data.get("_http_reserve", int(operation == "refine"))
+        reserve = data.get("_http_reserve", 2 if operation == "refine" else 0)
         if not room(1 + reserve):
             raise DraftFailure(Defect("budget", "call_budget"))
         counts[segment] = counts.get(segment, 0) + 1
@@ -4467,7 +4525,7 @@ def _resume_candidate(db, module_id, content, row, semantic, candidate_id_factor
         if (
             provenance.get("refinement_attempt", 0) + meta.get("refinements", 0)
             >= settings.reading_question_refinements
-            or not budget_room(2)
+            or not budget_room(REFINEMENT_RESERVE)
         ):
             meta["refinement_state"] = "budget_exhausted"
             return fail("recovery_educational_rejection", FailureCategory.EDUCATIONAL, code)
@@ -4871,7 +4929,7 @@ def _generate(
     for attempt in range(settings.reading_candidate_attempts * (1 + refinement_limit)):
         if isinstance(content, ConfiguredContent):
             wait(0)
-        if not room(2 if permitted_scope else GENERATION_OPERATIONS):
+        if not room(REFINEMENT_RESERVE if permitted_scope else GENERATION_OPERATIONS):
             break
         footprint("reading.bank.begin_candidate")
         scope = permitted_scope
@@ -4977,6 +5035,8 @@ def _generate(
             provenance["opportunity_plan"] = {
                 "version": preflight.OPPORTUNITY_VERSION, "passage_version": approved.index.version,
                 "selected": [list(row) for row in approved.selected],
+                "scoring_unit_count": len(approved.selected),
+                "fallback_reason": approved.allocation_fallback_reason,
                 "difficulty_counts": dict(Counter(allocation.difficulties)),
                 "format_counts": dict(Counter(allocation.families)),
             }
@@ -5130,7 +5190,7 @@ def _generate(
                             (Jsonb(provenance), module_id),
                         )
 
-                    reserve = data.get("_http_reserve", 1 if operation == "refine" else 0)
+                    reserve = data.get("_http_reserve", 2 if operation == "refine" else 0)
                     content.compatibility_room = (
                         lambda: requests - reservation_size + 2 + reserve * reservation_size
                         <= http_limit
@@ -6057,6 +6117,7 @@ def _generate(
                 or reviewer_response_failed
                 or preflight_response_failed
                 or (op == "generate" and preparation is not None and draft is None)
+                or primary_defect.code == "judgment_replacement_unavailable"
                 or str(exc) in PERMANENT_ERRORS
                 or primary_category in {FailureCategory.EXECUTION, FailureCategory.BUDGET}
             ):

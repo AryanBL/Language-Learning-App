@@ -42,7 +42,7 @@ class Content:
         stage = data.get("segment", operation)
         self.calls.append(stage)
         if stage == "review":
-            assert len(data["public"]["questions"]) == 10
+            assert len(data["public"]["questions"]) == len(self.fixture.draft.questions)
             assert not any(
                 {"answer", "evidence", "justification"} & question.keys()
                 for question in data["public"]["questions"]
@@ -512,7 +512,7 @@ def test_forward_migration_preserves_other_skills(database, tmp_path):
     from app.migrate import FILES
 
     for migration in FILES.glob("*.sql"):
-        if not migration.name.startswith(("022_", "023_", "024_")):
+        if migration.name < "022_":
             copyfile(migration, tmp_path / migration.name)
     migrate(database, tmp_path)
     owner, profile, diagnostic, reading, writing, listening = [uuid4() for _ in range(6)]

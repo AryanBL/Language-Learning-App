@@ -3,13 +3,16 @@
 import json
 from dataclasses import replace
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 import test_reading_attempt_logging
 from test_reading_attempt_logging import Content, journal_events, read_journal, root
 
 from app.assessment.reading import adjudication, bank, preflight
+from app.assessment.reading.authoring import WriterClaim
 from app.assessment.reading.defects import Defect, DraftFailure
+from app.assessment.reading.draft_contracts import DraftTFNG
 from app.assessment.reading.fixtures import blind_draft
 from app.assessment.reading.sentences import FrozenPassageIndex
 from app.assessment.text_ai.configuration import ProviderError
@@ -34,6 +37,110 @@ def _response(schema, packet, *, verdict="backend_false_positive"):
         for sentence in [next(s for s in packet["passage"]
                               if s["id"] in request["evidence_sentence_ids"])]
     ]})
+
+
+@pytest.mark.parametrize(("family", "competency", "positive", "negative", "draft_type"), [
+    ("TRUE_FALSE_NOT_GIVEN", "R02", "TRUE", "FALSE", DraftTFNG),
+    ("YES_NO_NOT_GIVEN", "R07", "YES", "NO", WriterClaim),
+])
+def test_market_hall_judgment_binds_the_reviewed_statement(
+    family, competency, positive, negative, draft_type,
+):
+    prompt = "The traders' association's reply proves that the market hall plan is wrong."
+    quote = "The reply does not prove the plan is wrong."
+    index = FrozenPassageIndex.freeze({
+        "slot": "passage-a", "title": "The market hall",
+        "paragraphs": [
+            {"ref": "d", "text": "The council published its plan. The proposal drew comments. "
+                                 "The traders met to discuss it. Their reply arrived on Monday. "
+                                 + quote},
+        ],
+    })
+    spec = _blueprint("C1").specs[0]
+    proposal = {
+        "id": "q06", "family": family, "competency": competency, "difficulty": "B1",
+        "concept": "What the reply establishes", "reasoning": "Proposed reasoning with a key",
+        "explanation": "Evaluate the reply.", "evidence_sentence_ids": ["d5"],
+        "feasibility": "promising",
+    }
+    response = preflight.PartialResponse(index.version, opportunities=(proposal,))
+    _, defects = preflight.qualified_proposals(
+        response, index, spec, require_judgment_proposition=True,
+    )
+    assert defects["q06"][0].code == "invalid_judgment_proposition"
+    proposal["judgment_proposition"] = prompt
+    candidates, defects = preflight.qualified_proposals(
+        response, index, spec, require_judgment_proposition=True,
+    )
+    assert not defects
+    visible, = preflight.blind_opportunities(candidates)
+    assert visible["judgment_proposition"] == prompt and "reasoning" not in visible
+    verdict = preflight.OpportunityVerdict(
+        id="q06", reason="d5 contradicts the statement.", answer=positive,
+        judgment_relation="contradicted", evidence_sentence_ids=["d5"], estimated_difficulty="B1",
+        quality="strong", rejection_code=None, distractors_feasible=True, reference=None,
+    )
+    out = preflight.OpportunityReviewResponse(
+        passage_version=index.version, verdicts=[verdict], conflicts=[], passage_repairs=[],
+        passage_issue=None,
+    )
+    pool, defects = preflight.approve_opportunities(out, index, candidates, spec=spec)
+    assert not defects
+    assert pool[0].verdict.answer == negative
+
+    for searched in (False, True):
+        absence = verdict.model_copy(update={
+            "judgment_relation": "unstated", "evidence_sentence_ids": [],
+            "searched_full_passage": searched,
+        })
+        absence_out = out.model_copy(update={"verdicts": [absence]})
+        absent, defects = preflight.approve_opportunities(absence_out, index, candidates, spec=spec)
+        if searched:
+            assert not defects and absent[0].verdict.answer == "NOT_GIVEN"
+        else:
+            assert not absent and defects["q06"][0].code == "invalid_judgment_outcome"
+
+    def ask(schema, packet):
+        request, = packet["rejections"]
+        assert request["judgment_binding"]["proposition"] == prompt
+        return schema.model_validate({"verdicts": [{
+            "id": request["id"], "verdict": "backend_correct",
+            "judgment_relation": "contradicted", "judgment_scope_matches": True,
+            "explanation": "Sentence d5 contradicts the statement.",
+            "evidence": [{"sentence_id": "d5", "quote": quote}],
+        }]})
+
+    def draft(key, text):
+        question = draft_type.model_validate({
+            "slot": "q-a-3", "family": family, "prompt": text,
+            "justification": "d5 denies the claim.",
+            "judgment": {"answer": key, "evidence": {
+                "kind": "text", "anchors": [{"paragraph": "d", "text": quote, "sentence_id": "d5"}],
+            }},
+        })
+        return SimpleNamespace(questions=[question])
+
+    provenance = {}
+    reviewer = adjudication.Adjudicator(provenance, {}, ask=ask, room=lambda _: True)
+    preparation = preflight.Preparation(
+        index, pool, (("q-a-3", "q06", family),), adjudicator=reviewer,
+    )
+    preparation.check_answers(draft(negative, prompt.replace("'", "’").removesuffix(".")))
+    with pytest.raises(DraftFailure, match="judgment_proposition_changed"):
+        preparation.check_answers(draft(positive, prompt.replace("proves", "does not prove")))
+    with pytest.raises(DraftFailure, match="judgment_key_changed"):
+        preparation.check_answers(draft(positive, prompt))
+
+    # A stale upstream key must not trump an evidenced solve of the exact same statement.
+    opportunity = pool[0].model_copy(update={
+        "verdict": verdict.model_copy(update={"judgment_relation": "supported"}),
+    })
+    revised = replace(preparation, pool=(opportunity,))
+    authored = draft(negative, prompt)
+    revised.check_answers(authored)
+    entry = list(provenance["adjudications"].values())[-1]
+    assert entry["response"]["verdict"] == "backend_correct" and entry["forced_approval"]
+    revised.check_answers(authored, cached_only=True)
 
 
 def test_recorded_c1_invalid_reference_and_missing_questions_never_reach_adjudication():

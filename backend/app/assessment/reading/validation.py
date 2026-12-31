@@ -361,7 +361,7 @@ def validate_public(
     require((public.blueprint_id, public.blueprint_version) == (bp.id, bp.version), "blueprint")
     require(public.target_band == bp.target_band, "band_mismatch")
     require(len(public.passages) == bp.passage_count, "passage_count")
-    require(len(public.scoring_units) == bp.scoring_unit_count, "scoring_unit_count")
+    require(bp.scoring_unit_bounds.includes(len(public.scoring_units)), "scoring_unit_count")
     entities = [
         *public.passages,
         *public.scoring_units,
@@ -402,7 +402,7 @@ def validate_public(
                 check_repetition=bool(spec.paragraphs),
             )
             units = [u for u in public.scoring_units if u.passage_id == passage.id]
-            require(len(units) == spec.scoring_units_per_passage, "scoring_unit_count")
+            require(bp.scoring_unit_bounds.includes(len(units)), "scoring_unit_count")
             if is_weighted(ctx.skill_version):
                 require(
                     spec.accepts_difficulties(u.difficulty for u in units),

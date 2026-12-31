@@ -328,7 +328,7 @@ class SuitabilityContent(Content):
             ):
                 value["opportunities"] = [
                     row for row in value["opportunities"]
-                    if row["competency"] != "R09" and row["id"] != "o-11"
+                    if row["competency"] != "R09" and row["id"] not in {"o-03", "o-04", "o-11"}
                 ]
         if stage == preflight.REVIEW and self.mode in {"missed", "preserve", "copy"}:
             if self.calls.count(stage) == 1:

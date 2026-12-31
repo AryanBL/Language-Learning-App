@@ -1,5 +1,7 @@
 """Bounded, evidence-checked adjudication of private Reading validation failures."""
 
+from __future__ import annotations
+
 import json
 from collections.abc import Callable, Iterable, Mapping
 from dataclasses import asdict, dataclass
@@ -7,7 +9,7 @@ from enum import StrEnum
 from hashlib import sha256
 from typing import Any, Literal
 
-from pydantic import Field, ValidationError
+from pydantic import Field, StrictBool, ValidationError
 
 from app.assessment.contracts import Contract
 
@@ -15,6 +17,7 @@ from . import attempt_log
 from .defects import Defect, DraftFailure
 from .evidence import excerpt_locations
 from .sentences import FrozenPassageIndex
+from .text import JudgmentRelation, judgment_key
 
 STAGE = "rejection_adjudication"
 POLICY_VERSION = 1
@@ -33,7 +36,14 @@ INSTRUCTION = (
     "to change, return needs_repair and describe the smallest correction in the explanation. "
     "Use ambiguous when evidence is inconclusive, and backend_correct for a confirmed "
     "rejection. Give one verdict per supplied ID. Cite exact quotes with frozen sentence IDs "
-    "for each false positive. Do not change any key, slot, identifier or passage."
+    "for each false positive. Do not change any key, slot, identifier or passage. "
+    "For a judgment_binding, solve its exact proposition against the full passage. Report "
+    "judgment_relation as supported, contradicted, or unstated, or omit it if ambiguous. "
+    "Set judgment_scope_matches to true only if the item tests the approved concept and "
+    "reading operation at the assigned difficulty. Cite decisive quotes for supported or "
+    "contradicted. For unstated, return no decisive quotes and set searched_full_passage "
+    "to true after checking both support and contradiction in every paragraph. Leave verdict "
+    "null for judgment bindings. The backend compares the independently solved key."
 )
 
 
@@ -86,9 +96,14 @@ class Citation(Contract):
 
 class Verdict(Contract):
     id: str
-    verdict: Literal["backend_correct", "backend_false_positive", "needs_repair", "ambiguous"]
+    verdict: Literal[
+        "backend_correct", "backend_false_positive", "needs_repair", "ambiguous",
+    ] | None
     explanation: str = Field(min_length=1, max_length=1600)
     evidence: list[Citation] = Field(max_length=8)
+    judgment_relation: JudgmentRelation | None = None
+    judgment_scope_matches: StrictBool = False
+    searched_full_passage: StrictBool = False
 
 
 class Response(Contract):
@@ -105,36 +120,67 @@ class Case:
     content: Mapping[str, Any]
     evidence_ids: tuple[str, ...] = ()
     required_evidence_ids: tuple[str, ...] = ()
+    judgment_binding: JudgmentBinding | None = None
 
     def packet(self) -> dict[str, Any]:
-        return {
+        record = {
             "rejection": self.defect.record(),
             "content": dict(self.content),
             "evidence_sentence_ids": sorted(set(self.evidence_ids)),
             "required_evidence_sentence_ids": sorted(set(self.required_evidence_ids)),
         }
+        if self.judgment_binding is not None:
+            record["judgment_binding"] = asdict(self.judgment_binding)
+        return record
 
     @property
     def key(self) -> str:
         return _fingerprint(self.packet())
 
 
-def _supported(verdict: Verdict, case: Case, index: FrozenPassageIndex) -> bool:
+def _valid_citations(verdict: Verdict, index: FrozenPassageIndex) -> bool:
     refs = {citation.sentence_id for citation in verdict.evidence}
     if not verdict.explanation.strip() or len(refs) != len(verdict.evidence):
         return False
-    if any(
+    return not any(
         citation.sentence_id not in index.sentences
         or not citation.quote.strip()
         or not excerpt_locations(index.sentences[citation.sentence_id].text, citation.quote,
                                  whole_words=True)
         for citation in verdict.evidence
-    ):
+    )
+
+
+def _supported(verdict: Verdict, case: Case, index: FrozenPassageIndex) -> bool:
+    if verdict.verdict is None or not _valid_citations(verdict, index):
         return False
+    refs = {citation.sentence_id for citation in verdict.evidence}
     return verdict.verdict != "backend_false_positive" or (
         bool(refs) and (not case.evidence_ids or bool(refs.intersection(case.evidence_ids)))
         and set(case.required_evidence_ids) <= refs
     )
+
+
+@dataclass(frozen=True)
+class JudgmentBinding:
+    family: str
+    proposition: str
+    authored_key: str
+    approved_key: str
+
+    def solved_key(self, verdict: Verdict, index: FrozenPassageIndex) -> str | None:
+        relation = verdict.judgment_relation
+        if (
+            relation is None or not verdict.judgment_scope_matches
+            or not _valid_citations(verdict, index)
+        ):
+            return None
+        if relation == "unstated":
+            if verdict.evidence or not verdict.searched_full_passage:
+                return None
+        elif not verdict.evidence:
+            return None
+        return judgment_key(self.family, relation)
 
 
 class Adjudicator:
@@ -152,6 +198,23 @@ class Adjudicator:
         self.checkpoint = checkpoint
         self.candidate_id = candidate_id
 
+    def _key(self, index: FrozenPassageIndex, case: Case) -> str:
+        return _fingerprint([POLICY_VERSION, index.version, self.blueprint, case.key])
+
+    def judgment_result(self, index: FrozenPassageIndex, case: Case) -> Verdict | None:
+        assert case.judgment_binding is not None
+        key = self._key(index, case)
+        entry = self.provenance.get("adjudications", {}).get(key, {})
+        if entry.get("status") not in {"backend_false_positive", "backend_correct"}:
+            return None
+        try:
+            row = Verdict.model_validate(entry.get("response"))
+        except ValidationError:
+            return None
+        if row.id == key and case.judgment_binding.solved_key(row, index) is not None:
+            return row
+        return None
+
     def approve(
         self, index: FrozenPassageIndex, cases: Iterable[Case], *, reserve: int,
         cached_only: bool = False,
@@ -165,12 +228,17 @@ class Adjudicator:
                 <= index.sentences.keys()
             ):
                 continue
-            key = _fingerprint([POLICY_VERSION, index.version, self.blueprint, case.key])
+            key = self._key(index, case)
             if key in entries:
                 entry = entries[key]
                 if self.candidate_id != entry.get("last_candidate_id"):
                     entry.update(last_candidate_id=self.candidate_id, final_outcome="pending")
                 if entry.get("forced_approval"):
+                    if binding := case.judgment_binding:
+                        row = self.judgment_result(index, case)
+                        if row and binding.solved_key(row, index) == binding.authored_key:
+                            approved.add(case.key)
+                        continue
                     try:
                         verdict = Verdict.model_validate(entry.get("response"))
                     except ValidationError:
@@ -239,11 +307,23 @@ class Adjudicator:
                 row = returned.get(key)
                 if row is not None:
                     entries[key]["response"] = row.model_dump(mode="json")
-                if not valid_batch or row is None or not _supported(row, case, index):
+                if not valid_batch or row is None:
                     entries[key]["status"] = "invalid_verdict"
                     continue
-                forced = row.verdict == "backend_false_positive"
-                entries[key].update(status=row.verdict, forced_approval=forced)
+                status: str | None
+                if binding := case.judgment_binding:
+                    solved_key = binding.solved_key(row, index)
+                    if solved_key == binding.authored_key:
+                        status = "backend_false_positive"
+                    elif solved_key == binding.approved_key:
+                        status = "backend_correct"
+                    else:
+                        status = "ambiguous"
+                    entries[key]["solved_judgment_key"] = solved_key
+                else:
+                    status = row.verdict if _supported(row, case, index) else "invalid_verdict"
+                forced = status == "backend_false_positive"
+                entries[key].update(status=status, forced_approval=forced)
                 if forced:
                     entries[key]["overridden_validation"] = {
                         "stage": case.defect.stage, "rule": case.defect.code,

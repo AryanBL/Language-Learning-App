@@ -14,8 +14,8 @@ from app.assessment.reading.contracts import RUBRIC
 from app.assessment.reading.text import ReadingError
 
 EXPECTED_HASHES = {
-    "B2": "daa98d62b2df40e601e7099f0b3b4416a98a096ff0612846ae99b0d13a3c22f8",
-    "C1": "608ce344bdf22b9fda2bd9ddc7491425183f760e28d4ff00fa6e35f538afbcee",
+    "B2": "7355364d3fe282d93ba874f03faed3a4609faf53d79d7d90201bf5fbf2890aa7",
+    "C1": "cf9206836e0fbe95ba427691f381879446ffe6d854c436c17ece57bc8f8947aa",
 }
 
 
@@ -30,6 +30,7 @@ def test_latest_blueprint_metadata_and_operation_pins(level):
     )
     for context in contexts.values():
         assert context.blueprint.id == context.blueprint.target_band == level
+        assert context.blueprint.scoring_unit_bounds.model_dump() == {"min": 8, "max": 10}
         assert context.blueprint.specs[0].words.model_dump() == {
             "min": 600, "max": 950, "target": 750,
         }

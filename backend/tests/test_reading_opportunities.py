@@ -240,7 +240,8 @@ class OpportunityContent(Content):
                 )
             if self.mode == "stale_ids" and retrying_passage:
                 value["opportunities"] = [
-                    row for row in value["opportunities"] if row["id"] != "o-11"
+                    row for row in value["opportunities"]
+                    if row["id"] not in {"o-03", "o-04", "o-11"}
                 ]
                 first = next(
                     packet for stage, packet in self.packets if stage == preflight.PLANNING
@@ -256,7 +257,7 @@ class OpportunityContent(Content):
             if self.mode == "double-repair" and count in {1, 2}:
                 for row in value["verdicts"]:
                     competency = self.fixture.opportunities[row["id"]].competency
-                    if row["id"] == "o-11" or competency == "R09":
+                    if row["id"] in {"o-03", "o-04", "o-11"} or competency == "R09":
                         row.update(quality="rejected", rejection_code="unsupported_opportunity")
                 value["passage_issue"] = "One comparison needs a clearer transition."
                 value["passage_repairs"] = [
@@ -275,12 +276,9 @@ class OpportunityContent(Content):
                 "duplicate",
             }:
                 synthesis = next(q["id"] for q in data["opportunities"] if q["competency"] == "R09")
-                next(row for row in value["verdicts"] if row["id"] == synthesis).update(
-                    quality="rejected", rejection_code="unsupported_opportunity",
-                )
-                next(row for row in value["verdicts"] if row["id"] == "o-11").update(
-                    quality="rejected", rejection_code="unsupported_opportunity",
-                )
+                for row in value["verdicts"]:
+                    if row["id"] in {"o-03", "o-04", "o-11", synthesis}:
+                        row.update(quality="rejected", rejection_code="unsupported_opportunity")
                 value["passage_issue"] = "The comparison in paragraph D omits both cases."
                 value["passage_repairs"] = [
                     {"paragraph": "d", "objective": "Connect the two cases."}
@@ -480,7 +478,9 @@ def test_unrecoverable_passage_is_bounded(monkeypatch, mode, limit, reason):
 @pytest.mark.parametrize("mode", ("replacement", "family_reassignment"))
 def test_replacement_reuses_pool_and_preserves_other_items(monkeypatch, mode):
     answer_reviews = ["answer_semantics"] if mode == "family_reassignment" else []
-    result, store, content = run("B2", mode, monkeypatch, limit=10 + len(answer_reviews))
+    # Each refinement reserves its own answer review and blind re-solve, so the
+    # second repair is admitted only when all three calls still fit.
+    result, store, content = run("B2", mode, monkeypatch, limit=12 + len(answer_reviews))
     assert result.module_id, result.reasons
     assert content.calls == [
         "passage",

@@ -23,13 +23,17 @@ SENTENCE_FAMILIES = {"SENTENCE_COMPLETION", "MATCHING_SENTENCE_ENDINGS"}
 
 INSTRUCTIONS = {
     ANSWERS: (
-        "Independently verify the final stem and actual key against the approved opportunity "
+        "Return exactly one verdict per ID in requested_slots. Before returning, check that "
+        "every requested slot appears once. Independently verify the final stem and actual key "
+        "against the approved opportunity "
         "and the entire frozen passage. For sentence completion and matching sentence endings, "
         "evaluate each completed sentence as a whole. Count information provided by the stem "
         "toward its meaning. The approved answer may be a fragment or a full proposition. "
         "Use the approved concept and reasoning to interpret that answer, and check that the "
-        "learner still has to perform the intended reading operation. Each completion must "
-        "fit grammatically. For other extractive "
+        "learner still has to perform the intended reading operation. Each completed sentence "
+        "under completed_sentences must be grammatical as written: a fragment that repeats a "
+        "subject or auxiliary its stem already supplies does not fit, whatever the passage "
+        "wording supplies. Report that as problem_field completion. For other extractive "
         "questions, interpret every accepted extract as an answer to the exact stem. For choice "
         "and matching, consider the complete option bank, group instructions and target "
         "paragraph when present. Only the keyed option may be defensible for this stem. "
@@ -89,7 +93,7 @@ class PassageReview(Contract):
 
 
 class AnswerReviewEnvelope(Contract):
-    verdicts: list[object] = Field(min_length=1, max_length=10)
+    verdicts: list[object]
 
 
 class PassageReviewEnvelope(Contract):
@@ -273,10 +277,14 @@ def verify_answers(
         if not missing:
             break
         if not room(1 + reserve):
-            raise DraftFailure(Defect(ANSWERS, "call_budget", category=FailureCategory.BUDGET))
+            raise DraftFailure(Defect(
+                ANSWERS, "call_budget", category=FailureCategory.BUDGET,
+                observed={"unanswered_slots": sorted(missing)},
+            ))
         response = ask(AnswerReview, {
             "segment": ANSWERS, "passage_version": index.version, "title": index.title,
             "passage": [asdict(sentence) for sentence in index.sentences.values()],
+            "requested_slots": list(missing),
             "comparisons": list(missing.values()),
             "_http_reserve": reserve,
         })

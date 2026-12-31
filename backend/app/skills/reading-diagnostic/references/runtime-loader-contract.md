@@ -1,6 +1,6 @@
 # Reading v2.6.0 runtime contract
 
-A bank module contains one B2 or C1 passage and ten scoring units. A complete assessment pairs two independently authored modules for twenty scoring units. The blueprint specifies passage bounds, difficulty ranges, a six-competency coverage minimum, at least two formats, up to six multiple-choice questions and up to four extracts of twelve words. The worker initially assigns passage metadata only.
+A bank module contains one B2 or C1 passage and eight to ten scoring units. A complete assessment pairs two independently authored modules for sixteen to twenty scoring units. The blueprint specifies passage bounds, difficulty ranges, a six-competency coverage minimum, at least two formats, up to six multiple-choice questions and up to four extracts of twelve words. The worker initially assigns passage metadata only.
 
 1. Write, measure and validate the passage. Freeze text and index its sentences.
 2. Classify each competency's suitability from the frozen passage to guide discovery. The backend
@@ -9,8 +9,11 @@ A bank module contains one B2 or C1 passage and ten scoring units. A complete as
 3. Discover a compact inventory from the complete passage. Independently review concepts,
    resolve defensible answers where possible, and assess whether alternatives are feasible. Extract wording may be deferred to authoring. Reference reviewers identify exact expressions and antecedents by sentence ID and explain their relationship. The backend resolves offsets and derives the key.
    The backend checks evidence, difficulty, family compatibility and group integrity.
-4. Select complete task packages and independent questions against the blueprint. Author
-   selected questions and their detailed distractors in one batch. Keep approved opportunities when allocation fails and request targeted fixes and additional opportunities together. Review new and changed candidates before retrying allocation.
+4. Select complete task packages and independent questions against the blueprint. Aim for ten
+   questions and use budgeted opportunity recovery on the frozen passage to reach that target.
+   If fewer qualify, select the largest valid allocation of nine or eight. Author exactly the
+   selected slots and their detailed distractors in one batch. Review new and changed opportunities
+   before retrying allocation.
 5. Assemble and deterministically validate the draft. For changed choice or matching wording, the
    answer comparison receives the full frozen passage, stem, actual keyed option, competing options,
    and approved opportunity answer. The private verdict is `equivalent`, `not_equivalent` or

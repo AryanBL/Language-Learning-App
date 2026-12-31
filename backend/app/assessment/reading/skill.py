@@ -28,8 +28,8 @@ ROOT = Path(__file__).resolve().parents[2] / "skills" / "reading-diagnostic"
 SKILL_VERSION = "2.6.0"
 # Both policies share a version with older files. Verify the committed bytes as well.
 BLUEPRINT_HASHES = MappingProxyType({
-    "B2": "daa98d62b2df40e601e7099f0b3b4416a98a096ff0612846ae99b0d13a3c22f8",
-    "C1": "608ce344bdf22b9fda2bd9ddc7491425183f760e28d4ff00fa6e35f538afbcee",
+    "B2": "7355364d3fe282d93ba874f03faed3a4609faf53d79d7d90201bf5fbf2890aa7",
+    "C1": "cf9206836e0fbe95ba427691f381879446ffe6d854c436c17ece57bc8f8947aa",
 })
 PREFIX = f"versions/{SKILL_VERSION}/"
 OPERATIONS = {op: PREFIX + op + ".md" for op in ("generate", "review", "refine")}
@@ -102,6 +102,7 @@ class Blueprint(Contract):
     target_band: Band | None
     passage_count: Literal[1, 2]
     scoring_unit_count: Positive
+    min_scoring_unit_count: Positive | None = None
     require_independent_passages: Literal[True]
     passage_specs: list[PassageSpec]
     min_distinct_competencies: Positive
@@ -109,6 +110,13 @@ class Blueprint(Contract):
     max_multiple_choice_units: Annotated[int, Field(ge=0, le=6)]
     extractive_units: Bounds
     evidence_minimum: EvidenceMinimum
+
+    @property
+    def scoring_unit_bounds(self) -> Bounds:
+        return Bounds(
+            min=self.min_scoring_unit_count or self.scoring_unit_count,
+            max=self.scoring_unit_count,
+        )
 
     @property
     def specs(self) -> list[PassageSpec]:
@@ -271,6 +279,7 @@ def load_reading_skill(
         and bp.competency_version == taxonomy.version and ids == set(get_args(Competency))
         and len(ids) == len(taxonomy.competencies)
         and bp.passage_count == len(bp.specs) == 1
+        and bp.min_scoring_unit_count == policy_v6.MIN_UNITS_PER_PASSAGE
         and bp.scoring_unit_count == bp.specs[0].scoring_units_per_passage
         == policy_v6.UNITS_PER_PASSAGE,
         "invalid_blueprint",

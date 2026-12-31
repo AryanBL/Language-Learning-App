@@ -365,6 +365,7 @@ class ReadingFixture:
     def _discover(self, data):
         from . import preflight
         from .contracts import EXTRACTIVE
+        from .text import judgment_key
 
         if "allocation_feedback" in data or data.get("previously_discovered"):
             return {"passage_version": data["passage_version"], "opportunities": []}
@@ -414,6 +415,16 @@ class ReadingFixture:
                 feasibility="promising", task_id=plan.get("group"),
             ))
             self.opportunity_answers[proposal_id] = {"answer": answer, "reference": reference}
+            if judgment:
+                rows[-1]["judgment_proposition"] = draft["prompt"]
+                relation = next(
+                    relation for relation in ("supported", "contradicted", "unstated")
+                    if judgment_key(family, relation) == answer
+                )
+                self.opportunity_answers[proposal_id].update(
+                    answer=None, judgment_relation=relation,
+                    searched_full_passage=relation == "unstated",
+                )
 
         alternate_answer = self.source["passages"][0]["title"] + "-alternate"
         span = locate("a", alternate_answer)

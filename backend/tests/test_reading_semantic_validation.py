@@ -215,7 +215,7 @@ def test_answer_review_asks_again_only_for_the_dropped_slots():
         slot: SimpleNamespace(
             public={"id": f"unit-{slot}", "prompt": "What happened?", "response": {}},
             passage=SimpleNamespace(paragraphs={}),
-        ) for slot in ("q-1", "q-2")
+        ) for slot in ("q-a-2", "q-a-4", "q-a-7")
     }
     assembly = SimpleNamespace(
         questions=questions,
@@ -226,31 +226,41 @@ def test_answer_review_asks_again_only_for_the_dropped_slots():
                     proposal=_proposal(f"o-{n}"),
                     verdict=SimpleNamespace(answer="processed returns late",
                                            evidence_sentence_ids=["a1"]),
-                ) for n in (1, 2)
+                ) for n in (1, 2, 3)
             ],
-            selected=[("q-1", "o-1", "SHORT_ANSWER"), ("q-2", "o-2", "SHORT_ANSWER")],
+            selected=[
+                ("q-a-2", "o-1", "SHORT_ANSWER"),
+                ("q-a-4", "o-2", "SHORT_ANSWER"),
+                ("q-a-7", "o-3", "SHORT_ANSWER"),
+            ],
         ),
         candidate=SimpleNamespace(private_answers=[
-            _key("unit-q-1", "processed returns late"),
-            _key("unit-q-2", "processed returns late"),
+            _key(f"unit-{slot}", "processed returns late") for slot in questions
         ]),
     )
     sent = []
 
     def ask(schema, data):
-        sent.append([row["slot"] for row in data["comparisons"]])
+        sent.append(data["requested_slots"])
+        assert sent[-1] == [row["slot"] for row in data["comparisons"]]
         asked = sent[-1]
-        return schema.model_validate({"verdicts": [{
+        return bank._validate_response(schema, {"verdicts": [{
             "slot": slot, "verdict": "equivalent", "grounded": True,
             "question_compatible": True, "unique": True, "problem_field": None,
             "evidence_sentence_ids": ["a1"],
             "explanation": "The extract repeats the change to the returns schedule.",
-        } for slot in asked if len(sent) > 1 or slot == "q-1"]})
+        } for slot in asked if slot != "q-a-7" or len(sent) > 2]})
 
     cache = {}
-    semantic_review.verify_answers(assembly, ask, cache)
-    assert sent == [["q-1", "q-2"], ["q-2"]]
-    assert len(cache) == 2
+    saved = {}
+    with pytest.raises(DraftFailure, match="semantic_review_contract") as failure:
+        semantic_review.verify_answers(assembly, ask, cache, checkpoint=lambda: saved.update(cache))
+    assert failure.value.defects[0].observed == {"unanswered_slots": ["q-a-7"]}
+    assert sent == [["q-a-2", "q-a-4", "q-a-7"], ["q-a-7"]]
+    assert len(saved) == 2
+    semantic_review.verify_answers(assembly, ask, saved)
+    assert sent[-1] == ["q-a-7"] and len(sent) == 3
+    assert len(saved) == 3
 
 
 def test_answer_review_fails_after_the_retry_is_exhausted():
@@ -280,7 +290,7 @@ def test_answer_review_fails_after_the_retry_is_exhausted():
 
     def ask(schema, _):
         calls.append(1)
-        return schema.model_construct(verdicts=[])
+        return bank._validate_response(schema, {"verdicts": []})
 
     with pytest.raises(DraftFailure, match="semantic_review_contract"):
         semantic_review.verify_answers(assembly, ask, {})

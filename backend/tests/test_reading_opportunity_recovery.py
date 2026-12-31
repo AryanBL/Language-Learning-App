@@ -136,6 +136,11 @@ class RecoveryContent(Content):
                     payload["opportunities"] = [
                         row for row in payload["opportunities"] if row["id"] != "o-11"
                     ]
+                if self.mode == "unresolved-review":
+                    payload["opportunities"] = [
+                        row for row in payload["opportunities"]
+                        if row["id"] not in {"o-03", "o-04"}
+                    ]
                 if self.mode == "reclassify":
                     target = next(row for row in payload["opportunities"] if row["id"] == "o-02")
                     target["difficulty"] = "A2"
@@ -217,10 +222,46 @@ def test_exhausted_malformed_reviewer_does_not_trigger_passage_regeneration():
     assert not {"questions", "review"} & set(content.calls)
 
 
+def test_refinement_is_refused_when_its_review_and_blind_solve_do_not_fit(monkeypatch):
+    # Ten operations reach the first answer review. A refinement needs its own answer
+    # review and the blind re-solve that follows, so at twelve it is refused instead of
+    # leaving the module with a refined draft it can never verify.
+    monkeypatch.setenv("READING_MAX_CALLS_PER_MODULE", "12")
+    monkeypatch.setenv("READING_MAX_HTTP_ATTEMPTS", "12")
+
+    class Unaffordable(Content):
+        def complete(self, schema, operation, data, system):
+            response, model, usage = super().complete(schema, operation, data, system)
+            stage = data.get("segment", operation)
+            if stage == "questions":
+                choice = next(row for row in response["questions"]
+                              if row["family"] == "MULTIPLE_CHOICE")
+                option = next(row for row in choice["options"] if row["ref"] == choice["answer"])
+                option["text"] += " with different wording"
+            if stage == "refine":
+                slot, = data["repair_scope"]
+                replacement = response["questions"][slot]
+                option = next(row for row in replacement["options"]
+                              if row["ref"] == replacement["answer"])
+                option["text"] += " again"
+            return response, model, usage
+
+    content = Unaffordable()
+    result = bank.generate(RecordingBank(), "en", "B2", content, fixture=True)
+    assert not result.module_id
+    assert result.reasons == ("opportunity_answer_changed", "opportunity_answer_changed")
+    assert content.calls == [
+        "passage", *preflight.STAGES, "questions", "answer_semantics",
+        "rejection_adjudication", "refine", "answer_semantics", "rejection_adjudication",
+    ]
+
+
 @pytest.mark.parametrize("outcome", ["fixed", "persistent", "period", "ellipsis", "ambiguous"])
 def test_choice_answer_mismatch_repairs_the_original_opportunity(outcome, monkeypatch):
     if outcome == "persistent":
-        monkeypatch.setenv("READING_MAX_CALLS_PER_MODULE", "12")
+        # Two refinements, each with its answer review and blind re-solve, after the
+        # passage preflight. A tighter budget stops the second repair on budget instead.
+        monkeypatch.setenv("READING_MAX_CALLS_PER_MODULE", "14")
 
     class ChoiceContent(Content):
         target = None
@@ -556,12 +597,13 @@ def test_allocator_accepts_six_choices_and_no_extracts_with_two_formats():
         select_opportunities(ctx.blueprint, metadata, illegal)
 
 
-def test_budget_skips_combined_revision_without_spending_reserved_calls(monkeypatch):
+def test_budget_uses_shorter_allocation_without_spending_reserved_calls(monkeypatch):
     monkeypatch.setenv("READING_MAX_CALLS_PER_MODULE", "7")
     content = RecoveryContent("semantic-revision")
-    result = bank.generate(RecordingBank(), "en", "B2", content, fixture=True)
-    assert result.module_id is None and result.reasons == ("no_feasible_allocation",)
-    assert content.calls == ["passage", *preflight.STAGES]
+    store = RecordingBank()
+    result = bank.generate(store, "en", "B2", content, fixture=True)
+    assert result.module_id and len(store.accepted[0]["scoring_units"]) == 9
+    assert content.calls == ["passage", *preflight.STAGES, "questions", "review"]
     ((path, journal),) = read_journal(root())
     row = next(event["data"] for event in journal_events(path)
                if event["event"] == "recovery-skipped"
@@ -571,7 +613,7 @@ def test_budget_skips_combined_revision_without_spending_reserved_calls(monkeypa
     assert row["budget"]["reserved_downstream_calls"] == 4
     assert row["required_calls"] == 5
     assert row["deficits"]["question_shortfall"] == 1
-    assert journal["final_status"] == "rejected"
+    assert journal["final_status"] == "approved"
 
 
 def test_combined_revision_leaves_capacity_for_semantic_review_and_blind_solve(monkeypatch):
@@ -654,7 +696,8 @@ def test_later_revisions_leave_calls_for_refinement(limit, rounds, monkeypatch):
             return value, model, usage
 
     content = NeverRepaired("semantic-revision")
-    result = bank.generate(RecordingBank(), "en", "B2", content, fixture=True)
+    store = RecordingBank()
+    result = bank.generate(store, "en", "B2", content, fixture=True)
 
-    assert result.module_id is None
+    assert result.module_id and len(store.accepted[0]["scoring_units"]) == 9
     assert content.calls.count(preflight.PLANNING) == rounds

@@ -1,5 +1,6 @@
 import re
 from contextlib import contextmanager
+from typing import Literal
 from unicodedata import normalize
 
 from app.assessment.reading.contracts import (
@@ -12,6 +13,7 @@ from app.assessment.reading.contracts import (
 )
 
 COMPLETION_BLANK = re.compile(r"_{2,}|\[blank\]", re.IGNORECASE)
+JudgmentRelation = Literal["supported", "contradicted", "unstated"]
 
 
 class ReadingError(ValueError):
@@ -48,6 +50,20 @@ def normal(text: str, *, ignore_case: bool = True, punctuation: str = "") -> str
 def judgment_label(answer: str) -> str:
     label = answer.strip().upper()
     return "NOT_GIVEN" if re.fullmatch(r"NOT(?:\s+|\s*_\s*)GIVEN", label) else label
+
+
+def judgment_key(family: str, relation: JudgmentRelation) -> str:
+    if relation == "unstated":
+        return "NOT_GIVEN"
+    supported, contradicted = (
+        ("TRUE", "FALSE") if family == "TRUE_FALSE_NOT_GIVEN" else ("YES", "NO")
+    )
+    return supported if relation == "supported" else contradicted
+
+
+def judgment_wording(proposition: str) -> str:
+    quotes = str.maketrans({"‘": "'", "’": "'", "“": '"', "”": '"'})
+    return normal(proposition.translate(quotes), ignore_case=False).removesuffix(".").rstrip()
 
 
 def word_count(text: str) -> int:
