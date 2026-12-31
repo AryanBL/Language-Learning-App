@@ -39,14 +39,10 @@ services:
       READING_WORKER_POLL_SECONDS: ${READING_WORKER_POLL_SECONDS:-2}
       READING_GENERATION_CONCURRENCY: ${READING_GENERATION_CONCURRENCY:-2}
       READING_STOCK_PER_BAND: ${READING_STOCK_PER_BAND:-3}
-      # Module budgets. A module must reserve calls for refinement, answer
-      # review and the independent solve after authoring, so the operation
-      # budget has to stay above the five generation operations. Retrying
-      # passage, suitability and opportunity review takes ten operations to
-      # reach the first blind review, so the default leaves room to repair.
-      READING_MAX_CALLS_PER_MODULE: ${READING_MAX_CALLS_PER_MODULE:-16}
-      READING_MAX_HTTP_ATTEMPTS: ${READING_MAX_HTTP_ATTEMPTS:-16}
-      READING_QUESTION_REFINEMENTS: ${READING_QUESTION_REFINEMENTS:-2}
+      # Allow targeted repairs and independent review within bounded budgets.
+      READING_MAX_CALLS_PER_MODULE: ${READING_MAX_CALLS_PER_MODULE:-24}
+      READING_MAX_HTTP_ATTEMPTS: ${READING_MAX_HTTP_ATTEMPTS:-36}
+      READING_QUESTION_REFINEMENTS: ${READING_QUESTION_REFINEMENTS:-3}
       READING_INDEPENDENT_REVIEW_ATTEMPTS: ${READING_INDEPENDENT_REVIEW_ATTEMPTS:-3}
       READING_MODULE_DEADLINE_SECONDS: ${READING_MODULE_DEADLINE_SECONDS:-900}
       # The full module review judges every option of every unit, so its reply is

@@ -1,9 +1,10 @@
-"""Select suitable B2 and C1 bank modules for weighted delivery."""
+"""Select compatible modules for weighted delivery."""
 
 from psycopg.types.json import Jsonb
 
 from app.config import get_settings
 
+from . import policy_v6
 from .compatibility import compatible_pair as compatible_pair
 from .compatibility import find_pair
 
@@ -29,5 +30,13 @@ def supply(db, a, bands):
     ).fetchall()
 
 
-def pair(db, a):
-    return find_pair(supply(db, a, ["B2", "C1"]))
+def bands(attempt):
+    if (attempt.get("reading_config") or {}).get("delivery") == "single_c1":
+        return [policy_v6.DEFAULT_BLUEPRINT]
+    return list(policy_v6.BLUEPRINTS)
+
+
+def select(db, attempt):
+    required = bands(attempt)
+    rows = supply(db, attempt, required)
+    return rows[:1] if len(required) == 1 else find_pair(rows)

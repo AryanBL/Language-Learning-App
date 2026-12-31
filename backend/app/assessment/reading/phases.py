@@ -41,13 +41,13 @@ def assign(db, a, stage):
         or db.execute("SELECT id FROM reading_phases WHERE attempt_id=%s", (a["id"],)).fetchone()
     ):
         raise HTTPException(409, "reading_delivery_changed")
-    selected = prefetch.pair(db, a)
+    selected = prefetch.select(db, a)
     if not selected:
         return "waiting_for_content"
     db.execute(
         """INSERT INTO reading_phases(attempt_id,stage,first_module,second_module) VALUES
             (%s,1,%s,%s)""",
-        (a["id"], *(m["id"] for m in selected)),
+        (a["id"], selected[0]["id"], selected[1]["id"] if len(selected) == 2 else None),
     )
     db.execute("UPDATE assessment_attempts SET state='awaiting_answer' WHERE id=%s", (a["id"],))
 
@@ -120,7 +120,8 @@ def view(db, a, review_available, archived):
             stage DESC LIMIT 1""",
         (a["id"],),
     ).fetchone()
-    max_units = len(row["unit_ids"]) if row else 2 * policy_v6.UNITS_PER_PASSAGE
+    passage_count = (1 + int(row["second_module"] is not None)) if row else len(prefetch.bands(a))
+    max_units = len(row["unit_ids"]) if row else passage_count * policy_v6.UNITS_PER_PASSAGE
     data = dict(stage=1, purpose="base", version=5, max_units=max_units, max_stages=1,
                 completed_units=0)
     if archived or a["reading_abandoned_at"]:
@@ -135,13 +136,13 @@ def view(db, a, review_available, archived):
         return ReadingView(**data, state="complete")
     runtime(a)
     if not row or a["state"] == "generating":
-        return ReadingView(**data, state="ready_to_assign")
+        return ReadingView(**data, state="ready_to_assign", passage_count=passage_count)
     if row["submitted_at"]:
         return ReadingView(**data, state="evaluating")
     data.update(
         delivery_id=row["id"],
         question_count=len(row["unit_ids"]),
-        passage_count=2,
+        passage_count=passage_count,
         duration_seconds=row["duration_seconds"],
     )
     if not row["started_at"]:
@@ -218,7 +219,7 @@ def score(db, a, row, reason):
         points += module.total_correct
         valid += sum(module.passage_answered)
         fixture |= bool(m["provenance"].get("fixture"))
-    level, earned, maximum = policy_v6.placement(weighted_counts)
+    level, earned, maximum = policy_v6.placement(weighted_counts, single_passage=len(evidence) == 1)
     result = dict(
         purpose=row["purpose"],
         correct=points,

@@ -39,7 +39,9 @@ def serve(settings):
         with connect() as db:
             if stop.is_set():
                 return None
-            return inventory.generate_band(db, language, band, target, snapshot, waiting_only)
+            return inventory.generate_band(
+                db, language, band, target, snapshot, waiting_only, pair_stock=False,
+            )
 
     with connect() as db:
         def accepted_candidate(module_id):
@@ -123,7 +125,8 @@ def _foreground(settings, stop, connect, generate):
                             pending = inventory.phased_pending(
                                 db, language, snapshot.obj["blueprints"],
                                 settings.reading_stock_per_band, snapshot,
-                                settings.reading_waiting_only,
+                                settings.reading_waiting_only, pair_stock=False,
+                                stock_blueprints={policy_v6.DEFAULT_BLUEPRINT},
                             )
                             for row, _ in sorted(
                                 pending, key=lambda x: (not x[0]["waiting"], x[0]["compatible"])

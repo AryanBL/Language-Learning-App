@@ -50,10 +50,6 @@ function PhaseIntro({ reading, locale, busy, start }: {
       {reading.question_count} {t("questions", "پرسش")} · {duration} {t("minutes", "دقیقه")}
     </strong>
     <p>{t(
-      "Read both passages and answer their questions. Both passages share one timer.",
-      "هر دو متن و پرسش‌هایشان را بخوانید. هر دو متن یک زمان‌سنج مشترک دارند.",
-    )}</p>
-    <p>{t(
       "You can move freely between questions, skip, flag and change answers before submitting.",
       "می‌توانید میان پرسش‌ها جابه‌جا شوید و پیش از ثبت، پرسش‌ها را رد یا نشانه‌گذاری کنید و پاسخ‌ها را تغییر دهید.",
     )}</p>
@@ -262,9 +258,12 @@ export default function PhasedReading<T extends { reading: ResponseReading | nul
         "Preparing your reading assessment. We are checking again automatically.",
         "داریم ارزیابی خواندن را آماده می‌کنیم و به‌طور خودکار دوباره بررسی می‌کنیم.",
       )} /> : <section className="reading-ready">
-        <p>{t(
-          "Read two passages with 8–10 questions each in one timed session. Questions range from A1 to C2, and harder questions are worth more points.",
-          "در یک نوبت زمان‌دار دو متن بخوانید و به ۸ تا ۱۰ پرسش برای هر متن پاسخ دهید. سطح پرسش‌ها از A1 تا C2 است و پرسش‌های دشوارتر امتیاز بیشتری دارند.",
+        <p>{reading.passage_count === 1 ? t(
+          "Read one passage and answer 8–10 questions in one timed session. Harder questions are worth more points.",
+          "در یک نوبت زمان‌دار یک متن بخوانید و به ۸ تا ۱۰ پرسش پاسخ دهید. پرسش‌های دشوارتر امتیاز بیشتری دارند.",
+        ) : t(
+          "Read two passages with 8–10 questions each in one timed session. Harder questions are worth more points.",
+          "در یک نوبت زمان‌دار دو متن بخوانید و به ۸ تا ۱۰ پرسش برای هر متن پاسخ دهید. پرسش‌های دشوارتر امتیاز بیشتری دارند.",
         )}</p>
         <button type="button" disabled={busy} onClick={() => void assignPhase()}>
           {t("Prepare reading assessment", "آماده‌سازی ارزیابی خواندن")}

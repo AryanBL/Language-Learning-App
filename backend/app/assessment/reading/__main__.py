@@ -19,7 +19,7 @@ from app.assessment.reading.bank import (
     generate,
     resolve_content,
 )
-from app.assessment.reading.policy_v6 import BLUEPRINTS
+from app.assessment.reading.policy_v6 import BLUEPRINTS, DEFAULT_BLUEPRINT
 from app.assessment.reading.text import ReadingError
 from app.assessment.text_ai.capabilities import CUSTOM_PROFILES, MODELS, PROVIDER_NAMES
 from app.assessment.text_ai.configuration import (
@@ -82,7 +82,7 @@ def main():
     commands.add_parser("worker", help="Run the persistent reading inventory worker")
     stock = commands.add_parser("generate", help="Generate and independently review one module")
     stock.add_argument("language", choices=("en",))
-    stock.add_argument("blueprint", choices=BLUEPRINTS)
+    stock.add_argument("blueprint", nargs="?", choices=BLUEPRINTS, default=DEFAULT_BLUEPRINT)
     stock.add_argument("--skill-version", default=None)
     commands.add_parser("worker-health", help="Read worker inventory, activity and cooldowns")
     commands.add_parser("phase-metrics", help="Pilot operation, placement and reservation metrics")
@@ -172,11 +172,8 @@ def main():
             return 0
         if args.command in ("inventory", "replenish"):
             languages = [args.language or "en"]
-            blueprints = (
-                [args.blueprint]
-                if args.blueprint
-                else list(BLUEPRINTS)
-            )
+            default_blueprints = BLUEPRINTS if args.command == "inventory" else (DEFAULT_BLUEPRINT,)
+            blueprints = [args.blueprint] if args.blueprint else list(default_blueprints)
             if args.command == "inventory":
                 print(
                     json.dumps(

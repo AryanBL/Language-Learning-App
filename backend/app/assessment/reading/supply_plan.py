@@ -16,7 +16,12 @@ BASE = ("B2", "C1")
 def demand(db, language, snapshot):
     jobs = {}
     for attempt in stages.waiting_attempts(db, language, snapshot):
-        rows = prefetch.supply(db, attempt, list(BASE))
+        bands = prefetch.bands(attempt)
+        rows = prefetch.supply(db, attempt, bands)
+        if len(bands) == 1:
+            if not rows:
+                jobs.setdefault(bands[0], {})
+            continue
         if find_pair(rows):
             continue
         choices = pair_jobs(language, rows, str(attempt["id"]), snapshot.obj["skill_version"])

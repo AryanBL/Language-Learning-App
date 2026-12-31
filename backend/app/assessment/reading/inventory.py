@@ -67,7 +67,8 @@ def pending_review_modules(db, language):
     ]
 
 
-def phased_pending(db, language, blueprints, target, snapshot, waiting_only, *, pair_stock=True):
+def phased_pending(db, language, blueprints, target, snapshot, waiting_only, *,
+                   pair_stock=True, stock_blueprints=None):
     demand = supply_plan.demand(db, language, snapshot)
     rows = list(inventory(db, language, blueprints, target, snapshot=snapshot, gaps=demand))
     stock = {}
@@ -83,7 +84,7 @@ def phased_pending(db, language, blueprints, target, snapshot, waiting_only, *, 
         band = row["blueprint"]
         if band in demand:
             yield row, demand[band]
-        elif not waiting_only and (
+        elif not waiting_only and (stock_blueprints is None or band in stock_blueprints) and (
             (band in stock and row["compatible"] <= target)
             or (
                 row["compatible"] < target

@@ -91,8 +91,17 @@ def test_duplicate_prompt_identifies_the_repeated_unit():
 
 @pytest.mark.parametrize("mode", ("perfect", "timeout", "combined", "flexible", "mixed"))
 def test_single_stage_reports_and_preserves_saved_draft(request, monkeypatch, mode):
+    from app.assessment import diagnostics, service
     from app.assessment.diagnostics import finalize
-    from app.assessment.reading import fixtures
+    from app.assessment.reading import configuration, fixtures
+
+    def legacy_snapshot(rubric, language):
+        if rubric == configuration.RUBRIC:
+            return inventory._snapshot(language)
+        return None
+
+    monkeypatch.setattr(diagnostics, "snapshot_for_start", legacy_snapshot)
+    monkeypatch.setattr(service, "snapshot_for_start", legacy_snapshot)
 
     if mode == "flexible":
         def flexible_plan(blueprint, **kwargs):
@@ -165,11 +174,12 @@ def test_single_stage_reports_and_preserves_saved_draft(request, monkeypatch, mo
         guard = db.execute(
             "SELECT pg_get_functiondef('reading_phase_guard'::regproc) AS ddl"
         ).fetchone()["ddl"]
-        db.execute(guard.replace("1800*","2*"))
+        db.execute(guard.replace("ELSE 1800 END", "ELSE 2 END"))
     ready = client.post(phases, json={"stage": 1}).json()["reading"]
     assert ready["version"] == 5 and ready["max_stages"] == 1
     assert (ready["passage_count"], ready["question_count"], ready["module"]) == (2, total, None)
     assert ready["max_units"] == total
+    assert ready["duration_seconds"] == (2 if mode == "timeout" else 1800)
     body = dict(delivery_id=ready["delivery_id"], confirmed=True)
     view = client.post(delivery + "/start", json=body).json()["reading"]
     public = view["module"]["scoring_units"]
@@ -311,3 +321,36 @@ def test_stale_individual_attempt_can_be_archived_to_start_with_current_blueprin
     archived = client.post(path + "/reading/archive", json={})
     assert archived.status_code == 200 and archived.json()["reading"]["state"] == "archived"
     assert start(client, profile) != attempt
+
+def test_new_attempt_runs_to_completion_with_only_c1_stock(configured_reading_site):
+    client, db = configured_reading_site
+    attempt = start(client, make_profile(client))
+    attempt_path = f"/api/attempts/{attempt}"
+    phases = f"{attempt_path}/reading/v4/phases"
+    delivery = f"{phases}/1"
+    before = client.get(attempt_path).json()["reading"]
+    assert (before["passage_count"], before["max_units"]) == (1, 10)
+    assert client.post(phases, json={"stage": 1}).status_code == 202
+
+    snapshot = inventory._snapshot("en")
+    assert inventory.generate_band(db, "en", "B2", 3, snapshot, True) is None
+    generated = inventory.generate_band(db, "en", "C1", 3, snapshot, True)
+    assert generated["module_id"], generated
+    module = db.execute(
+        "SELECT * FROM reading_modules WHERE id=%s", (generated["module_id"],)
+    ).fetchone()
+
+    ready = client.post(phases, json={"stage": 1}).json()["reading"]
+    assert (ready["passage_count"], ready["duration_seconds"]) == (1, 900)
+    body = dict(delivery_id=ready["delivery_id"], confirmed=True)
+    view = client.post(delivery + "/start", json=body).json()["reading"]
+    assert len(view["module"]["passages"]) == 1
+    draft = dict(delivery_id=ready["delivery_id"], request_id=str(uuid4()),
+                 base_revision=0, changes=answers(module))
+    assert client.patch(delivery + "/draft", json=draft).json()["revision"] == 1
+    completed = client.post(delivery + "/submit", json={**body, "expected_revision": 1})
+    assert completed.status_code == 200, completed.text
+    result = completed.json()["reading"]["result"]
+    assert [module["band"] for module in result["modules"]] == ["C1"]
+    assert result["level"] == "C2"
+    assert result["weighted"]["points"] == result["weighted"]["max_points"]

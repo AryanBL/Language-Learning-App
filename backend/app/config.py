@@ -141,11 +141,11 @@ class Settings(BaseSettings):
     reading_worker_poll_seconds: float = Field(default=2, ge=0.25, le=60)
     reading_generation_concurrency: int = Field(default=2, ge=1, le=8)
     reading_candidate_attempts: int = Field(default=4, ge=1, le=4)
-    reading_passage_attempts: int = Field(default=3, ge=1, le=3)
-    reading_suitability_attempts: int = Field(default=3, ge=1, le=3)
-    reading_opportunity_discovery_attempts: int = Field(default=3, ge=1, le=3)
-    reading_opportunity_review_attempts: int = Field(default=3, ge=1, le=3)
-    reading_question_attempts: int = Field(default=3, ge=1, le=3)
+    reading_passage_attempts: int = Field(default=3, ge=1)
+    reading_suitability_attempts: int = Field(default=3, ge=1)
+    reading_opportunity_discovery_attempts: int = Field(default=3, ge=1)
+    reading_opportunity_review_attempts: int = Field(default=3, ge=1)
+    reading_question_attempts: int = Field(default=3, ge=1)
     reading_length_repairs: int = Field(default=2, ge=0, le=2)
     reading_transport_retries: int = Field(default=2, ge=0, le=2)
     reading_question_refinements: int = Field(default=3, ge=0, le=3)
@@ -244,8 +244,8 @@ class Settings(BaseSettings):
     # A module that spends a retry on passage, suitability and opportunity review
     # needs ten operations to reach its first blind review, and three more to
     # refine, re-check the answers and solve blindly again.
-    reading_max_calls_per_module: int = Field(default=16, ge=2, le=20)
-    reading_max_http_attempts: int | None = Field(default=None, ge=2, le=30)
+    reading_max_calls_per_module: int = Field(default=24, ge=2)
+    reading_max_http_attempts: int | None = Field(default=36, ge=2)
     reading_attempt_log_directory: str = "artifacts/reading-attempts"
     reading_provider_failure_threshold: int = Field(default=2, ge=1, le=10)
     reading_provider_cooldown_seconds: int = Field(default=60, ge=1, le=3600)

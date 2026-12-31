@@ -612,7 +612,7 @@ def main():
                 parser.error("--live requires a new --artifacts directory")
             if args.campaign and args.recover_from:
                 parser.error("--campaign starts fresh sessions for both levels")
-            trace = new_trace(settings, args.blueprint or "B2") if not args.campaign else None
+            trace = new_trace(settings, args.blueprint or policy_v6.DEFAULT_BLUEPRINT) if not args.campaign else None
             if args.recover_from:
                 prior = load_trace(args.recover_from)
                 if not prior.get("pending"):

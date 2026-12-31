@@ -13,7 +13,8 @@ SNAPSHOT: Final = 6
 VERSION = "reading-routing-7"
 SCORING_VERSION = "reading-objective-8"
 TIMING = "reading-timing-4"
-BLUEPRINTS = ("B2", "C1")
+DEFAULT_BLUEPRINT = "C1"
+BLUEPRINTS = ("B2", DEFAULT_BLUEPRINT)
 MIN_UNITS_PER_PASSAGE = 8
 UNITS_PER_PASSAGE = 10
 WEIGHTS = dict(zip(BANDS, range(1, 7), strict=True))
@@ -30,15 +31,16 @@ def difficulty_counts():
     }
 
 
-def placement(counts):
+def placement(counts, *, single_passage=False):
     points = sum(count.correct * count.weight for count in counts.values())
     maximum = sum(count.total * count.weight for count in counts.values())
-    # Require two demonstrations at the band and a cut based on the delivered questions.
+    # A single passage can have just one question at a given band.
     level = "A1"
     points_below = 0
     for band in BANDS[1:]:
         count = counts[band]
-        if count.correct >= 2 and points >= points_below + 2 * count.weight:
+        required = min(2, count.total) if single_passage else 2
+        if required and count.correct >= required and points >= points_below + required * count.weight:
             level = band
         points_below += count.total * count.weight
     return level, points, maximum

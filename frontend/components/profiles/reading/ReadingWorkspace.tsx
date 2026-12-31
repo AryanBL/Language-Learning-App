@@ -480,7 +480,7 @@ export function ReadingWorkspace<T extends { reading: ReadingView | null }>({
       </footer>
       {review && !locked && (
         <ConfirmDialog
-          title={t("Submit both passages?", "پاسخ‌های هر دو متن ثبت شوند؟")}
+          title={t("Submit your answers?", "پاسخ‌ها ثبت شوند؟")}
           onCancel={() => setReview(false)}
         >
           <p>
@@ -511,7 +511,7 @@ export function ReadingWorkspace<T extends { reading: ReadingView | null }>({
                 void submit();
               }}
             >
-              {t("Submit both passages", "ثبت هر دو متن")}
+              {t("Submit answers", "ثبت پاسخ‌ها")}
             </button>
           </div>
         </ConfirmDialog>

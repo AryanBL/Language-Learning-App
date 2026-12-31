@@ -239,10 +239,6 @@ export default function ThreeSkill({ profile, locale, onReport, section, planRea
         <BandScale level={result.overall} label={local("CEFR bands", "سطوح CEFR")} />
         <p>{local("This is a provisional CEFR-aligned learning placement. Speaking has not yet been assessed.",
           "این تعیین سطح آموزشیِ اولیه بر اساس CEFR است. مهارت گفتن هنوز ارزیابی نشده است.")}</p>
-        {reading && <p>{local(
-          "Reading uses two passages with 10 questions each. The questions span A1 to C2 and carry different weights.",
-          "ارزیابی خواندن شامل دو متن با ۱۰ پرسش برای هر متن است. سطح پرسش‌ها از A1 تا C2 است و امتیازهای متفاوتی دارند.",
-        )}</p>}
         <p>{usesWritingV2 ? local("Reading, listening and adaptive writing samples provide a limited basis for study planning.",
           "نمونه‌های خواندن، شنیدن و نوشتن تطبیقی پوشش محدودی برای برنامه‌ریزی مطالعه دارند.") :
           local("Writing and listening use five tasks each. These samples provide limited coverage.",

@@ -599,6 +599,7 @@ def test_allocator_accepts_six_choices_and_no_extracts_with_two_formats():
 
 def test_budget_uses_shorter_allocation_without_spending_reserved_calls(monkeypatch):
     monkeypatch.setenv("READING_MAX_CALLS_PER_MODULE", "7")
+    monkeypatch.setenv("READING_MAX_HTTP_ATTEMPTS", "7")
     content = RecoveryContent("semantic-revision")
     store = RecordingBank()
     result = bank.generate(store, "en", "B2", content, fixture=True)

@@ -6,7 +6,7 @@ from typing import Literal
 
 from fastapi import HTTPException
 from psycopg.types.json import Jsonb
-from pydantic import TypeAdapter, ValidationError
+from pydantic import Field, TypeAdapter, ValidationError
 
 from app.assessment.contracts import Contract, Language
 from app.assessment.reading import policy_v6, text
@@ -40,6 +40,7 @@ class AssessmentConfig(AssessmentVersions):
     language: Language
     source_manifest: dict[str, str]
     blueprints: dict[str, BlueprintPin]
+    delivery: Literal["single_c1"] | None = Field(default=None, exclude=True)
 
     def versions(self) -> AssessmentVersions:
         return AssessmentVersions.model_validate(
@@ -154,7 +155,11 @@ def resolve(snapshot, language, rubric, *, expected: AssessmentConfig | None = N
             raise text.ReadingError("incompatible_snapshot")
         if expected is None:
             expected = current_config(language, skill_version=config.skill_version)
-        text.require(config == expected, "incompatible_snapshot")
+        text.require(
+            config.model_copy(update={"delivery": None})
+            == expected.model_copy(update={"delivery": None}),
+            "incompatible_snapshot",
+        )
     except (ValidationError, KeyError, text.ReadingError):
         raise HTTPException(409, CONFIGURATION_UNAVAILABLE) from None
     return Runtime(config, policy_v6, policy_v6, OUTPUT)
@@ -167,6 +172,7 @@ def snapshot_for_start(rubric: str, language: Language) -> Jsonb | None:
     try:
         config = current_config(language)
         snapshot = config.model_dump(mode="json")
+        snapshot["delivery"] = "single_c1"
         resolve(snapshot, language, rubric, expected=config)
         return Jsonb(snapshot)
     except (text.ReadingError, HTTPException):

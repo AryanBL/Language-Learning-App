@@ -41,7 +41,7 @@ def waiting_attempts(db, language, snapshot):
     return db.execute(
         """SELECT a.id, a.profile_id, a.language, a.reading_config
            FROM assessment_attempts a LEFT JOIN diagnostics g ON g.id=a.diagnostic_id
-           WHERE a.language=%s AND a.reading_config=%s AND a.state='generating'
+           WHERE a.language=%s AND a.reading_config - 'delivery' = %s AND a.state='generating'
              AND a.reading_abandoned_at IS NULL AND g.abandoned_at IS NULL
              AND g.completed_at IS NULL ORDER BY a.id""",
         (language, snapshot),
@@ -49,11 +49,9 @@ def waiting_attempts(db, language, snapshot):
 
 
 def waiting_blueprints(db, language, snapshot):
-    from . import policy_v6, prefetch
+    from . import supply_plan
 
-    if any(not prefetch.pair(db, attempt) for attempt in waiting_attempts(db, language, snapshot)):
-        return set(policy_v6.BLUEPRINTS)
-    return set()
+    return set(supply_plan.demand(db, language, snapshot))
 
 
 @traced

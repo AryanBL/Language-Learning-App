@@ -1,17 +1,8 @@
 # Reading v2.6.0
 
-A diagnostic pairs one B2 passage and one C1 passage in a single timed phase. Each passage contains 600–950 words in 7–11 paragraphs, with a target of 750 words, and has ten questions covering at least six of the nine Reading competencies. The bank chooses concepts and question families for the individual passage. Grouped tasks are allocated together. Each passage has at least two formats, up to six multiple-choice items and up to four extractive items. Extractive items can assess explicit detail, contextual vocabulary or argument.
+New diagnostics use one C1 passage in a 15-minute session with 8–10 questions. The passage contains 600–950 words in 7–11 paragraphs. Questions sample at least six Reading competencies and at least two formats. Existing two-passage attempts continue with their original B2 and C1 modules and 30-minute timer.
 
-| Question difficulty | B2 passage | C1 passage | Points per correct answer | Placement cut |
-| --- | ---: | ---: | ---: | ---: |
-| A1 | 0 | 0 | — | 0 |
-| A2 | 3 | 2 | 2 | 4 |
-| B1 | 2 | 2 | 3 | 16 |
-| B2 | 2 | 2 | 4 | 30 |
-| C1 | 1 | 2 | 5 | 48 |
-| C2 | 2 | 2 | 6 | 65 |
-
-The maximum is 77 points. Placement uses the highest cut met with at least two correct answers at that band. Zero correct answers yields A1. If there are no valid answers, the report marks A1 as a fallback with insufficient assessment evidence. Competencies without valid response evidence appear as unassessed. The timing and thresholds remain provisional pending calibration with representative learners.
+Correct answers are worth 2 points at A2, 3 at B1, 4 at B2, 5 at C1 and 6 at C2. The placement cut for each band adds the maximum points from lower bands to the points for two correct answers at that band. If the single passage delivers only one question at that band, one correct answer there is sufficient to meet the band requirement. The report uses A1 as the fallback when there are no valid answers. Timing and placement thresholds are provisional.
 
 ## Bank execution
 
@@ -23,9 +14,9 @@ Initial discovery can return up to 24 candidates and supplemental discovery up t
 
 Allocation checks atomic task packages, difficulty quotas, competency coverage, the family mix, extractive limits and conflicts. When a full allocation fails, the backend finds a jointly selectable partial set and reports its gaps and blocked packages to guide supplemental discovery. The exact allocation and partial-set searches have separate limits. The attempt log identifies a search that reached its limit.
 
-Recovery gives passage authoring, suitability, discovery, qualification, question authoring and final review independent limits of up to three attempts, including the initial call. The module operation, HTTP request and deadline budgets take precedence. Suitability reserves one call apiece for discovery, qualification, question authoring and final review. Final review recovery uses the remaining attempts for the frozen questions. If the remaining calls can support a reviewer-directed paragraph repair and requalification, the worker can reserve that work in place of another discovery call. A passage edit retires sentence IDs in rewritten paragraphs. Opportunities with unchanged citations can be carried forward for fresh independent review against the revised whole. Full passage regeneration is the last passage recovery step.
+Recovery gives passage authoring, suitability, discovery, qualification, question authoring and final review separate limits, defaulting to three attempts, including the initial call. Passage authoring, suitability, discovery, qualification and question authoring can use higher configured limits. The module operation, HTTP request and deadline budgets take precedence. Suitability reserves one call apiece for discovery, qualification, question authoring and final review. Final review recovery uses the remaining attempts for the frozen questions. If the remaining calls can support a reviewer-directed paragraph repair and requalification, the worker can reserve that work in place of another discovery call. A passage edit retires sentence IDs in rewritten paragraphs. Opportunities with unchanged citations can be carried forward for fresh independent review against the revised whole. Full passage regeneration is the last passage recovery step.
 
-`READING_MAX_CALLS_PER_MODULE` defaults to 16 operations and accepts 2 to 20. Authoring needs five content operations, and a module that can still be repaired after independent review needs three more for refinement, answer-meaning review and the blind solve. A run that spends one retry each on the passage draft, suitability and opportunity review reaches its first blind review in ten operations, so the default leaves room for that repair rather than exhausting the module on generation. A second discovery revision consequently runs only when the remaining operations can still hold that repair reserve; otherwise the module stops with the operations it used rather than spending them all on allocation. A refinement is admitted only when the whole post-refinement chain fits, so a module is never refined into a state where its answers cannot be re-checked. `READING_MAX_HTTP_ATTEMPTS` independently caps transport attempts, and `READING_MODULE_DEADLINE_SECONDS` bounds the whole module. Compose forwards all three, so raising the operation budget is an `.env` change rather than a code change.
+`READING_MAX_CALLS_PER_MODULE` defaults to 24 operations and `READING_MAX_HTTP_ATTEMPTS` defaults to 36 requests. Both are configurable and the module deadline still bounds the run. Before refining, the worker reserves enough calls to recheck revised answers and run an independent solve. The live diagnostic and manual replenishment default to C1. Use `--blueprint B2` for an explicit B2 run or `--campaign` in the live diagnostic to run both blueprints.
 
 Question authoring uses independently approved opportunities. When the wording of a keyed choice or matching option changes, a separate reviewer compares it with the approved answer in the context of the whole passage, the exact stem and competing options. The reviewer returns `equivalent`, `not_equivalent` or `ambiguous`, with the decisive sentence IDs. An equivalent result accepts the wording. A different or ambiguous answer triggers a repair scoped to the affected question. The approved meaning can change only through independently approved opportunity selection. The blind reviewer still solves and critiques the final set without access to the keys or wording verdicts.
 
@@ -43,7 +34,7 @@ An optional future scoring path could target genuinely open-ended questions with
 
 ## Compatibility and offline verification
 
-Migration 023 updates bank eligibility and the database scoring guard. New attempts pin configuration snapshot 6, the revised B2 and C1 blueprint hashes, and the current scoring and routing policies. Pre-change bank stock, in-progress attempts, and full wire replay traces carry an earlier contract and cannot run under the revised pipeline. The migration fills the revised coverage fields on saved reports using their stored outcomes. Historical scores and placements keep their original policy. Archived provider recordings remain available for focused regression tests.
+Migration 026 adds single-passage delivery to configuration snapshot 6. Attempts already pinned to snapshot 6 without a delivery mode keep their B2/C1 pairing and placement rules. Generation still uses the pinned blueprint and skill hashes for both bands. Archived provider recordings remain available for focused regression tests. Full wire replay also requires the resource and recovery settings stored in its recording.
 
 The system-local attempt journal records raw suitability responses, row validation and automatic corrections, targeted repair instructions, retained and unknown competencies, and the decision to continue. It also records discovery, qualification, allocation, questions and final review. Offline fixtures replay all four suitability responses from the December 30 GapGPT campaign.
 
