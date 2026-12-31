@@ -1,0 +1,88 @@
+{
+  "sequence": 67,
+  "timestamp_utc": "2026-12-31T00:31:54.397258Z",
+  "timestamp_local": "2026-12-31T04:01:54.397258+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-31 04:01:54 +0330",
+  "filename": "20261231-040154+0330",
+  "stage": "refine",
+  "event": "refinement-validated",
+  "status": "passed",
+  "code": null,
+  "section": "Refinement",
+  "data": {
+    "scope": [
+      "q-a-1"
+    ],
+    "changes": [
+      {
+        "slot": "q-a-1",
+        "before": {
+          "slot": "q-a-1",
+          "prompt": "What site-38162453 detail appears at number 1?",
+          "justification": "Fixture",
+          "family": "SHORT_ANSWER",
+          "answer": [
+            "site-38162453-00"
+          ],
+          "normalization": {
+            "ignore_case": true,
+            "surrounding_punctuation": ""
+          },
+          "evidence": {
+            "kind": "text",
+            "anchors": [
+              {
+                "paragraph": "a",
+                "text": "site-38162453-00",
+                "sentence_id": null,
+                "context": null
+              }
+            ],
+            "sentence_ids": []
+          }
+        },
+        "after": {
+          "slot": "q-a-1",
+          "prompt": "What site-38162453 detail appears at number 1? Give the full detail on attempt 1.",
+          "justification": "Fixture",
+          "family": "SHORT_ANSWER",
+          "answer": [
+            "site-38162453-00"
+          ],
+          "normalization": {
+            "ignore_case": true,
+            "surrounding_punctuation": ""
+          },
+          "evidence": {
+            "kind": "text",
+            "anchors": [
+              {
+                "paragraph": "a",
+                "text": "site-38162453-00",
+                "sentence_id": null,
+                "context": null
+              }
+            ],
+            "sentence_ids": []
+          }
+        }
+      }
+    ],
+    "unchanged_slots": [
+      "q-a-10",
+      "q-a-2",
+      "q-a-3",
+      "q-a-4",
+      "q-a-5",
+      "q-a-6",
+      "q-a-7",
+      "q-a-8",
+      "q-a-9"
+    ],
+    "frozen_passage_fingerprint": "2837d8fa38e5b835a2ea1dab71f27426336e23f6dc9cfa692aa5937084a063eb",
+    "requires_fresh_review": true
+  },
+  "artifact": "events/000067-20261231-040154+0330-refine-refinement-validated.json"
+}

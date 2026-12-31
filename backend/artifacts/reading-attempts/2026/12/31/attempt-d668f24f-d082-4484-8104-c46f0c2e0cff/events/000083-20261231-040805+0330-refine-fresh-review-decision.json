@@ -1,0 +1,190 @@
+{
+  "sequence": 83,
+  "timestamp_utc": "2026-12-31T00:38:05.925506Z",
+  "timestamp_local": "2026-12-31T04:08:05.925506+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-31 04:08:05 +0330",
+  "filename": "20261231-040805+0330",
+  "stage": "refine",
+  "event": "fresh-review-decision",
+  "status": "rejected",
+  "code": null,
+  "section": "Refinement",
+  "data": {
+    "original_defects_resolved": false,
+    "remaining_original_defects": [
+      {
+        "stage": "review",
+        "code": "review_ambiguous",
+        "entity": "q-a-1",
+        "path": [
+          "questions",
+          "q-a-1",
+          "prompt"
+        ],
+        "observed": "Two details could satisfy the stem.",
+        "category": "educational",
+        "severity": "blocking",
+        "expected": "Revise the item so only one answer is defensible.",
+        "original": null,
+        "actual": "Two details could satisfy the stem.",
+        "rejection_code": "review_ambiguous",
+        "competency": "R02",
+        "required_correction": "Revise the item so only one answer is defensible.",
+        "immutable_fields": [
+          "passage",
+          "paragraph_ids",
+          "sentence_ids",
+          "group_banks",
+          "question_ids",
+          "allocation",
+          "unaffected_slots",
+          "passage_version",
+          "blueprint_version",
+          "blueprint_hash",
+          "competency",
+          "difficulty",
+          "unaffected_keys",
+          "unaffected_evidence"
+        ],
+        "available_identifiers": [
+          "a",
+          "b",
+          "c",
+          "d",
+          "e",
+          "f",
+          "g",
+          "h",
+          "i",
+          "j",
+          "k",
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "b1",
+          "b2",
+          "b3",
+          "b4",
+          "b5",
+          "b6",
+          "c1",
+          "c2",
+          "c3",
+          "c4",
+          "c5",
+          "d1",
+          "d2",
+          "d3",
+          "d4",
+          "d5",
+          "d6",
+          "e1",
+          "e2",
+          "e3",
+          "e4",
+          "e5",
+          "f1",
+          "f2",
+          "f3",
+          "f4",
+          "f5",
+          "g1",
+          "g2",
+          "g3",
+          "g4",
+          "g5",
+          "g6",
+          "h1",
+          "h2",
+          "h3",
+          "h4",
+          "h5",
+          "i1",
+          "i2",
+          "i3",
+          "i4",
+          "i5",
+          "j1",
+          "j2",
+          "j3",
+          "j4",
+          "j5",
+          "k1",
+          "k2",
+          "k3",
+          "k4",
+          "k5",
+          "k6"
+        ],
+        "passage_context": {
+          "passage": "passage-a",
+          "question_prompt": "What site-36775000 detail appears at number 1?",
+          "paragraphs": [
+            {
+              "ref": "a",
+              "text": "The register lists site-36775000-00, site-36775000-01, site-36775000-alternate. 4680157: During the second visit, each child received a card with a picture of the garden. 4479196: The group met without a formal chair, since nobody had offered to lead the discussion. 5311688: People agreed to keep detailed records and come back before the end of the month. 365800 314597 3903869 8813074 885797 6815724 7128584 5597613 4120915 6513455 3953454 6945810 3087678 1156746"
+            }
+          ],
+          "sentence_ids": [
+            "a1",
+            "a2",
+            "a3",
+            "a4",
+            "a5"
+          ],
+          "full_passage_in_packet": true
+        },
+        "recoverability": "refine_question",
+        "question_id": "unit-f26f505d7ce079ec2e67db73dc103f81",
+        "slot_id": "q-a-1",
+        "family": "SHORT_ANSWER",
+        "difficulty": "A2",
+        "defective_field": [
+          "prompt"
+        ],
+        "reviewer_explanation": "Two details could satisfy the stem.",
+        "supporting_evidence": {
+          "author": {
+            "kind": "text",
+            "anchors": [
+              {
+                "paragraph": "a",
+                "text": "site-36775000-00",
+                "sentence_id": null,
+                "context": null
+              }
+            ],
+            "sentence_ids": []
+          },
+          "independent": []
+        },
+        "repair_action": "rewrite_prompt",
+        "editable_fields": [
+          [
+            "prompt"
+          ]
+        ],
+        "repair_scope": [
+          "q-a-1"
+        ],
+        "rejected_content": "What site-36775000 detail appears at number 1?",
+        "opportunity_id": "o-01",
+        "alternative_opportunities": [
+          {
+            "id": "o-11",
+            "concept": "Alternate opening detail",
+            "families": [
+              "SHORT_ANSWER"
+            ]
+          }
+        ]
+      }
+    ],
+    "new_blocking_defects": []
+  },
+  "artifact": "events/000083-20261231-040805+0330-refine-fresh-review-decision.json"
+}

@@ -1,0 +1,350 @@
+{
+  "sequence": 29,
+  "timestamp_utc": "2026-12-31T00:46:21.185127Z",
+  "timestamp_local": "2026-12-31T04:16:21.185127+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-31 04:16:21 +0330",
+  "filename": "20261231-041621+0330",
+  "stage": "questions",
+  "event": "opportunities-qualified",
+  "status": null,
+  "code": null,
+  "section": "Question generation",
+  "data": {
+    "passage_version": "99a04adec823d88f639c30e153bb411819ccc806d40debf0e76c2603ac4ec6e7",
+    "approved": [
+      {
+        "proposal": {
+          "id": "o-01",
+          "family": "SHORT_ANSWER",
+          "competency": "R02",
+          "difficulty": "A2",
+          "concept": "Fixture concept for o-01",
+          "reasoning": "Fixture reading operation for o-01",
+          "evidence_sentence_ids": [
+            "a1"
+          ],
+          "explanation": "Fixture evidence is available.",
+          "feasibility": "promising",
+          "task_id": null,
+          "judgment_proposition": null
+        },
+        "verdict": {
+          "id": "o-01",
+          "reason": "Fixture opportunity evaluation.",
+          "answer": "site-51383361-00",
+          "judgment_relation": null,
+          "searched_full_passage": false,
+          "evidence_sentence_ids": [
+            "a1"
+          ],
+          "estimated_difficulty": "A2",
+          "quality": "strong",
+          "rejection_code": null,
+          "distractors_feasible": true,
+          "reference": null
+        },
+        "conflicts": []
+      },
+      {
+        "proposal": {
+          "id": "o-03",
+          "family": "VOCABULARY_IN_CONTEXT",
+          "competency": "R03",
+          "difficulty": "A2",
+          "concept": "Fixture concept for o-03",
+          "reasoning": "Fixture reading operation for o-03",
+          "evidence_sentence_ids": [
+            "c1"
+          ],
+          "explanation": "Fixture evidence is available.",
+          "feasibility": "promising",
+          "task_id": null,
+          "judgment_proposition": null
+        },
+        "verdict": {
+          "id": "o-03",
+          "reason": "Fixture opportunity evaluation.",
+          "answer": "Detail 3 choice a",
+          "judgment_relation": null,
+          "searched_full_passage": false,
+          "evidence_sentence_ids": [
+            "c1"
+          ],
+          "estimated_difficulty": "A2",
+          "quality": "strong",
+          "rejection_code": null,
+          "distractors_feasible": true,
+          "reference": null
+        },
+        "conflicts": []
+      },
+      {
+        "proposal": {
+          "id": "o-04",
+          "family": "REFERENCE_IDENTIFICATION",
+          "competency": "R06",
+          "difficulty": "A2",
+          "concept": "Fixture concept for o-04",
+          "reasoning": "Fixture reading operation for o-04",
+          "evidence_sentence_ids": [
+            "b1",
+            "b2"
+          ],
+          "explanation": "Fixture evidence is available.",
+          "feasibility": "promising",
+          "task_id": null,
+          "judgment_proposition": null
+        },
+        "verdict": {
+          "id": "o-04",
+          "reason": "Fixture opportunity evaluation.",
+          "answer": "The register",
+          "judgment_relation": null,
+          "searched_full_passage": false,
+          "evidence_sentence_ids": [
+            "b2",
+            "b1"
+          ],
+          "estimated_difficulty": "A2",
+          "quality": "strong",
+          "rejection_code": null,
+          "distractors_feasible": true,
+          "reference": {
+            "kind": "pronoun",
+            "target": {
+              "sentence_id": "b2",
+              "text": "It",
+              "context": null
+            },
+            "antecedent": {
+              "sentence_id": "b1",
+              "text": "The register",
+              "context": null
+            },
+            "relationship": "The pronoun continues the subject from the preceding sentence."
+          }
+        },
+        "conflicts": []
+      },
+      {
+        "proposal": {
+          "id": "o-05",
+          "family": "MULTIPLE_CHOICE",
+          "competency": "R01",
+          "difficulty": "B1",
+          "concept": "Fixture concept for o-05",
+          "reasoning": "Fixture reading operation for o-05",
+          "evidence_sentence_ids": [
+            "e1",
+            "g1"
+          ],
+          "explanation": "Fixture evidence is available.",
+          "feasibility": "promising",
+          "task_id": null,
+          "judgment_proposition": null
+        },
+        "verdict": {
+          "id": "o-05",
+          "reason": "Fixture opportunity evaluation.",
+          "answer": "Detail 5 choice a",
+          "judgment_relation": null,
+          "searched_full_passage": false,
+          "evidence_sentence_ids": [
+            "e1",
+            "g1"
+          ],
+          "estimated_difficulty": "B1",
+          "quality": "strong",
+          "rejection_code": null,
+          "distractors_feasible": true,
+          "reference": null
+        },
+        "conflicts": []
+      },
+      {
+        "proposal": {
+          "id": "o-06",
+          "family": "MATCHING_SENTENCE_ENDINGS",
+          "competency": "R04",
+          "difficulty": "B1",
+          "concept": "Fixture concept for o-06",
+          "reasoning": "Fixture reading operation for o-06",
+          "evidence_sentence_ids": [
+            "f1"
+          ],
+          "explanation": "Fixture evidence is available.",
+          "feasibility": "promising",
+          "task_id": "g-a",
+          "judgment_proposition": null
+        },
+        "verdict": {
+          "id": "o-06",
+          "reason": "Fixture opportunity evaluation.",
+          "answer": "Endings option b",
+          "judgment_relation": null,
+          "searched_full_passage": false,
+          "evidence_sentence_ids": [
+            "f1"
+          ],
+          "estimated_difficulty": "B1",
+          "quality": "strong",
+          "rejection_code": null,
+          "distractors_feasible": true,
+          "reference": null
+        },
+        "conflicts": []
+      },
+      {
+        "proposal": {
+          "id": "o-07",
+          "family": "MATCHING_SENTENCE_ENDINGS",
+          "competency": "R08",
+          "difficulty": "B2",
+          "concept": "Fixture concept for o-07",
+          "reasoning": "Fixture reading operation for o-07",
+          "evidence_sentence_ids": [
+            "g1"
+          ],
+          "explanation": "Fixture evidence is available.",
+          "feasibility": "promising",
+          "task_id": "g-a",
+          "judgment_proposition": null
+        },
+        "verdict": {
+          "id": "o-07",
+          "reason": "Fixture opportunity evaluation.",
+          "answer": "Endings option c",
+          "judgment_relation": null,
+          "searched_full_passage": false,
+          "evidence_sentence_ids": [
+            "g1"
+          ],
+          "estimated_difficulty": "B2",
+          "quality": "strong",
+          "rejection_code": null,
+          "distractors_feasible": true,
+          "reference": null
+        },
+        "conflicts": []
+      },
+      {
+        "proposal": {
+          "id": "o-08",
+          "family": "MATCHING_SENTENCE_ENDINGS",
+          "competency": "R05",
+          "difficulty": "C2",
+          "concept": "Fixture concept for o-08",
+          "reasoning": "Fixture reading operation for o-08",
+          "evidence_sentence_ids": [
+            "h1"
+          ],
+          "explanation": "Fixture evidence is available.",
+          "feasibility": "promising",
+          "task_id": "g-a",
+          "judgment_proposition": null
+        },
+        "verdict": {
+          "id": "o-08",
+          "reason": "Fixture opportunity evaluation.",
+          "answer": "Endings option d",
+          "judgment_relation": null,
+          "searched_full_passage": false,
+          "evidence_sentence_ids": [
+            "h1"
+          ],
+          "estimated_difficulty": "C2",
+          "quality": "strong",
+          "rejection_code": null,
+          "distractors_feasible": true,
+          "reference": null
+        },
+        "conflicts": []
+      },
+      {
+        "proposal": {
+          "id": "o-09",
+          "family": "MULTIPLE_CHOICE",
+          "competency": "R07",
+          "difficulty": "C1",
+          "concept": "Fixture concept for o-09",
+          "reasoning": "Fixture reading operation for o-09",
+          "evidence_sentence_ids": [
+            "i1"
+          ],
+          "explanation": "Fixture evidence is available.",
+          "feasibility": "promising",
+          "task_id": null,
+          "judgment_proposition": null
+        },
+        "verdict": {
+          "id": "o-09",
+          "reason": "Fixture opportunity evaluation.",
+          "answer": "Detail 9 choice a",
+          "judgment_relation": null,
+          "searched_full_passage": false,
+          "evidence_sentence_ids": [
+            "i1"
+          ],
+          "estimated_difficulty": "C1",
+          "quality": "strong",
+          "rejection_code": null,
+          "distractors_feasible": true,
+          "reference": null
+        },
+        "conflicts": []
+      },
+      {
+        "proposal": {
+          "id": "o-10",
+          "family": "MULTIPLE_CHOICE",
+          "competency": "R09",
+          "difficulty": "C2",
+          "concept": "Fixture concept for o-10",
+          "reasoning": "Fixture reading operation for o-10",
+          "evidence_sentence_ids": [
+            "j1",
+            "a1"
+          ],
+          "explanation": "Fixture evidence is available.",
+          "feasibility": "promising",
+          "task_id": null,
+          "judgment_proposition": null
+        },
+        "verdict": {
+          "id": "o-10",
+          "reason": "Fixture opportunity evaluation.",
+          "answer": "Detail 10 choice a",
+          "judgment_relation": null,
+          "searched_full_passage": false,
+          "evidence_sentence_ids": [
+            "j1",
+            "a1"
+          ],
+          "estimated_difficulty": "C2",
+          "quality": "strong",
+          "rejection_code": null,
+          "distractors_feasible": true,
+          "reference": null
+        },
+        "conflicts": []
+      }
+    ],
+    "discarded": [],
+    "newly_approved": [
+      "o-01",
+      "o-03",
+      "o-04",
+      "o-05",
+      "o-06",
+      "o-07",
+      "o-08",
+      "o-09",
+      "o-10"
+    ],
+    "repaired": {},
+    "retained": []
+  },
+  "artifact": "events/000029-20261231-041621+0330-questions-opportunities-qualified.json"
+}

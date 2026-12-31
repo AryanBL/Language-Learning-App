@@ -1,0 +1,97 @@
+{
+  "sequence": 82,
+  "timestamp_utc": "2026-12-31T00:59:21.168430Z",
+  "timestamp_local": "2026-12-31T04:29:21.168430+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-31 04:29:21 +0330",
+  "filename": "20261231-042921+0330",
+  "stage": "answer_semantics",
+  "event": "semantic-answer-verdict",
+  "status": null,
+  "code": null,
+  "section": null,
+  "data": {
+    "slot": "q-a-5",
+    "opportunity_id": "o-05",
+    "family": "MULTIPLE_CHOICE",
+    "approved_opportunity": {
+      "concept": "Fixture concept for o-05",
+      "reasoning": "Fixture reading operation for o-05",
+      "competency": "R01",
+      "difficulty": "B1"
+    },
+    "prompt": "What site-85471091 detail appears at number 5?",
+    "options": [
+      {
+        "id": "option-11c584a17e1f3ddb1a03d5f984ccf997",
+        "text": "Detail 5 choice d"
+      },
+      {
+        "id": "option-15a6fe572be25bde5c26fad49d471249",
+        "text": "Detail 5 choice c"
+      },
+      {
+        "id": "option-d131d6eb9e651c67f5bc72dde06dd813",
+        "text": "Detail 5 choice b"
+      },
+      {
+        "id": "option-f05af393373ef931a50acd12a961876b",
+        "text": "Detail 5 choice a with different wording again"
+      }
+    ],
+    "keyed_option": {
+      "id": "option-f05af393373ef931a50acd12a961876b",
+      "text": "Detail 5 choice a with different wording again"
+    },
+    "keyed_answer": "option-f05af393373ef931a50acd12a961876b",
+    "approved_answer": "Detail 5 choice a",
+    "evidence_identifiers": [
+      "e1",
+      "g1"
+    ],
+    "authored_evidence": [
+      {
+        "id": "span-4302bc5ff5ff9198aa03e40475dc2126",
+        "passage_id": "passage-153952a6fd24e95cd03135f7a6973270",
+        "paragraph_id": "para-5b4e41730ad6ec3bb6bb3aaa149168e9",
+        "paragraph_ref": "e",
+        "sentence_ids": [
+          "e1"
+        ],
+        "start": 19,
+        "end": 35,
+        "offset_unit": "paragraph_character",
+        "text": "site-85471091-04"
+      },
+      {
+        "id": "span-baac090dabc0bfb06fd039088bf74130",
+        "passage_id": "passage-153952a6fd24e95cd03135f7a6973270",
+        "paragraph_id": "para-88b0f14913d7c0f2e50681dfa5b91344",
+        "paragraph_ref": "g",
+        "sentence_ids": [
+          "g1"
+        ],
+        "start": 0,
+        "end": 35,
+        "offset_unit": "paragraph_character",
+        "text": "The register lists site-85471091-06"
+      }
+    ],
+    "group_context": null,
+    "response_context": {},
+    "target_paragraph": null,
+    "verdict": "not_equivalent",
+    "problem_field": "keyed_option",
+    "grounded": false,
+    "question_compatible": false,
+    "unique": false,
+    "evidence_sentence_ids": [
+      "e1",
+      "g1"
+    ],
+    "explanation": "The key differs from the scripted fixture answer.",
+    "passage_version": "3145a77abc72a7bd4c4886a730b0bdb9a3c67edc97ee570d07d4422143fd2ee1"
+  },
+  "artifact": "events/000082-20261231-042921+0330-answer_semantics-semantic-answer-verdict.json"
+}

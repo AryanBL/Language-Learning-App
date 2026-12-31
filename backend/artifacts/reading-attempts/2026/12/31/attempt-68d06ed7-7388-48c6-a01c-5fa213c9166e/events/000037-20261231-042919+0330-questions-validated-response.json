@@ -1,0 +1,360 @@
+{
+  "sequence": 37,
+  "timestamp_utc": "2026-12-31T00:59:19.385598Z",
+  "timestamp_local": "2026-12-31T04:29:19.385598+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-31 04:29:19 +0330",
+  "filename": "20261231-042919+0330",
+  "stage": "questions",
+  "event": "validated-response",
+  "status": "passed",
+  "code": null,
+  "section": "Question generation",
+  "data": {
+    "passages": [
+      {
+        "slot": "passage-a",
+        "groups": [
+          {
+            "ref": "g-a",
+            "instructions": "Complete the task.",
+            "headers": "[redacted]",
+            "reuse": false,
+            "options": [
+              {
+                "ref": "a",
+                "text": "Endings option a"
+              },
+              {
+                "ref": "b",
+                "text": "Endings option b"
+              },
+              {
+                "ref": "c",
+                "text": "Endings option c"
+              },
+              {
+                "ref": "d",
+                "text": "Endings option d"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "slot": "q-a-1",
+        "prompt": "What site-85471091 detail appears at number 1?",
+        "justification": "Fixture",
+        "family": "SHORT_ANSWER",
+        "answer": [
+          "site-85471091-00"
+        ],
+        "normalization": {
+          "ignore_case": true,
+          "surrounding_punctuation": ""
+        },
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "a",
+              "text": "site-85471091-00",
+              "sentence_id": null,
+              "context": null
+            }
+          ],
+          "sentence_ids": []
+        }
+      },
+      {
+        "slot": "q-a-2",
+        "prompt": "What site-85471091 detail appears at number 2?",
+        "justification": "Fixture",
+        "family": "SHORT_ANSWER",
+        "answer": [
+          "site-85471091-01"
+        ],
+        "normalization": {
+          "ignore_case": true,
+          "surrounding_punctuation": ""
+        },
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "a",
+              "text": "site-85471091-01",
+              "sentence_id": null,
+              "context": null
+            }
+          ],
+          "sentence_ids": []
+        }
+      },
+      {
+        "slot": "q-a-3",
+        "prompt": "What site-85471091 detail appears at number 3?",
+        "justification": "Fixture",
+        "family": "VOCABULARY_IN_CONTEXT",
+        "options": [
+          {
+            "ref": "a",
+            "text": "Detail 3 choice a"
+          },
+          {
+            "ref": "b",
+            "text": "Detail 3 choice b"
+          },
+          {
+            "ref": "c",
+            "text": "Detail 3 choice c"
+          },
+          {
+            "ref": "d",
+            "text": "Detail 3 choice d"
+          }
+        ],
+        "answer": "a",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "c",
+              "text": "site-85471091-02",
+              "sentence_id": null,
+              "context": null
+            }
+          ],
+          "sentence_ids": []
+        }
+      },
+      {
+        "slot": "q-a-4",
+        "prompt": "What site-85471091 detail appears at number 4?",
+        "justification": "Fixture",
+        "family": "REFERENCE_IDENTIFICATION",
+        "candidate_id": "s-f5823ff68ed40c1f5a35d5260932a9",
+        "options": [
+          {
+            "ref": "a",
+            "text": "The register"
+          },
+          {
+            "ref": "b",
+            "text": "The cabinet"
+          },
+          {
+            "ref": "c",
+            "text": "the ledger"
+          },
+          {
+            "ref": "d",
+            "text": "the noticeboard"
+          }
+        ],
+        "answer": "a",
+        "expression": {
+          "paragraph": "b",
+          "text": "It",
+          "sentence_id": null,
+          "context": null
+        },
+        "referent": {
+          "paragraph": "b",
+          "text": "The register",
+          "sentence_id": null,
+          "context": null
+        },
+        "additional_anchors": []
+      },
+      {
+        "slot": "q-a-5",
+        "prompt": "What site-85471091 detail appears at number 5?",
+        "justification": "Fixture",
+        "family": "MULTIPLE_CHOICE",
+        "options": [
+          {
+            "ref": "a",
+            "text": "Detail 5 choice a with different wording"
+          },
+          {
+            "ref": "b",
+            "text": "Detail 5 choice b"
+          },
+          {
+            "ref": "c",
+            "text": "Detail 5 choice c"
+          },
+          {
+            "ref": "d",
+            "text": "Detail 5 choice d"
+          }
+        ],
+        "answer": "a",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "e",
+              "text": "site-85471091-04",
+              "sentence_id": null,
+              "context": null
+            },
+            {
+              "paragraph": "g",
+              "text": "The register lists site-85471091-06",
+              "sentence_id": null,
+              "context": null
+            }
+          ],
+          "sentence_ids": []
+        }
+      },
+      {
+        "slot": "q-a-6",
+        "prompt": "What site-85471091 detail appears at number 6?",
+        "justification": "Fixture",
+        "family": "MATCHING_SENTENCE_ENDINGS",
+        "group": "g-a",
+        "answer": "b",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "f",
+              "text": "site-85471091-05",
+              "sentence_id": null,
+              "context": null
+            }
+          ],
+          "sentence_ids": []
+        }
+      },
+      {
+        "slot": "q-a-7",
+        "prompt": "What site-85471091 detail appears at number 7?",
+        "justification": "Fixture",
+        "family": "MATCHING_SENTENCE_ENDINGS",
+        "group": "g-a",
+        "answer": "c",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "g",
+              "text": "site-85471091-06",
+              "sentence_id": null,
+              "context": null
+            }
+          ],
+          "sentence_ids": []
+        }
+      },
+      {
+        "slot": "q-a-8",
+        "prompt": "What site-85471091 detail appears at number 8?",
+        "justification": "Fixture",
+        "family": "MATCHING_SENTENCE_ENDINGS",
+        "group": "g-a",
+        "answer": "d",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "h",
+              "text": "site-85471091-07",
+              "sentence_id": null,
+              "context": null
+            }
+          ],
+          "sentence_ids": []
+        }
+      },
+      {
+        "slot": "q-a-9",
+        "prompt": "What site-85471091 detail appears at number 9?",
+        "justification": "Fixture",
+        "family": "MULTIPLE_CHOICE",
+        "options": [
+          {
+            "ref": "a",
+            "text": "Detail 9 choice a"
+          },
+          {
+            "ref": "b",
+            "text": "Detail 9 choice b"
+          },
+          {
+            "ref": "c",
+            "text": "Detail 9 choice c"
+          },
+          {
+            "ref": "d",
+            "text": "Detail 9 choice d"
+          }
+        ],
+        "answer": "a",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "i",
+              "text": "site-85471091-08",
+              "sentence_id": null,
+              "context": null
+            }
+          ],
+          "sentence_ids": []
+        }
+      },
+      {
+        "slot": "q-a-10",
+        "prompt": "What site-85471091 detail appears at number 10?",
+        "justification": "Fixture",
+        "family": "MULTIPLE_CHOICE",
+        "options": [
+          {
+            "ref": "a",
+            "text": "Detail 10 choice a"
+          },
+          {
+            "ref": "b",
+            "text": "Detail 10 choice b"
+          },
+          {
+            "ref": "c",
+            "text": "Detail 10 choice c"
+          },
+          {
+            "ref": "d",
+            "text": "Detail 10 choice d"
+          }
+        ],
+        "answer": "a",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "j",
+              "text": "site-85471091-09",
+              "sentence_id": null,
+              "context": null
+            },
+            {
+              "paragraph": "a",
+              "text": "The register lists site-85471091-00, site-85471091-01, site-85471091-alternate",
+              "sentence_id": null,
+              "context": null
+            }
+          ],
+          "sentence_ids": []
+        }
+      }
+    ],
+    "rationale": "Offline fixture"
+  },
+  "artifact": "events/000037-20261231-042919+0330-questions-validated-response.json"
+}

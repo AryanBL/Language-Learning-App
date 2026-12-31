@@ -1,0 +1,169 @@
+{
+  "sequence": 13,
+  "timestamp_utc": "2026-12-31T00:59:14.745756Z",
+  "timestamp_local": "2026-12-31T04:29:14.745756+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-31 04:29:14 +0330",
+  "filename": "20261231-042914+0330",
+  "stage": "passage_suitability",
+  "event": "validated-response",
+  "status": "passed",
+  "code": null,
+  "section": "Passage generation",
+  "data": {
+    "passage_version": "ab38c43130fdd3c589ef6ce6578d6e5b8082a1169de568350766e4ec79ee3ec5",
+    "opportunities": [],
+    "verdicts": [],
+    "conflicts": [],
+    "passage_repairs": [],
+    "passage_issue": null,
+    "metadata_errors": [],
+    "competencies": [
+      {
+        "competency": "R01",
+        "suitability": "strong",
+        "sentence_ids": [
+          "a1"
+        ],
+        "potential_concepts": [
+          "Fixture content for R01"
+        ],
+        "justification": "Fixture passages supply the requisite material.",
+        "viable_families": [
+          "MULTIPLE_CHOICE"
+        ]
+      },
+      {
+        "competency": "R02",
+        "suitability": "strong",
+        "sentence_ids": [
+          "a1"
+        ],
+        "potential_concepts": [
+          "Fixture content for R02"
+        ],
+        "justification": "Fixture passages supply the requisite material.",
+        "viable_families": [
+          "SHORT_ANSWER",
+          "SENTENCE_COMPLETION",
+          "MULTIPLE_CHOICE",
+          "TRUE_FALSE_NOT_GIVEN"
+        ]
+      },
+      {
+        "competency": "R03",
+        "suitability": "strong",
+        "sentence_ids": [
+          "a1"
+        ],
+        "potential_concepts": [
+          "Fixture content for R03"
+        ],
+        "justification": "Fixture passages supply the requisite material.",
+        "viable_families": [
+          "SHORT_ANSWER",
+          "SENTENCE_COMPLETION",
+          "VOCABULARY_IN_CONTEXT",
+          "MULTIPLE_CHOICE"
+        ]
+      },
+      {
+        "competency": "R04",
+        "suitability": "strong",
+        "sentence_ids": [
+          "a1"
+        ],
+        "potential_concepts": [
+          "Fixture content for R04"
+        ],
+        "justification": "Fixture passages supply the requisite material.",
+        "viable_families": [
+          "MULTIPLE_CHOICE",
+          "MATCHING_SENTENCE_ENDINGS"
+        ]
+      },
+      {
+        "competency": "R05",
+        "suitability": "strong",
+        "sentence_ids": [
+          "a1"
+        ],
+        "potential_concepts": [
+          "Fixture content for R05"
+        ],
+        "justification": "Fixture passages supply the requisite material.",
+        "viable_families": [
+          "MULTIPLE_CHOICE",
+          "MATCHING_SENTENCE_ENDINGS"
+        ]
+      },
+      {
+        "competency": "R06",
+        "suitability": "strong",
+        "sentence_ids": [
+          "a1"
+        ],
+        "potential_concepts": [
+          "Fixture content for R06"
+        ],
+        "justification": "Fixture passages supply the requisite material.",
+        "viable_families": [
+          "REFERENCE_IDENTIFICATION",
+          "MATCHING_SENTENCE_ENDINGS"
+        ]
+      },
+      {
+        "competency": "R07",
+        "suitability": "strong",
+        "sentence_ids": [
+          "a1"
+        ],
+        "potential_concepts": [
+          "Fixture content for R07"
+        ],
+        "justification": "Fixture passages supply the requisite material.",
+        "viable_families": [
+          "MULTIPLE_CHOICE",
+          "TRUE_FALSE_NOT_GIVEN",
+          "YES_NO_NOT_GIVEN"
+        ]
+      },
+      {
+        "competency": "R08",
+        "suitability": "strong",
+        "sentence_ids": [
+          "a1"
+        ],
+        "potential_concepts": [
+          "Fixture content for R08"
+        ],
+        "justification": "Fixture passages supply the requisite material.",
+        "viable_families": [
+          "SHORT_ANSWER",
+          "SENTENCE_COMPLETION",
+          "MULTIPLE_CHOICE",
+          "TRUE_FALSE_NOT_GIVEN",
+          "YES_NO_NOT_GIVEN",
+          "MATCHING_SENTENCE_ENDINGS"
+        ]
+      },
+      {
+        "competency": "R09",
+        "suitability": "strong",
+        "sentence_ids": [
+          "a1",
+          "k5"
+        ],
+        "potential_concepts": [
+          "Fixture content for R09"
+        ],
+        "justification": "Fixture passages supply the requisite material.",
+        "viable_families": [
+          "MULTIPLE_CHOICE"
+        ]
+      }
+    ]
+  },
+  "artifact": "events/000013-20261231-042914+0330-passage_suitability-validated-response.json"
+}

@@ -1,0 +1,55 @@
+{
+  "sequence": 83,
+  "timestamp_utc": "2026-12-31T00:31:55.120285Z",
+  "timestamp_local": "2026-12-31T04:01:55.120285+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-31 04:01:55 +0330",
+  "filename": "20261231-040155+0330",
+  "stage": "refine",
+  "event": "fresh-review-decision",
+  "status": "rejected",
+  "code": null,
+  "section": "Refinement",
+  "data": {
+    "original_defects_resolved": false,
+    "remaining_original_defects": [
+      {
+        "stage": "review",
+        "code": "review_ambiguous",
+        "entity": "q-a-1",
+        "path": [
+          "questions",
+          "q-a-1",
+          "prompt"
+        ],
+        "observed": "Two details could satisfy the stem.",
+        "category": "educational",
+        "severity": "blocking",
+        "expected": "Revise the item so only one answer is defensible.",
+        "original": null,
+        "actual": "Two details could satisfy the stem.",
+        "rejection_code": "review_ambiguous",
+        "competency": null,
+        "required_correction": "Revise the item so only one answer is defensible.",
+        "immutable_fields": [
+          "passage",
+          "paragraph_ids",
+          "sentence_ids",
+          "group_banks",
+          "question_ids",
+          "allocation",
+          "unaffected_slots"
+        ],
+        "available_identifiers": [],
+        "passage_context": {
+          "paragraphs": [],
+          "sentence_ids": []
+        },
+        "recoverability": "refine_question"
+      }
+    ],
+    "new_blocking_defects": []
+  },
+  "artifact": "events/000083-20261231-040155+0330-refine-fresh-review-decision.json"
+}

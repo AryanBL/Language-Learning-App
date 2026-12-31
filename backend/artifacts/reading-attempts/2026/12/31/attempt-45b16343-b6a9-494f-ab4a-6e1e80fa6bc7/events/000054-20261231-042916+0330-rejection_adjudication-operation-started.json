@@ -1,0 +1,815 @@
+{
+  "sequence": 54,
+  "timestamp_utc": "2026-12-31T00:59:16.129691Z",
+  "timestamp_local": "2026-12-31T04:29:16.129691+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-31 04:29:16 +0330",
+  "filename": "20261231-042916+0330",
+  "stage": "rejection_adjudication",
+  "event": "operation-started",
+  "status": "running",
+  "code": null,
+  "section": "Reviews",
+  "data": {
+    "module_id": "d24c2750-2f10-44a8-93d4-f4cd7cfdf29c",
+    "operation": "review",
+    "request": {
+      "segment": "rejection_adjudication",
+      "adjudication_policy_version": 1,
+      "passage_version": "ab38c43130fdd3c589ef6ce6578d6e5b8082a1169de568350766e4ec79ee3ec5",
+      "title": "site-43621652",
+      "blueprint": {
+        "id": "B2",
+        "version": "2.6.0",
+        "competency_version": "1.0.0",
+        "intended_use": "full module",
+        "target_band": "B2",
+        "passage_count": 1,
+        "scoring_unit_count": 10,
+        "min_scoring_unit_count": 8,
+        "require_independent_passages": true,
+        "passage_specs": [
+          {
+            "difficulty_ranges": {
+              "A2": {
+                "min": 2,
+                "max": 4
+              },
+              "B1": {
+                "min": 1,
+                "max": 3
+              },
+              "B2": {
+                "min": 1,
+                "max": 3
+              },
+              "C1": {
+                "min": 1,
+                "max": 2
+              },
+              "C2": {
+                "min": 1,
+                "max": 3
+              }
+            },
+            "paragraphs": {
+              "min": 7,
+              "max": 11
+            },
+            "band": "B2",
+            "count": 1,
+            "scoring_units_per_passage": 10,
+            "words": {
+              "min": 600,
+              "max": 950,
+              "target": 750
+            },
+            "genre_purposes": {
+              "opinion_article": "information_and_argument",
+              "feature_article": "information_and_argument",
+              "formal_correspondence": "correspondence",
+              "reflective_narrative": "leisure"
+            },
+            "allowed_topics": [
+              "public services",
+              "technology in daily life",
+              "community decisions"
+            ],
+            "complexity": "Include accessible explicit details throughout the passage alongside nuanced claims, qualifications and perspectives that support C1 and C2 reading demands.",
+            "allowed_competencies": [
+              "R02",
+              "R03",
+              "R06",
+              "R01",
+              "R04",
+              "R08",
+              "R07",
+              "R09",
+              "R05"
+            ],
+            "allowed_families": [
+              "SHORT_ANSWER",
+              "SENTENCE_COMPLETION",
+              "VOCABULARY_IN_CONTEXT",
+              "REFERENCE_IDENTIFICATION",
+              "MULTIPLE_CHOICE",
+              "TRUE_FALSE_NOT_GIVEN",
+              "YES_NO_NOT_GIVEN",
+              "MATCHING_SENTENCE_ENDINGS"
+            ],
+            "extractive_max_words": {
+              "SHORT_ANSWER": 12,
+              "SENTENCE_COMPLETION": 12
+            }
+          }
+        ],
+        "min_distinct_competencies": 6,
+        "min_distinct_families": 2,
+        "max_multiple_choice_units": 6,
+        "extractive_units": {
+          "min": 0,
+          "max": 4
+        },
+        "evidence_minimum": {
+          "anchored_spans_per_answer": 1,
+          "separated_spans_for_R09": 2,
+          "not_given_scope": "all_paragraphs"
+        }
+      },
+      "passage": [
+        {
+          "id": "a1",
+          "paragraph": "a",
+          "start": 0,
+          "end": 79,
+          "text": "The register lists site-43621652-00, site-43621652-01, site-43621652-alternate."
+        },
+        {
+          "id": "a2",
+          "paragraph": "a",
+          "start": 80,
+          "end": 170,
+          "text": "4803913: During the second visit, each child received a card with a picture of the garden."
+        },
+        {
+          "id": "a3",
+          "paragraph": "a",
+          "start": 171,
+          "end": 261,
+          "text": "8085403: During the second visit, each child received a card with a picture of the garden."
+        },
+        {
+          "id": "a4",
+          "paragraph": "a",
+          "start": 262,
+          "end": 362,
+          "text": "7599001: Several neighbours hoped to share the equipment, although the old timetable made that hard."
+        },
+        {
+          "id": "a5",
+          "paragraph": "a",
+          "start": 363,
+          "end": 481,
+          "text": "3889440 2305182 2277365 5795350 6308866 6896123 7374461 1104857 7569122 1823521 4053573 9206593 905771 6476707 6445012"
+        },
+        {
+          "id": "b1",
+          "paragraph": "b",
+          "start": 0,
+          "end": 36,
+          "text": "The register lists site-43621652-03."
+        },
+        {
+          "id": "b2",
+          "paragraph": "b",
+          "start": 37,
+          "end": 48,
+          "text": "It is open."
+        },
+        {
+          "id": "b3",
+          "paragraph": "b",
+          "start": 49,
+          "end": 119,
+          "text": "The cabinet and the ledger are locked, and the noticeboard is covered."
+        },
+        {
+          "id": "b4",
+          "paragraph": "b",
+          "start": 120,
+          "end": 215,
+          "text": "368647: One director worried that changing the entrance would make the building harder to find."
+        },
+        {
+          "id": "b5",
+          "paragraph": "b",
+          "start": 216,
+          "end": 306,
+          "text": "3513442: During the second visit, each child received a card with a picture of the garden."
+        },
+        {
+          "id": "b6",
+          "paragraph": "b",
+          "start": 307,
+          "end": 405,
+          "text": "3392234: The new assistant was patient with callers and always let them explain what had happened."
+        },
+        {
+          "id": "b7",
+          "paragraph": "b",
+          "start": 406,
+          "end": 420,
+          "text": "4319940 972179"
+        },
+        {
+          "id": "c1",
+          "paragraph": "c",
+          "start": 0,
+          "end": 36,
+          "text": "The register lists site-43621652-02."
+        },
+        {
+          "id": "c2",
+          "paragraph": "c",
+          "start": 37,
+          "end": 131,
+          "text": "9882115: Once the shelves were empty, people brought the books down to the tram stop together."
+        },
+        {
+          "id": "c3",
+          "paragraph": "c",
+          "start": 132,
+          "end": 231,
+          "text": "4701623: The manager cancelled the appointment and put the newspapers back on their original shelf."
+        },
+        {
+          "id": "c4",
+          "paragraph": "c",
+          "start": 232,
+          "end": 326,
+          "text": "1523198: Once the shelves were empty, people brought the books down to the tram stop together."
+        },
+        {
+          "id": "c5",
+          "paragraph": "c",
+          "start": 327,
+          "end": 462,
+          "text": "8229945 7384713 3553319 3893514 2004999 6422451 5398330 8494838 9335364 5432079 5081946 8924865 4102280 7445168 8788763 7472564 8987991"
+        },
+        {
+          "id": "d1",
+          "paragraph": "d",
+          "start": 0,
+          "end": 36,
+          "text": "The register lists site-43621652-03."
+        },
+        {
+          "id": "d2",
+          "paragraph": "d",
+          "start": 37,
+          "end": 135,
+          "text": "6208099: Someone suggested putting the sign on the corner, where the afternoon sun would reach it."
+        },
+        {
+          "id": "d3",
+          "paragraph": "d",
+          "start": 136,
+          "end": 235,
+          "text": "5886867: The manager cancelled the appointment and put the newspapers back on their original shelf."
+        },
+        {
+          "id": "d4",
+          "paragraph": "d",
+          "start": 236,
+          "end": 335,
+          "text": "9294331: At first, the application arrived in a sealed envelope that someone left by the main door."
+        },
+        {
+          "id": "d5",
+          "paragraph": "d",
+          "start": 336,
+          "end": 460,
+          "text": "4877082 4647487 88584 6323236 8911519 6801013 6450030 681257 9589447 9239736 1133042 3538994 9056768 7101413 5053808 2904622"
+        },
+        {
+          "id": "e1",
+          "paragraph": "e",
+          "start": 0,
+          "end": 36,
+          "text": "The register lists site-43621652-04."
+        },
+        {
+          "id": "e2",
+          "paragraph": "e",
+          "start": 37,
+          "end": 131,
+          "text": "262589: The group met without a formal chair, since nobody had offered to lead the discussion."
+        },
+        {
+          "id": "e3",
+          "paragraph": "e",
+          "start": 132,
+          "end": 231,
+          "text": "6897798: The manager cancelled the appointment and put the newspapers back on their original shelf."
+        },
+        {
+          "id": "e4",
+          "paragraph": "e",
+          "start": 232,
+          "end": 326,
+          "text": "4778842: Once the shelves were empty, people brought the books down to the tram stop together."
+        },
+        {
+          "id": "e5",
+          "paragraph": "e",
+          "start": 327,
+          "end": 461,
+          "text": "8529822 5718955 5348263 9754866 5402016 527039 8465189 7083525 8117523 7377438 1542661 1132916 2725131 3435374 7416207 3353075 6545166"
+        },
+        {
+          "id": "f1",
+          "paragraph": "f",
+          "start": 0,
+          "end": 36,
+          "text": "The register lists site-43621652-05."
+        },
+        {
+          "id": "f2",
+          "paragraph": "f",
+          "start": 37,
+          "end": 133,
+          "text": "5492283: One director worried that changing the entrance would make the building harder to find."
+        },
+        {
+          "id": "f3",
+          "paragraph": "f",
+          "start": 134,
+          "end": 232,
+          "text": "947071: Before the holidays, the committee asked residents to write one observation on a postcard."
+        },
+        {
+          "id": "f4",
+          "paragraph": "f",
+          "start": 233,
+          "end": 327,
+          "text": "6600223: Once the shelves were empty, people brought the books down to the tram stop together."
+        },
+        {
+          "id": "f5",
+          "paragraph": "f",
+          "start": 328,
+          "end": 426,
+          "text": "5414126: The new assistant was patient with callers and always let them explain what had happened."
+        },
+        {
+          "id": "f6",
+          "paragraph": "f",
+          "start": 427,
+          "end": 442,
+          "text": "9948846 7822222"
+        },
+        {
+          "id": "g1",
+          "paragraph": "g",
+          "start": 0,
+          "end": 36,
+          "text": "The register lists site-43621652-06."
+        },
+        {
+          "id": "g2",
+          "paragraph": "g",
+          "start": 37,
+          "end": 135,
+          "text": "2896046: Someone suggested putting the sign on the corner, where the afternoon sun would reach it."
+        },
+        {
+          "id": "g3",
+          "paragraph": "g",
+          "start": 136,
+          "end": 226,
+          "text": "1404678: People agreed to keep detailed records and come back before the end of the month."
+        },
+        {
+          "id": "g4",
+          "paragraph": "g",
+          "start": 227,
+          "end": 320,
+          "text": "7244063: After lunch, visitors could examine the notes next to the window near the staircase."
+        },
+        {
+          "id": "g5",
+          "paragraph": "g",
+          "start": 321,
+          "end": 454,
+          "text": "3605082 6641775 6184442 6313039 8033945 9814802 8054229 2806309 7500876 2822660 3653492 2816735 7008331 2731598 4905375 2201527 25325"
+        },
+        {
+          "id": "h1",
+          "paragraph": "h",
+          "start": 0,
+          "end": 36,
+          "text": "The register lists site-43621652-07."
+        },
+        {
+          "id": "h2",
+          "paragraph": "h",
+          "start": 37,
+          "end": 126,
+          "text": "679651: People agreed to keep detailed records and come back before the end of the month."
+        },
+        {
+          "id": "h3",
+          "paragraph": "h",
+          "start": 127,
+          "end": 223,
+          "text": "4191577: One director worried that changing the entrance would make the building harder to find."
+        },
+        {
+          "id": "h4",
+          "paragraph": "h",
+          "start": 224,
+          "end": 317,
+          "text": "4467054: After lunch, visitors could examine the notes next to the window near the staircase."
+        },
+        {
+          "id": "h5",
+          "paragraph": "h",
+          "start": 318,
+          "end": 417,
+          "text": "8098000: Before the holidays, the committee asked residents to write one observation on a postcard."
+        },
+        {
+          "id": "h6",
+          "paragraph": "h",
+          "start": 418,
+          "end": 441,
+          "text": "1121057 8781055 1893387"
+        },
+        {
+          "id": "i1",
+          "paragraph": "i",
+          "start": 0,
+          "end": 36,
+          "text": "The register lists site-43621652-08."
+        },
+        {
+          "id": "i2",
+          "paragraph": "i",
+          "start": 37,
+          "end": 136,
+          "text": "7375539: At first, the application arrived in a sealed envelope that someone left by the main door."
+        },
+        {
+          "id": "i3",
+          "paragraph": "i",
+          "start": 137,
+          "end": 230,
+          "text": "1683488: A month earlier, these changes would have seemed impossible to everyone in the room."
+        },
+        {
+          "id": "i4",
+          "paragraph": "i",
+          "start": 231,
+          "end": 316,
+          "text": "3442769: When the rain stopped, the younger volunteers carried every box back inside."
+        },
+        {
+          "id": "i5",
+          "paragraph": "i",
+          "start": 317,
+          "end": 416,
+          "text": "8648412: At first, the application arrived in a sealed envelope that someone left by the main door."
+        },
+        {
+          "id": "i6",
+          "paragraph": "i",
+          "start": 417,
+          "end": 432,
+          "text": "2272999 7308863"
+        },
+        {
+          "id": "j1",
+          "paragraph": "j",
+          "start": 0,
+          "end": 36,
+          "text": "The register lists site-43621652-09."
+        },
+        {
+          "id": "j2",
+          "paragraph": "j",
+          "start": 37,
+          "end": 136,
+          "text": "1807213: The night staff disagreed with the decision and asked the director to leave the gate open."
+        },
+        {
+          "id": "j3",
+          "paragraph": "j",
+          "start": 137,
+          "end": 236,
+          "text": "5886001: Before the holidays, the committee asked residents to write one observation on a postcard."
+        },
+        {
+          "id": "j4",
+          "paragraph": "j",
+          "start": 237,
+          "end": 335,
+          "text": "158862: At first, the application arrived in a sealed envelope that someone left by the main door."
+        },
+        {
+          "id": "j5",
+          "paragraph": "j",
+          "start": 336,
+          "end": 454,
+          "text": "3087100 835436 4237938 3267337 6874708 4647913 3619177 3391338 7505863 7517484 8413286 5453656 8497357 6132620 8879142"
+        },
+        {
+          "id": "k1",
+          "paragraph": "k",
+          "start": 0,
+          "end": 36,
+          "text": "The register lists site-43621652-10."
+        },
+        {
+          "id": "k2",
+          "paragraph": "k",
+          "start": 37,
+          "end": 132,
+          "text": "4520379: The group met without a formal chair, since nobody had offered to lead the discussion."
+        },
+        {
+          "id": "k3",
+          "paragraph": "k",
+          "start": 133,
+          "end": 232,
+          "text": "5462805: The night staff disagreed with the decision and asked the director to leave the gate open."
+        },
+        {
+          "id": "k4",
+          "paragraph": "k",
+          "start": 233,
+          "end": 322,
+          "text": "153126: People agreed to keep detailed records and come back before the end of the month."
+        },
+        {
+          "id": "k5",
+          "paragraph": "k",
+          "start": 323,
+          "end": 440,
+          "text": "3593648 5958690 3856731 2913101 8706247 7691070 6732918 4957919 465067 6469352 3719414 3576974 9657989 4965942 307321"
+        }
+      ],
+      "rejections": [
+        {
+          "id": "45ed58fdd9a13bcc8476c25575c3d02b0c47ff8b6bd755414779c8ea94aa3c64",
+          "rejection": {
+            "stage": "answer_semantics",
+            "code": "opportunity_answer_changed",
+            "entity": "q-a-5",
+            "path": [
+              "questions",
+              "q-a-5",
+              "options"
+            ],
+            "observed": {
+              "slot": "q-a-5",
+              "opportunity_id": "o-05",
+              "family": "MULTIPLE_CHOICE",
+              "approved_opportunity": {
+                "concept": "Fixture concept for o-05",
+                "reasoning": "Fixture reading operation for o-05",
+                "competency": "R01",
+                "difficulty": "B1"
+              },
+              "prompt": "What site-43621652 detail appears at number 5?",
+              "options": [
+                {
+                  "id": "option-405e86d5b6a806f7d83436ed865620de",
+                  "text": "Detail 5 choice b"
+                },
+                {
+                  "id": "option-856062ec5961955f9deae0e23e5898b8",
+                  "text": "Detail 5 choice c"
+                },
+                {
+                  "id": "option-9a358d749daef388b8b278496d7311a6",
+                  "text": "Detail 5 choice a with different wording"
+                },
+                {
+                  "id": "option-f415ffb5055cc51dcb5f59917c99b7b9",
+                  "text": "Detail 5 choice d"
+                }
+              ],
+              "keyed_option": {
+                "id": "option-9a358d749daef388b8b278496d7311a6",
+                "text": "Detail 5 choice a with different wording"
+              },
+              "keyed_answer": "option-9a358d749daef388b8b278496d7311a6",
+              "approved_answer": "Detail 5 choice a",
+              "evidence_identifiers": [
+                "e1",
+                "g1"
+              ],
+              "authored_evidence": [
+                {
+                  "id": "span-bc180656c74b16364874233afd5bec18",
+                  "passage_id": "passage-921eafb39bc20a99d25738b95480b996",
+                  "paragraph_id": "para-cb9d49b4a9d1b55bd2348323864d78dc",
+                  "paragraph_ref": "e",
+                  "sentence_ids": [
+                    "e1"
+                  ],
+                  "start": 19,
+                  "end": 35,
+                  "offset_unit": "paragraph_character",
+                  "text": "site-43621652-04"
+                },
+                {
+                  "id": "span-af05815520e74c8f612e4239ad29eade",
+                  "passage_id": "passage-921eafb39bc20a99d25738b95480b996",
+                  "paragraph_id": "para-60352e7eb4291cd681ce9b3a362b3d8e",
+                  "paragraph_ref": "g",
+                  "sentence_ids": [
+                    "g1"
+                  ],
+                  "start": 0,
+                  "end": 35,
+                  "offset_unit": "paragraph_character",
+                  "text": "The register lists site-43621652-06"
+                }
+              ],
+              "group_context": null,
+              "response_context": {},
+              "target_paragraph": null,
+              "reason": "The key differs from the scripted fixture answer.",
+              "semantic_verdict": "not_equivalent",
+              "problem_field": "keyed_option",
+              "reviewer_sentence_ids": [
+                "e1",
+                "g1"
+              ]
+            },
+            "category": "educational",
+            "severity": null,
+            "expected": "Make the final item express the approved meaning with one grounded answer. Preserve the approved opportunity and the private key.",
+            "original": null,
+            "actual": {
+              "slot": "q-a-5",
+              "opportunity_id": "o-05",
+              "family": "MULTIPLE_CHOICE",
+              "approved_opportunity": {
+                "concept": "Fixture concept for o-05",
+                "reasoning": "Fixture reading operation for o-05",
+                "competency": "R01",
+                "difficulty": "B1"
+              },
+              "prompt": "What site-43621652 detail appears at number 5?",
+              "options": [
+                {
+                  "id": "option-405e86d5b6a806f7d83436ed865620de",
+                  "text": "Detail 5 choice b"
+                },
+                {
+                  "id": "option-856062ec5961955f9deae0e23e5898b8",
+                  "text": "Detail 5 choice c"
+                },
+                {
+                  "id": "option-9a358d749daef388b8b278496d7311a6",
+                  "text": "Detail 5 choice a with different wording"
+                },
+                {
+                  "id": "option-f415ffb5055cc51dcb5f59917c99b7b9",
+                  "text": "Detail 5 choice d"
+                }
+              ],
+              "keyed_option": {
+                "id": "option-9a358d749daef388b8b278496d7311a6",
+                "text": "Detail 5 choice a with different wording"
+              },
+              "keyed_answer": "option-9a358d749daef388b8b278496d7311a6",
+              "approved_answer": "Detail 5 choice a",
+              "evidence_identifiers": [
+                "e1",
+                "g1"
+              ],
+              "authored_evidence": [
+                {
+                  "id": "span-bc180656c74b16364874233afd5bec18",
+                  "passage_id": "passage-921eafb39bc20a99d25738b95480b996",
+                  "paragraph_id": "para-cb9d49b4a9d1b55bd2348323864d78dc",
+                  "paragraph_ref": "e",
+                  "sentence_ids": [
+                    "e1"
+                  ],
+                  "start": 19,
+                  "end": 35,
+                  "offset_unit": "paragraph_character",
+                  "text": "site-43621652-04"
+                },
+                {
+                  "id": "span-af05815520e74c8f612e4239ad29eade",
+                  "passage_id": "passage-921eafb39bc20a99d25738b95480b996",
+                  "paragraph_id": "para-60352e7eb4291cd681ce9b3a362b3d8e",
+                  "paragraph_ref": "g",
+                  "sentence_ids": [
+                    "g1"
+                  ],
+                  "start": 0,
+                  "end": 35,
+                  "offset_unit": "paragraph_character",
+                  "text": "The register lists site-43621652-06"
+                }
+              ],
+              "group_context": null,
+              "response_context": {},
+              "target_paragraph": null,
+              "reason": "The key differs from the scripted fixture answer.",
+              "semantic_verdict": "not_equivalent",
+              "problem_field": "keyed_option",
+              "reviewer_sentence_ids": [
+                "e1",
+                "g1"
+              ]
+            },
+            "rejection_code": "opportunity_answer_changed",
+            "competency": null,
+            "required_correction": "Make the final item express the approved meaning with one grounded answer. Preserve the approved opportunity and the private key.",
+            "immutable_fields": [
+              "passage",
+              "paragraph_ids",
+              "sentence_ids",
+              "group_banks",
+              "question_ids",
+              "allocation",
+              "unaffected_slots"
+            ],
+            "available_identifiers": [],
+            "passage_context": {
+              "paragraphs": [],
+              "sentence_ids": []
+            },
+            "recoverability": "refine_question"
+          },
+          "content": {
+            "slot": "q-a-5",
+            "opportunity_id": "o-05",
+            "family": "MULTIPLE_CHOICE",
+            "approved_opportunity": {
+              "concept": "Fixture concept for o-05",
+              "reasoning": "Fixture reading operation for o-05",
+              "competency": "R01",
+              "difficulty": "B1"
+            },
+            "prompt": "What site-43621652 detail appears at number 5?",
+            "options": [
+              {
+                "id": "option-405e86d5b6a806f7d83436ed865620de",
+                "text": "Detail 5 choice b"
+              },
+              {
+                "id": "option-856062ec5961955f9deae0e23e5898b8",
+                "text": "Detail 5 choice c"
+              },
+              {
+                "id": "option-9a358d749daef388b8b278496d7311a6",
+                "text": "Detail 5 choice a with different wording"
+              },
+              {
+                "id": "option-f415ffb5055cc51dcb5f59917c99b7b9",
+                "text": "Detail 5 choice d"
+              }
+            ],
+            "keyed_option": {
+              "id": "option-9a358d749daef388b8b278496d7311a6",
+              "text": "Detail 5 choice a with different wording"
+            },
+            "keyed_answer": "option-9a358d749daef388b8b278496d7311a6",
+            "approved_answer": "Detail 5 choice a",
+            "evidence_identifiers": [
+              "e1",
+              "g1"
+            ],
+            "authored_evidence": [
+              {
+                "id": "span-bc180656c74b16364874233afd5bec18",
+                "passage_id": "passage-921eafb39bc20a99d25738b95480b996",
+                "paragraph_id": "para-cb9d49b4a9d1b55bd2348323864d78dc",
+                "paragraph_ref": "e",
+                "sentence_ids": [
+                  "e1"
+                ],
+                "start": 19,
+                "end": 35,
+                "offset_unit": "paragraph_character",
+                "text": "site-43621652-04"
+              },
+              {
+                "id": "span-af05815520e74c8f612e4239ad29eade",
+                "passage_id": "passage-921eafb39bc20a99d25738b95480b996",
+                "paragraph_id": "para-60352e7eb4291cd681ce9b3a362b3d8e",
+                "paragraph_ref": "g",
+                "sentence_ids": [
+                  "g1"
+                ],
+                "start": 0,
+                "end": 35,
+                "offset_unit": "paragraph_character",
+                "text": "The register lists site-43621652-06"
+              }
+            ],
+            "group_context": null,
+            "response_context": {},
+            "target_paragraph": null
+          },
+          "evidence_sentence_ids": [
+            "e1",
+            "g1"
+          ],
+          "required_evidence_sentence_ids": []
+        }
+      ],
+      "_http_reserve": 1
+    }
+  },
+  "artifact": "events/000054-20261231-042916+0330-rejection_adjudication-operation-started.json"
+}

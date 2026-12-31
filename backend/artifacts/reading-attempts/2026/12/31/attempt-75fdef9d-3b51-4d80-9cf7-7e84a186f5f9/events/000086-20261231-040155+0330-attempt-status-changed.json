@@ -1,0 +1,70 @@
+{
+  "sequence": 86,
+  "timestamp_utc": "2026-12-31T00:31:55.299510Z",
+  "timestamp_local": "2026-12-31T04:01:55.299510+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-31 04:01:55 +0330",
+  "filename": "20261231-040155+0330",
+  "stage": "attempt",
+  "event": "status-changed",
+  "status": "rejected",
+  "code": null,
+  "section": null,
+  "data": {
+    "reason": "review_ambiguous",
+    "chain_operations": 8,
+    "elapsed_ms": 3829,
+    "usage": {
+      "operations": 8,
+      "requests_attempted": 0,
+      "responses_received": 0,
+      "validation_failures": 0,
+      "total_tokens": {
+        "sum": 80,
+        "observations": 8
+      }
+    },
+    "passage_word_counts": {
+      "initial_words": 748,
+      "final_words": 748
+    },
+    "retry_counters": {
+      "candidate_attempts": 1,
+      "candidate_retries": 0,
+      "passage_draft_repairs": 0,
+      "passage_length_repairs": 0,
+      "passage_opportunity_repairs": 0,
+      "opportunity_retries": 0,
+      "suitability_schema_corrections": 0,
+      "opportunity_schema_corrections": 0,
+      "opportunity_review_schema_corrections": 0,
+      "opportunity_semantic_revisions": 0,
+      "transport_retries": 0,
+      "provider_response_retries": 0,
+      "wire_compatibility_retries": 0,
+      "question_generation_repairs": 0,
+      "question_refinements": 1,
+      "independent_review_repairs": 0
+    },
+    "stages": {
+      "refine_draft": "passed",
+      "reference_resolution": "passed",
+      "assembly": "passed",
+      "canonical_schema": "passed",
+      "educational_validation": "passed",
+      "refinement": "validated",
+      "review_draft": "passed",
+      "review_assembly": "passed",
+      "review": "failed"
+    },
+    "adjudication_by_rule": {},
+    "adjudication_outcomes": {},
+    "reported_cost": "Not available",
+    "generation_started_at": "2026-12-31T00:31:51.639506Z",
+    "generation_completed_at": "2026-12-31T00:31:55.299510Z",
+    "generation_duration_ms": 3649,
+    "generation_duration_seconds": 3.649
+  },
+  "artifact": "events/000086-20261231-040155+0330-attempt-status-changed.json"
+}

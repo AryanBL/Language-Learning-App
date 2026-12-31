@@ -1,0 +1,164 @@
+{
+  "sequence": 2,
+  "timestamp_utc": "2026-12-31T00:38:02.273205Z",
+  "timestamp_local": "2026-12-31T04:08:02.273205+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-31 04:08:02 +0330",
+  "filename": "20261231-040802+0330",
+  "stage": "configuration",
+  "event": "assessment-contract",
+  "status": "passed",
+  "code": null,
+  "section": "Generation configuration",
+  "data": {
+    "module_id": "1310a7e9-79c5-46cf-aa00-4d9e0bd31657",
+    "blueprint": {
+      "id": "B2",
+      "version": "2.6.0",
+      "competency_version": "1.0.0",
+      "intended_use": "full module",
+      "target_band": "B2",
+      "passage_count": 1,
+      "scoring_unit_count": 10,
+      "require_independent_passages": true,
+      "passage_specs": [
+        {
+          "difficulty_ranges": {
+            "A2": {
+              "min": 2,
+              "max": 4
+            },
+            "B1": {
+              "min": 1,
+              "max": 3
+            },
+            "B2": {
+              "min": 1,
+              "max": 3
+            },
+            "C1": {
+              "min": 1,
+              "max": 2
+            },
+            "C2": {
+              "min": 1,
+              "max": 3
+            }
+          },
+          "paragraphs": {
+            "min": 7,
+            "max": 11
+          },
+          "band": "B2",
+          "count": 1,
+          "scoring_units_per_passage": 10,
+          "words": {
+            "min": 600,
+            "max": 950,
+            "target": 750
+          },
+          "genre_purposes": {
+            "opinion_article": "information_and_argument",
+            "feature_article": "information_and_argument",
+            "formal_correspondence": "correspondence",
+            "reflective_narrative": "leisure"
+          },
+          "allowed_topics": [
+            "public services",
+            "technology in daily life",
+            "community decisions"
+          ],
+          "complexity": "Include accessible explicit details throughout the passage alongside nuanced claims, qualifications and perspectives that support C1 and C2 reading demands.",
+          "allowed_competencies": [
+            "R02",
+            "R03",
+            "R06",
+            "R01",
+            "R04",
+            "R08",
+            "R07",
+            "R09",
+            "R05"
+          ],
+          "allowed_families": [
+            "SHORT_ANSWER",
+            "SENTENCE_COMPLETION",
+            "VOCABULARY_IN_CONTEXT",
+            "REFERENCE_IDENTIFICATION",
+            "MULTIPLE_CHOICE",
+            "TRUE_FALSE_NOT_GIVEN",
+            "YES_NO_NOT_GIVEN",
+            "MATCHING_SENTENCE_ENDINGS"
+          ],
+          "extractive_max_words": {
+            "SHORT_ANSWER": 12,
+            "SENTENCE_COMPLETION": 12
+          }
+        }
+      ],
+      "min_distinct_competencies": 6,
+      "min_distinct_families": 2,
+      "max_multiple_choice_units": 6,
+      "extractive_units": {
+        "min": 0,
+        "max": 4
+      },
+      "evidence_minimum": {
+        "anchored_spans_per_answer": 1,
+        "separated_spans_for_R09": 2,
+        "not_given_scope": "all_paragraphs"
+      }
+    },
+    "slots": [
+      {
+        "slot": "passage-a",
+        "band": "B2",
+        "genre": "opinion_article",
+        "topic": "public services",
+        "purpose": "information_and_argument",
+        "words": {
+          "min": 600,
+          "max": 950,
+          "target": 750
+        },
+        "questions": [],
+        "word_budget": [
+          55,
+          86
+        ],
+        "groups": [],
+        "paragraphs": {
+          "min": 7,
+          "max": 11
+        },
+        "complexity": "Include accessible explicit details throughout the passage alongside nuanced claims, qualifications and perspectives that support C1 and C2 reading demands."
+      }
+    ],
+    "blueprint_version": "2.6.0",
+    "blueprint_hash": "daa98d62b2df40e601e7099f0b3b4416a98a096ff0612846ae99b0d13a3c22f8",
+    "stage_configuration": {
+      "provider": "injected"
+    },
+    "budgets": {
+      "operations": 10,
+      "http": 16,
+      "recovery_attempts": 3,
+      "candidate_attempts": 4,
+      "length_repairs_per_candidate": 2,
+      "transport_retries_per_operation": 2,
+      "stage_attempt_limits": {
+        "passage": 2,
+        "passage_suitability": 3,
+        "question_feasibility": 3,
+        "opportunity_review": 3,
+        "questions": 2,
+        "review": 3
+      },
+      "question_refinements_per_candidate": 2,
+      "independent_review_attempts": 3,
+      "deadline_at": "2026-12-31T00:53:02.259459+00:00"
+    }
+  },
+  "artifact": "events/000002-20261231-040802+0330-configuration-assessment-contract.json"
+}

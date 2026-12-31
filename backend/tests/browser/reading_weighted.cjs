@@ -37,7 +37,7 @@ const puppeteer = require(process.env.PUPPETEER_MODULE || "puppeteer");
     await press("Review and submit");
     const submitted = page.waitForResponse(response =>
       response.url().endsWith("/reading/v4/phases/1/submit") && response.ok());
-    await press("Submit both passages", "dialog[open]");
+    await press("Submit answers", "dialog[open]");
     const result = await (await submitted).json();
     assert.equal(result.reading.version, 5);
     assert.equal(result.reading.state, "complete");

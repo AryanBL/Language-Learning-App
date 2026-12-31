@@ -238,7 +238,7 @@ async function assertCommunicationTrace() {
             } else await page.select(`${field} select`, answer);
           }
           await button(skillStep, fa ? 'بازبینی و ثبت' : 'Review and submit');
-          await button('dialog[open]', fa ? 'ثبت هر دو متن' : 'Submit both passages');
+          await button('dialog[open]', fa ? 'ثبت پاسخ‌ها' : 'Submit answers');
         } else await button(skillStep, fa ? 'ادامه' : 'Continue');
         for (let n = 1; skill !== 'reading' && n <= 5; n++) {
           await page.waitForFunction((sel, n) =>

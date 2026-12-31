@@ -1,0 +1,27 @@
+{
+  "sequence": 34,
+  "timestamp_utc": "2026-12-31T00:31:53.061502Z",
+  "timestamp_local": "2026-12-31T04:01:53.061502+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-31 04:01:53 +0330",
+  "filename": "20261231-040153+0330",
+  "stage": "questions",
+  "event": "stage-request-budget",
+  "status": null,
+  "code": null,
+  "section": null,
+  "data": {
+    "attempt": 1,
+    "attempts_remaining_in_request": 1,
+    "remaining_stage_attempts": {
+      "passage_suitability": 2,
+      "question_feasibility": 2,
+      "opportunity_review": 2
+    },
+    "reserved_downstream_calls": 1,
+    "global_operations_remaining": 6,
+    "global_http_requests_remaining": 12
+  },
+  "artifact": "events/000034-20261231-040153+0330-questions-stage-request-budget.json"
+}

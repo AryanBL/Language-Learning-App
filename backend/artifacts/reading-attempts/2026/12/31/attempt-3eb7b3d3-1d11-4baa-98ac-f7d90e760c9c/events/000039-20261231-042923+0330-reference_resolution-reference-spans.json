@@ -1,0 +1,58 @@
+{
+  "sequence": 39,
+  "timestamp_utc": "2026-12-31T00:59:23.315475Z",
+  "timestamp_local": "2026-12-31T04:29:23.315475+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-31 04:29:23 +0330",
+  "filename": "20261231-042923+0330",
+  "stage": "reference_resolution",
+  "event": "reference-spans",
+  "status": null,
+  "code": null,
+  "section": "Question generation",
+  "data": {
+    "slot": "q-a-4",
+    "opportunity_id": "o-04",
+    "target_span_id": "s-498a4549c12425ddce56a3dfe04761",
+    "options": {
+      "a": {
+        "span_id": "s-d568bdc0259b2f39b6713b12bb99d8",
+        "paragraph": "b",
+        "text": "The register",
+        "sentence_id": "b1",
+        "context": null,
+        "start": 0,
+        "end": 12
+      },
+      "b": {
+        "span_id": "s-4c435994a8e89215c94eab60fcdf76",
+        "paragraph": "b",
+        "text": "The cabinet",
+        "sentence_id": "b3",
+        "context": null,
+        "start": 48,
+        "end": 59
+      },
+      "c": {
+        "span_id": "s-24b585e7f3ba59a7934640ef8196b8",
+        "paragraph": "b",
+        "text": "the ledger",
+        "sentence_id": "b3",
+        "context": null,
+        "start": 64,
+        "end": 74
+      },
+      "d": {
+        "span_id": "s-14d737170d0eb5f07274bb61d616dd",
+        "paragraph": "b",
+        "text": "the noticeboard",
+        "sentence_id": "b3",
+        "context": null,
+        "start": 91,
+        "end": 106
+      }
+    }
+  },
+  "artifact": "events/000039-20261231-042923+0330-reference_resolution-reference-spans.json"
+}

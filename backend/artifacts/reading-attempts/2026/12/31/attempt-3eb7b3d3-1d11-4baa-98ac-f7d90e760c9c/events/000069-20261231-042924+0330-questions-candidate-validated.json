@@ -1,0 +1,581 @@
+{
+  "sequence": 69,
+  "timestamp_utc": "2026-12-31T00:59:24.493736Z",
+  "timestamp_local": "2026-12-31T04:29:24.493736+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-31 04:29:24 +0330",
+  "filename": "20261231-042924+0330",
+  "stage": "questions",
+  "event": "candidate-validated",
+  "status": "passed",
+  "code": null,
+  "section": "Question generation",
+  "data": {
+    "questions": [
+      {
+        "difficulty": "A2",
+        "id": "unit-567c378e163a757f6e76096d73bcc3a9",
+        "passage_id": "passage-4f69a6dfb675befbe967ce402ae056cd",
+        "target_band": "B2",
+        "competency": "R02",
+        "prompt": "What site-2091174 detail appears at number 1?",
+        "family": "SHORT_ANSWER",
+        "response": {
+          "max_words": 12
+        }
+      },
+      {
+        "difficulty": "B2",
+        "id": "unit-37be2745d31757c5ac94492c617b44d5",
+        "passage_id": "passage-4f69a6dfb675befbe967ce402ae056cd",
+        "target_band": "B2",
+        "competency": "R02",
+        "prompt": "What site-2091174 detail appears at number 2?",
+        "family": "SHORT_ANSWER",
+        "response": {
+          "max_words": 12
+        }
+      },
+      {
+        "difficulty": "A2",
+        "id": "unit-48496e79d67092f8f9641e72586c5b5e",
+        "passage_id": "passage-4f69a6dfb675befbe967ce402ae056cd",
+        "target_band": "B2",
+        "competency": "R03",
+        "prompt": "What site-2091174 detail appears at number 3?",
+        "family": "VOCABULARY_IN_CONTEXT",
+        "response": {
+          "options": [
+            {
+              "id": "option-0d46b2b3d491c9068360d457a3da5685",
+              "text": "Detail 3 choice b"
+            },
+            {
+              "id": "option-afef2aa997e7a94f726cd91709794d54",
+              "text": "Detail 3 choice a"
+            },
+            {
+              "id": "option-b7b5e6b0b69b3cf818fee05e49cb6ca2",
+              "text": "Detail 3 choice d"
+            },
+            {
+              "id": "option-bd08c5c8500feb588971c40c9196ecdd",
+              "text": "Detail 3 choice c"
+            }
+          ]
+        }
+      },
+      {
+        "difficulty": "A2",
+        "id": "unit-76f615ee71fc64f9bb0ee9f93dc35822",
+        "passage_id": "passage-4f69a6dfb675befbe967ce402ae056cd",
+        "target_band": "B2",
+        "competency": "R06",
+        "prompt": "In paragraph B, what does “It” refer to?",
+        "family": "REFERENCE_IDENTIFICATION",
+        "response": {
+          "options": [
+            {
+              "id": "option-56f262d5d51bc2ca88117a16dd2cb882",
+              "text": "The register"
+            },
+            {
+              "id": "option-ab608793dd39be34d158779d569a3286",
+              "text": "The cabinet"
+            },
+            {
+              "id": "option-bb3df6d21e006b800a8ac05fd788187e",
+              "text": "the ledger"
+            },
+            {
+              "id": "option-f38c56d2d76427a819dbe6c955e45e95",
+              "text": "the noticeboard"
+            }
+          ],
+          "expression": {
+            "id": "expression-5918cb58e4b5d54ea08ca840264bff85",
+            "passage_id": "passage-4f69a6dfb675befbe967ce402ae056cd",
+            "paragraph_id": "para-b45e9e6fcd7ee1ff954846e66508d4be",
+            "start": 36,
+            "end": 38,
+            "text": "It"
+          }
+        }
+      },
+      {
+        "difficulty": "B1",
+        "id": "unit-d83f6ee974652c515661b0d63bf1e424",
+        "passage_id": "passage-4f69a6dfb675befbe967ce402ae056cd",
+        "target_band": "B2",
+        "competency": "R01",
+        "prompt": "What site-2091174 detail appears at number 5?",
+        "family": "MULTIPLE_CHOICE",
+        "response": {
+          "options": [
+            {
+              "id": "option-0c83743eed204ab4efd2c8b07a14b7a9",
+              "text": "Detail 5 choice b"
+            },
+            {
+              "id": "option-62b9b398cc04c3774f927b9aef4a1cdf",
+              "text": "Detail 5 choice a with different wording again"
+            },
+            {
+              "id": "option-93d2beddc87a26144396a69e894f9da3",
+              "text": "Detail 5 choice c"
+            },
+            {
+              "id": "option-b96d2265a96fd39dc1c4f5dad5f80c1e",
+              "text": "Detail 5 choice d"
+            }
+          ]
+        }
+      },
+      {
+        "difficulty": "B1",
+        "task_id": "group-23b0cebb430326526cbe3a4aaae7fe07",
+        "id": "unit-f318c09c90b163dae38e046f9b7710fd",
+        "passage_id": "passage-4f69a6dfb675befbe967ce402ae056cd",
+        "target_band": "B2",
+        "competency": "R04",
+        "prompt": "What site-2091174 detail appears at number 6?",
+        "family": "MATCHING_SENTENCE_ENDINGS",
+        "response": {
+          "group_id": "group-23b0cebb430326526cbe3a4aaae7fe07"
+        }
+      },
+      {
+        "difficulty": "B2",
+        "task_id": "group-23b0cebb430326526cbe3a4aaae7fe07",
+        "id": "unit-c709c4fe76ba3cbac32b8be245b6ac7c",
+        "passage_id": "passage-4f69a6dfb675befbe967ce402ae056cd",
+        "target_band": "B2",
+        "competency": "R08",
+        "prompt": "What site-2091174 detail appears at number 7?",
+        "family": "MATCHING_SENTENCE_ENDINGS",
+        "response": {
+          "group_id": "group-23b0cebb430326526cbe3a4aaae7fe07"
+        }
+      },
+      {
+        "difficulty": "C2",
+        "task_id": "group-23b0cebb430326526cbe3a4aaae7fe07",
+        "id": "unit-f1df688219774055e5fdb33cba2ce898",
+        "passage_id": "passage-4f69a6dfb675befbe967ce402ae056cd",
+        "target_band": "B2",
+        "competency": "R05",
+        "prompt": "What site-2091174 detail appears at number 8?",
+        "family": "MATCHING_SENTENCE_ENDINGS",
+        "response": {
+          "group_id": "group-23b0cebb430326526cbe3a4aaae7fe07"
+        }
+      },
+      {
+        "difficulty": "C1",
+        "id": "unit-fb96680b5d9d0f659ff12c9138b938d6",
+        "passage_id": "passage-4f69a6dfb675befbe967ce402ae056cd",
+        "target_band": "B2",
+        "competency": "R07",
+        "prompt": "What site-2091174 detail appears at number 9?",
+        "family": "MULTIPLE_CHOICE",
+        "response": {
+          "options": [
+            {
+              "id": "option-32c8b5c2c928dcd816b3eb5a3ecc57ee",
+              "text": "Detail 9 choice d"
+            },
+            {
+              "id": "option-6b71205df2f50aeda1bbd04bb1216dab",
+              "text": "Detail 9 choice c"
+            },
+            {
+              "id": "option-7cb9465945007130c2f8acf99ddb8644",
+              "text": "Detail 9 choice b"
+            },
+            {
+              "id": "option-bacf415d111c7ed8d5bf8412c2561218",
+              "text": "Detail 9 choice a"
+            }
+          ]
+        }
+      },
+      {
+        "difficulty": "C2",
+        "id": "unit-6e6b065da0b799afaa7c9ba8af10f7db",
+        "passage_id": "passage-4f69a6dfb675befbe967ce402ae056cd",
+        "target_band": "B2",
+        "competency": "R09",
+        "prompt": "What site-2091174 detail appears at number 10?",
+        "family": "MULTIPLE_CHOICE",
+        "response": {
+          "options": [
+            {
+              "id": "option-07db9d15ec7bd0f3be62baebf085d80e",
+              "text": "Detail 10 choice a"
+            },
+            {
+              "id": "option-2c1695d9c04d252d761e4bc9beb06d4e",
+              "text": "Detail 10 choice b"
+            },
+            {
+              "id": "option-74dd9bd6137b059713bfe5a3fef3e36f",
+              "text": "Detail 10 choice c"
+            },
+            {
+              "id": "option-aabc53a0e31de8ac31d7fbd381207738",
+              "text": "Detail 10 choice d"
+            }
+          ]
+        }
+      }
+    ],
+    "author_answers": [
+      {
+        "unit_id": "unit-567c378e163a757f6e76096d73bcc3a9",
+        "answer": [
+          "site-2091174-00"
+        ],
+        "justification": "Fixture",
+        "evidence": {
+          "anchors": [
+            {
+              "id": "span-d27729d90ce2a3a83b61ce8c6f914e3a",
+              "passage_id": "passage-4f69a6dfb675befbe967ce402ae056cd",
+              "paragraph_id": "para-cf85153453820428b063a78b4f358a62",
+              "start": 19,
+              "end": 34,
+              "text": "site-2091174-00"
+            }
+          ],
+          "searched_paragraph_ids": [],
+          "support_absent": null,
+          "contradiction_absent": null
+        },
+        "normalization": {
+          "ignore_case": true,
+          "surrounding_punctuation": ""
+        }
+      },
+      {
+        "unit_id": "unit-37be2745d31757c5ac94492c617b44d5",
+        "answer": [
+          "site-2091174-01"
+        ],
+        "justification": "Fixture",
+        "evidence": {
+          "anchors": [
+            {
+              "id": "span-fef88754ce59f622681eaa96377fba1e",
+              "passage_id": "passage-4f69a6dfb675befbe967ce402ae056cd",
+              "paragraph_id": "para-cf85153453820428b063a78b4f358a62",
+              "start": 36,
+              "end": 51,
+              "text": "site-2091174-01"
+            }
+          ],
+          "searched_paragraph_ids": [],
+          "support_absent": null,
+          "contradiction_absent": null
+        },
+        "normalization": {
+          "ignore_case": true,
+          "surrounding_punctuation": ""
+        }
+      },
+      {
+        "unit_id": "unit-48496e79d67092f8f9641e72586c5b5e",
+        "answer": "option-afef2aa997e7a94f726cd91709794d54",
+        "justification": "Fixture",
+        "evidence": {
+          "anchors": [
+            {
+              "id": "span-67826fafa67f90c2fda976f923756eec",
+              "passage_id": "passage-4f69a6dfb675befbe967ce402ae056cd",
+              "paragraph_id": "para-c2dc0f544f52233064d718de481d7a18",
+              "start": 19,
+              "end": 34,
+              "text": "site-2091174-02"
+            }
+          ],
+          "searched_paragraph_ids": [],
+          "support_absent": null,
+          "contradiction_absent": null
+        },
+        "normalization": null
+      },
+      {
+        "unit_id": "unit-76f615ee71fc64f9bb0ee9f93dc35822",
+        "answer": "option-56f262d5d51bc2ca88117a16dd2cb882",
+        "justification": "Fixture",
+        "evidence": {
+          "anchors": [
+            {
+              "id": "expression-5918cb58e4b5d54ea08ca840264bff85",
+              "passage_id": "passage-4f69a6dfb675befbe967ce402ae056cd",
+              "paragraph_id": "para-b45e9e6fcd7ee1ff954846e66508d4be",
+              "start": 36,
+              "end": 38,
+              "text": "It"
+            },
+            {
+              "id": "option-56f262d5d51bc2ca88117a16dd2cb882",
+              "passage_id": "passage-4f69a6dfb675befbe967ce402ae056cd",
+              "paragraph_id": "para-b45e9e6fcd7ee1ff954846e66508d4be",
+              "start": 0,
+              "end": 12,
+              "text": "The register"
+            }
+          ],
+          "searched_paragraph_ids": [],
+          "support_absent": null,
+          "contradiction_absent": null
+        },
+        "normalization": null
+      },
+      {
+        "unit_id": "unit-d83f6ee974652c515661b0d63bf1e424",
+        "answer": "option-62b9b398cc04c3774f927b9aef4a1cdf",
+        "justification": "Fixture",
+        "evidence": {
+          "anchors": [
+            {
+              "id": "span-515c3bf9596e9b75186a62a92125721b",
+              "passage_id": "passage-4f69a6dfb675befbe967ce402ae056cd",
+              "paragraph_id": "para-46a2b5f7f016d965abbfe22feda3f08e",
+              "start": 19,
+              "end": 34,
+              "text": "site-2091174-04"
+            },
+            {
+              "id": "span-b5f6d7e217a64c5d9a0bed76fb799366",
+              "passage_id": "passage-4f69a6dfb675befbe967ce402ae056cd",
+              "paragraph_id": "para-dbfdc06ed1503422ba15edbee3ae8794",
+              "start": 0,
+              "end": 34,
+              "text": "The register lists site-2091174-06"
+            }
+          ],
+          "searched_paragraph_ids": [],
+          "support_absent": null,
+          "contradiction_absent": null
+        },
+        "normalization": null
+      },
+      {
+        "unit_id": "unit-f318c09c90b163dae38e046f9b7710fd",
+        "answer": "option-220663047f019459ee49faea8d3d442d",
+        "justification": "Fixture",
+        "evidence": {
+          "anchors": [
+            {
+              "id": "span-dfb603a3cb9ca9f7c8644bd97a88c869",
+              "passage_id": "passage-4f69a6dfb675befbe967ce402ae056cd",
+              "paragraph_id": "para-9c89db638064d8d3b1584204f8145cd6",
+              "start": 19,
+              "end": 34,
+              "text": "site-2091174-05"
+            }
+          ],
+          "searched_paragraph_ids": [],
+          "support_absent": null,
+          "contradiction_absent": null
+        },
+        "normalization": null
+      },
+      {
+        "unit_id": "unit-c709c4fe76ba3cbac32b8be245b6ac7c",
+        "answer": "option-b0ea3777a13a30b7a3deb8b39d001d01",
+        "justification": "Fixture",
+        "evidence": {
+          "anchors": [
+            {
+              "id": "span-c3102458c232288f3a97c46858f9d6aa",
+              "passage_id": "passage-4f69a6dfb675befbe967ce402ae056cd",
+              "paragraph_id": "para-dbfdc06ed1503422ba15edbee3ae8794",
+              "start": 19,
+              "end": 34,
+              "text": "site-2091174-06"
+            }
+          ],
+          "searched_paragraph_ids": [],
+          "support_absent": null,
+          "contradiction_absent": null
+        },
+        "normalization": null
+      },
+      {
+        "unit_id": "unit-f1df688219774055e5fdb33cba2ce898",
+        "answer": "option-50aee7edab9001ea39dce46ea26548af",
+        "justification": "Fixture",
+        "evidence": {
+          "anchors": [
+            {
+              "id": "span-2316c246f5f8020ea1d3bddfa316627a",
+              "passage_id": "passage-4f69a6dfb675befbe967ce402ae056cd",
+              "paragraph_id": "para-ff731a503153079c607ff0fd291c46fe",
+              "start": 19,
+              "end": 34,
+              "text": "site-2091174-07"
+            }
+          ],
+          "searched_paragraph_ids": [],
+          "support_absent": null,
+          "contradiction_absent": null
+        },
+        "normalization": null
+      },
+      {
+        "unit_id": "unit-fb96680b5d9d0f659ff12c9138b938d6",
+        "answer": "option-bacf415d111c7ed8d5bf8412c2561218",
+        "justification": "Fixture",
+        "evidence": {
+          "anchors": [
+            {
+              "id": "span-22134327967c58a38b8b55482dd99a8b",
+              "passage_id": "passage-4f69a6dfb675befbe967ce402ae056cd",
+              "paragraph_id": "para-e0272fbb97adde517cd6c0226af8cf15",
+              "start": 19,
+              "end": 34,
+              "text": "site-2091174-08"
+            }
+          ],
+          "searched_paragraph_ids": [],
+          "support_absent": null,
+          "contradiction_absent": null
+        },
+        "normalization": null
+      },
+      {
+        "unit_id": "unit-6e6b065da0b799afaa7c9ba8af10f7db",
+        "answer": "option-07db9d15ec7bd0f3be62baebf085d80e",
+        "justification": "Fixture",
+        "evidence": {
+          "anchors": [
+            {
+              "id": "span-32c7c4894393badfc47c4674472afb3f",
+              "passage_id": "passage-4f69a6dfb675befbe967ce402ae056cd",
+              "paragraph_id": "para-936a6e1136ce15f058b0c11eef256681",
+              "start": 19,
+              "end": 34,
+              "text": "site-2091174-09"
+            },
+            {
+              "id": "span-65b94e9ef515432821446b9b3508b2d7",
+              "passage_id": "passage-4f69a6dfb675befbe967ce402ae056cd",
+              "paragraph_id": "para-cf85153453820428b063a78b4f358a62",
+              "start": 0,
+              "end": 75,
+              "text": "The register lists site-2091174-00, site-2091174-01, site-2091174-alternate"
+            }
+          ],
+          "searched_paragraph_ids": [],
+          "support_absent": null,
+          "contradiction_absent": null
+        },
+        "normalization": null
+      }
+    ],
+    "passages": [
+      {
+        "id": "passage-4f69a6dfb675befbe967ce402ae056cd",
+        "ordinal": 1,
+        "target_band": "B2",
+        "genre": "opinion_article",
+        "topic": "technology in daily life",
+        "reading_purpose": "information_and_argument",
+        "title": "site-2091174",
+        "word_count": 748,
+        "paragraphs": [
+          {
+            "id": "para-cf85153453820428b063a78b4f358a62",
+            "text": "The register lists site-2091174-00, site-2091174-01, site-2091174-alternate. 737168: One director worried that changing the entrance would make the building harder to find. 7970196: Older visitors wanted a bench beside the water so they could rest during the walk. 8637732: The new assistant was patient with callers and always let them explain what had happened. 2875501 3803298 6136698 1223997 6568454 3477864 8309618 5421271 3521166 407465 3759172 3433465 2057505 328949 1364812"
+          },
+          {
+            "id": "para-b45e9e6fcd7ee1ff954846e66508d4be",
+            "text": "The register lists site-2091174-03. It is open. The cabinet and the ledger are locked, and the noticeboard is covered. 1515900: One director worried that changing the entrance would make the building harder to find. 9135288: When the rain stopped, the younger volunteers carried every box back inside. 9139341: One director worried that changing the entrance would make the building harder to find. 3582096 1431594 4084525 9814601 4553680 8289524"
+          },
+          {
+            "id": "para-c2dc0f544f52233064d718de481d7a18",
+            "text": "The register lists site-2091174-02. 1684606: The manager cancelled the appointment and put the newspapers back on their original shelf. 59804: A month earlier, these changes would have seemed impossible to everyone in the room. 9014323: The new assistant was patient with callers and always let them explain what had happened. 7590165: The new assistant was patient with callers and always let them explain what had happened. 7458552 7863060"
+          },
+          {
+            "id": "para-c61b5b81087b8f577f7d4efdb8808774",
+            "text": "The register lists site-2091174-03. 2877511: Older visitors wanted a bench beside the water so they could rest during the walk. 5638187: At first, the application arrived in a sealed envelope that someone left by the main door. 4926944: Someone suggested putting the sign on the corner, where the afternoon sun would reach it. 8820540 5214118 7749007 6570648 1398631 8150832 1443610 9099080 4653944 99189 8879581 3833929 9425853 4394406 6800373"
+          },
+          {
+            "id": "para-46a2b5f7f016d965abbfe22feda3f08e",
+            "text": "The register lists site-2091174-04. 6628351: A month earlier, these changes would have seemed impossible to everyone in the room. 3369549: A month earlier, these changes would have seemed impossible to everyone in the room. 2042370: Someone suggested putting the sign on the corner, where the afternoon sun would reach it. 7698059: People agreed to keep detailed records and come back before the end of the month. 9642127 7521527"
+          },
+          {
+            "id": "para-9c89db638064d8d3b1584204f8145cd6",
+            "text": "The register lists site-2091174-05. 5350099: Older visitors wanted a bench beside the water so they could rest during the walk. 5574053: The new assistant was patient with callers and always let them explain what had happened. 1793761: The night staff disagreed with the decision and asked the director to leave the gate open. 9033623 3983970 9104006 2451269 3211721 9569410 4511983 6084657 4019185 592981 9842310 5150966 1733376 6744291 2011816"
+          },
+          {
+            "id": "para-dbfdc06ed1503422ba15edbee3ae8794",
+            "text": "The register lists site-2091174-06. 9001087: When the rain stopped, the younger volunteers carried every box back inside. 5410927: People agreed to keep detailed records and come back before the end of the month. 7250752: Several neighbours hoped to share the equipment, although the old timetable made that hard. 968062: At first, the application arrived in a sealed envelope that someone left by the main door. 8165111 838588 937200"
+          },
+          {
+            "id": "para-ff731a503153079c607ff0fd291c46fe",
+            "text": "The register lists site-2091174-07. 8607846: During the second visit, each child received a card with a picture of the garden. 2999970: Someone suggested putting the sign on the corner, where the afternoon sun would reach it. 9631156: During the second visit, each child received a card with a picture of the garden. 2181198 9716769 2346178 7935191 2122454 5804361 4732723 521025 5094031 8076901 5753385 4268708 1710619 5170186 6647832 4245842"
+          },
+          {
+            "id": "para-e0272fbb97adde517cd6c0226af8cf15",
+            "text": "The register lists site-2091174-08. 4294199: Several neighbours hoped to share the equipment, although the old timetable made that hard. 9554008: One director worried that changing the entrance would make the building harder to find. 5211494: The night staff disagreed with the decision and asked the director to leave the gate open. 5426174 379184 3214229 6232054 1386374 1079898 4185845 3240322 5199168 2969995 9562470 2374671 2297594 9487501 4150992 4793873 3992584"
+          },
+          {
+            "id": "para-936a6e1136ce15f058b0c11eef256681",
+            "text": "The register lists site-2091174-09. 1741336: After lunch, visitors could examine the notes next to the window near the staircase. 4281875: Before the holidays, the committee asked residents to write one observation on a postcard. 8441156: Several neighbours hoped to share the equipment, although the old timetable made that hard. 6869352: One director worried that changing the entrance would make the building harder to find. 9624963 7423690 2756370 7882514"
+          },
+          {
+            "id": "para-c2978ae1a4b07a8e5b505577c0433498",
+            "text": "The register lists site-2091174-10. 8461227: At first, the application arrived in a sealed envelope that someone left by the main door. 6090982: A month earlier, these changes would have seemed impossible to everyone in the room. 9635889: During the second visit, each child received a card with a picture of the garden. 8525837 2174551 4338787 3826931 921355 7858551 8107112 6221757 3539275 2630569 349220 8484466 9052088 2411844 1856718 6972286"
+          }
+        ]
+      }
+    ],
+    "allocation_slots": {
+      "q-a-1": {
+        "question_id": "unit-567c378e163a757f6e76096d73bcc3a9",
+        "reading_operation": "Locate or paraphrase information expressly stated in the passage."
+      },
+      "q-a-2": {
+        "question_id": "unit-37be2745d31757c5ac94492c617b44d5",
+        "reading_operation": "Locate or paraphrase information expressly stated in the passage."
+      },
+      "q-a-3": {
+        "question_id": "unit-48496e79d67092f8f9641e72586c5b5e",
+        "reading_operation": "Use surrounding language to determine the intended sense of a word or phrase."
+      },
+      "q-a-4": {
+        "question_id": "unit-76f615ee71fc64f9bb0ee9f93dc35822",
+        "reading_operation": "Resolve a referring expression or interpret a cohesive link."
+      },
+      "q-a-5": {
+        "question_id": "unit-d83f6ee974652c515661b0d63bf1e424",
+        "reading_operation": "Identify the main message or summarize the text as a whole."
+      },
+      "q-a-6": {
+        "question_id": "unit-f318c09c90b163dae38e046f9b7710fd",
+        "reading_operation": "Derive a warranted implication from textual clues."
+      },
+      "q-a-7": {
+        "question_id": "unit-c709c4fe76ba3cbac32b8be245b6ac7c",
+        "reading_operation": "Explain the relationship between a claim, reason, and evidence using the text."
+      },
+      "q-a-8": {
+        "question_id": "unit-f1df688219774055e5fdb33cba2ce898",
+        "reading_operation": "Identify the function, order, or relationship of parts of the discourse."
+      },
+      "q-a-9": {
+        "question_id": "unit-fb96680b5d9d0f659ff12c9138b938d6",
+        "reading_operation": "Identify the author's position or communicative intent from textual evidence."
+      },
+      "q-a-10": {
+        "question_id": "unit-6e6b065da0b799afaa7c9ba8af10f7db",
+        "reading_operation": "Integrate information from separated parts of the same passage into a single supported interpretation."
+      }
+    }
+  },
+  "artifact": "events/000069-20261231-042924+0330-questions-candidate-validated.json"
+}

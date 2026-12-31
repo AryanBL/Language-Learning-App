@@ -1,0 +1,72 @@
+{
+  "sequence": 88,
+  "timestamp_utc": "2026-12-31T00:38:06.190171Z",
+  "timestamp_local": "2026-12-31T04:08:06.190171+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-31 04:08:06 +0330",
+  "filename": "20261231-040806+0330",
+  "stage": "refine",
+  "event": "opportunity-replacement",
+  "status": null,
+  "code": null,
+  "section": null,
+  "data": {
+    "retired": [
+      "o-01"
+    ],
+    "selected": [
+      [
+        "q-a-1",
+        "o-11",
+        "SHORT_ANSWER"
+      ],
+      [
+        "q-a-2",
+        "o-02",
+        "SHORT_ANSWER"
+      ],
+      [
+        "q-a-3",
+        "o-03",
+        "VOCABULARY_IN_CONTEXT"
+      ],
+      [
+        "q-a-4",
+        "o-04",
+        "REFERENCE_IDENTIFICATION"
+      ],
+      [
+        "q-a-5",
+        "o-05",
+        "MULTIPLE_CHOICE"
+      ],
+      [
+        "q-a-6",
+        "o-06",
+        "MATCHING_SENTENCE_ENDINGS"
+      ],
+      [
+        "q-a-7",
+        "o-07",
+        "MATCHING_SENTENCE_ENDINGS"
+      ],
+      [
+        "q-a-8",
+        "o-08",
+        "MATCHING_SENTENCE_ENDINGS"
+      ],
+      [
+        "q-a-9",
+        "o-09",
+        "MULTIPLE_CHOICE"
+      ],
+      [
+        "q-a-10",
+        "o-10",
+        "MULTIPLE_CHOICE"
+      ]
+    ]
+  },
+  "artifact": "events/000088-20261231-040806+0330-refine-opportunity-replacement.json"
+}

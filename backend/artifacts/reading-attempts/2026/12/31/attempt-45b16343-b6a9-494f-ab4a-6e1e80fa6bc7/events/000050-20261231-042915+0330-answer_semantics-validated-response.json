@@ -1,0 +1,32 @@
+{
+  "sequence": 50,
+  "timestamp_utc": "2026-12-31T00:59:15.962330Z",
+  "timestamp_local": "2026-12-31T04:29:15.962330+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-31 04:29:15 +0330",
+  "filename": "20261231-042915+0330",
+  "stage": "answer_semantics",
+  "event": "validated-response",
+  "status": "passed",
+  "code": null,
+  "section": "Reviews",
+  "data": {
+    "verdicts": [
+      {
+        "slot": "q-a-5",
+        "verdict": "not_equivalent",
+        "problem_field": "keyed_option",
+        "grounded": false,
+        "question_compatible": false,
+        "unique": false,
+        "evidence_sentence_ids": [
+          "e1",
+          "g1"
+        ],
+        "explanation": "The key differs from the scripted fixture answer."
+      }
+    ]
+  },
+  "artifact": "events/000050-20261231-042915+0330-answer_semantics-validated-response.json"
+}

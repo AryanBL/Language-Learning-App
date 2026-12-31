@@ -1,0 +1,62 @@
+{
+  "sequence": 65,
+  "timestamp_utc": "2026-12-31T00:59:16.628602Z",
+  "timestamp_local": "2026-12-31T04:29:16.628602+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-31 04:29:16 +0330",
+  "filename": "20261231-042916+0330",
+  "stage": "refine",
+  "event": "decoded-response",
+  "status": null,
+  "code": null,
+  "section": "Refinement",
+  "data": {
+    "questions": {
+      "q-a-5": {
+        "slot": "q-a-5",
+        "prompt": "What site-43621652 detail appears at number 5?",
+        "justification": "Fixture",
+        "family": "MULTIPLE_CHOICE",
+        "options": [
+          {
+            "ref": "a",
+            "text": "Detail 5 choice a with different wording again"
+          },
+          {
+            "ref": "b",
+            "text": "Detail 5 choice b"
+          },
+          {
+            "ref": "c",
+            "text": "Detail 5 choice c"
+          },
+          {
+            "ref": "d",
+            "text": "Detail 5 choice d"
+          }
+        ],
+        "answer": "a",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "e",
+              "text": "site-43621652-04",
+              "sentence_id": null,
+              "context": null
+            },
+            {
+              "paragraph": "g",
+              "text": "The register lists site-43621652-06",
+              "sentence_id": null,
+              "context": null
+            }
+          ],
+          "sentence_ids": []
+        }
+      }
+    }
+  },
+  "artifact": "events/000065-20261231-042916+0330-refine-decoded-response.json"
+}

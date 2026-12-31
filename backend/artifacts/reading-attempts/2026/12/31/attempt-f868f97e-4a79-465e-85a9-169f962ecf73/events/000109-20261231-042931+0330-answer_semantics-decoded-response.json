@@ -1,0 +1,32 @@
+{
+  "sequence": 109,
+  "timestamp_utc": "2026-12-31T00:59:31.588123Z",
+  "timestamp_local": "2026-12-31T04:29:31.588123+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-31 04:29:31 +0330",
+  "filename": "20261231-042931+0330",
+  "stage": "answer_semantics",
+  "event": "decoded-response",
+  "status": null,
+  "code": null,
+  "section": "Reviews",
+  "data": {
+    "verdicts": [
+      {
+        "slot": "q-a-5",
+        "verdict": "equivalent",
+        "problem_field": null,
+        "grounded": true,
+        "question_compatible": true,
+        "unique": true,
+        "evidence_sentence_ids": [
+          "e1",
+          "g1"
+        ],
+        "explanation": "The key matches the scripted fixture answer."
+      }
+    ]
+  },
+  "artifact": "events/000109-20261231-042931+0330-answer_semantics-decoded-response.json"
+}

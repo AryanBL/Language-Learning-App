@@ -1,0 +1,124 @@
+{
+  "sequence": 70,
+  "timestamp_utc": "2026-12-31T00:59:16.846669Z",
+  "timestamp_local": "2026-12-31T04:29:16.846669+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-31 04:29:16 +0330",
+  "filename": "20261231-042916+0330",
+  "stage": "refine",
+  "event": "refinement-validated",
+  "status": "passed",
+  "code": null,
+  "section": "Refinement",
+  "data": {
+    "scope": [
+      "q-a-5"
+    ],
+    "changes": [
+      {
+        "slot": "q-a-5",
+        "before": {
+          "slot": "q-a-5",
+          "prompt": "What site-43621652 detail appears at number 5?",
+          "justification": "Fixture",
+          "family": "MULTIPLE_CHOICE",
+          "options": [
+            {
+              "ref": "a",
+              "text": "Detail 5 choice a with different wording"
+            },
+            {
+              "ref": "b",
+              "text": "Detail 5 choice b"
+            },
+            {
+              "ref": "c",
+              "text": "Detail 5 choice c"
+            },
+            {
+              "ref": "d",
+              "text": "Detail 5 choice d"
+            }
+          ],
+          "answer": "a",
+          "evidence": {
+            "kind": "text",
+            "anchors": [
+              {
+                "paragraph": "e",
+                "text": "site-43621652-04",
+                "sentence_id": null,
+                "context": null
+              },
+              {
+                "paragraph": "g",
+                "text": "The register lists site-43621652-06",
+                "sentence_id": null,
+                "context": null
+              }
+            ],
+            "sentence_ids": []
+          }
+        },
+        "after": {
+          "slot": "q-a-5",
+          "prompt": "What site-43621652 detail appears at number 5?",
+          "justification": "Fixture",
+          "family": "MULTIPLE_CHOICE",
+          "options": [
+            {
+              "ref": "a",
+              "text": "Detail 5 choice a with different wording again"
+            },
+            {
+              "ref": "b",
+              "text": "Detail 5 choice b"
+            },
+            {
+              "ref": "c",
+              "text": "Detail 5 choice c"
+            },
+            {
+              "ref": "d",
+              "text": "Detail 5 choice d"
+            }
+          ],
+          "answer": "a",
+          "evidence": {
+            "kind": "text",
+            "anchors": [
+              {
+                "paragraph": "e",
+                "text": "site-43621652-04",
+                "sentence_id": null,
+                "context": null
+              },
+              {
+                "paragraph": "g",
+                "text": "The register lists site-43621652-06",
+                "sentence_id": null,
+                "context": null
+              }
+            ],
+            "sentence_ids": []
+          }
+        }
+      }
+    ],
+    "unchanged_slots": [
+      "q-a-1",
+      "q-a-10",
+      "q-a-2",
+      "q-a-3",
+      "q-a-4",
+      "q-a-6",
+      "q-a-7",
+      "q-a-8",
+      "q-a-9"
+    ],
+    "frozen_passage_fingerprint": "805004c447317bd5dc7138e4e91b0e070e6503f88433882b0ea50f4ec41428b2",
+    "requires_fresh_review": true
+  },
+  "artifact": "events/000070-20261231-042916+0330-refine-refinement-validated.json"
+}

@@ -1,0 +1,180 @@
+{
+  "sequence": 25,
+  "timestamp_utc": "2026-12-31T00:59:22.838640Z",
+  "timestamp_local": "2026-12-31T04:29:22.838640+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-31 04:29:22 +0330",
+  "filename": "20261231-042922+0330",
+  "stage": "opportunity_review",
+  "event": "decoded-response",
+  "status": null,
+  "code": null,
+  "section": "Question generation",
+  "data": {
+    "passage_version": "fb44b6333baf3df6a5baa933b71f0cbfea589139bfb7eabe8f367044797aa6ec",
+    "verdicts": [
+      {
+        "id": "o-01",
+        "answer": "site-2091174-00",
+        "reference": null,
+        "evidence_sentence_ids": [
+          "a1"
+        ],
+        "estimated_difficulty": "A2",
+        "rejection_code": null,
+        "distractors_feasible": true,
+        "quality": "strong",
+        "reason": "Fixture opportunity evaluation."
+      },
+      {
+        "id": "o-02",
+        "answer": "site-2091174-01",
+        "reference": null,
+        "evidence_sentence_ids": [
+          "a1"
+        ],
+        "estimated_difficulty": "B2",
+        "rejection_code": null,
+        "distractors_feasible": true,
+        "quality": "strong",
+        "reason": "Fixture opportunity evaluation."
+      },
+      {
+        "id": "o-03",
+        "answer": "Detail 3 choice a",
+        "reference": null,
+        "evidence_sentence_ids": [
+          "c1"
+        ],
+        "estimated_difficulty": "A2",
+        "rejection_code": null,
+        "distractors_feasible": true,
+        "quality": "strong",
+        "reason": "Fixture opportunity evaluation."
+      },
+      {
+        "id": "o-04",
+        "answer": "The register",
+        "reference": {
+          "kind": "pronoun",
+          "target": {
+            "sentence_id": "b2",
+            "text": "It"
+          },
+          "antecedent": {
+            "sentence_id": "b1",
+            "text": "The register"
+          },
+          "relationship": "The pronoun continues the subject from the preceding sentence."
+        },
+        "evidence_sentence_ids": [
+          "b1",
+          "b2"
+        ],
+        "estimated_difficulty": "A2",
+        "rejection_code": null,
+        "distractors_feasible": true,
+        "quality": "strong",
+        "reason": "Fixture opportunity evaluation."
+      },
+      {
+        "id": "o-05",
+        "answer": "Detail 5 choice a",
+        "reference": null,
+        "evidence_sentence_ids": [
+          "e1",
+          "g1"
+        ],
+        "estimated_difficulty": "B1",
+        "rejection_code": null,
+        "distractors_feasible": true,
+        "quality": "strong",
+        "reason": "Fixture opportunity evaluation."
+      },
+      {
+        "id": "o-06",
+        "answer": "Endings option b",
+        "reference": null,
+        "evidence_sentence_ids": [
+          "f1"
+        ],
+        "estimated_difficulty": "B1",
+        "rejection_code": null,
+        "distractors_feasible": true,
+        "quality": "strong",
+        "reason": "Fixture opportunity evaluation."
+      },
+      {
+        "id": "o-07",
+        "answer": "Endings option c",
+        "reference": null,
+        "evidence_sentence_ids": [
+          "g1"
+        ],
+        "estimated_difficulty": "B2",
+        "rejection_code": null,
+        "distractors_feasible": true,
+        "quality": "strong",
+        "reason": "Fixture opportunity evaluation."
+      },
+      {
+        "id": "o-08",
+        "answer": "Endings option d",
+        "reference": null,
+        "evidence_sentence_ids": [
+          "h1"
+        ],
+        "estimated_difficulty": "C2",
+        "rejection_code": null,
+        "distractors_feasible": true,
+        "quality": "strong",
+        "reason": "Fixture opportunity evaluation."
+      },
+      {
+        "id": "o-09",
+        "answer": "Detail 9 choice a",
+        "reference": null,
+        "evidence_sentence_ids": [
+          "i1"
+        ],
+        "estimated_difficulty": "C1",
+        "rejection_code": null,
+        "distractors_feasible": true,
+        "quality": "strong",
+        "reason": "Fixture opportunity evaluation."
+      },
+      {
+        "id": "o-10",
+        "answer": "Detail 10 choice a",
+        "reference": null,
+        "evidence_sentence_ids": [
+          "j1",
+          "a1"
+        ],
+        "estimated_difficulty": "C2",
+        "rejection_code": null,
+        "distractors_feasible": true,
+        "quality": "strong",
+        "reason": "Fixture opportunity evaluation."
+      },
+      {
+        "id": "o-11",
+        "answer": "site-2091174-alternate",
+        "reference": null,
+        "evidence_sentence_ids": [
+          "a1"
+        ],
+        "estimated_difficulty": "A2",
+        "rejection_code": null,
+        "distractors_feasible": true,
+        "quality": "adequate",
+        "reason": "Fixture opportunity evaluation."
+      }
+    ],
+    "conflicts": [],
+    "passage_repairs": [],
+    "passage_issue": null
+  },
+  "artifact": "events/000025-20261231-042922+0330-opportunity_review-decoded-response.json"
+}

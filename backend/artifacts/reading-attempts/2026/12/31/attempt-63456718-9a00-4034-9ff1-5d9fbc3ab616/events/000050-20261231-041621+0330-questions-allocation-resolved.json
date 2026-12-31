@@ -1,0 +1,169 @@
+{
+  "sequence": 50,
+  "timestamp_utc": "2026-12-31T00:46:21.921848Z",
+  "timestamp_local": "2026-12-31T04:16:21.921848+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-31 04:16:21 +0330",
+  "filename": "20261231-041621+0330",
+  "stage": "questions",
+  "event": "allocation-resolved",
+  "status": "passed",
+  "code": null,
+  "section": null,
+  "data": {
+    "passage_version": "99a04adec823d88f639c30e153bb411819ccc806d40debf0e76c2603ac4ec6e7",
+    "selected": [
+      [
+        "q-a-1",
+        "o-01",
+        "SHORT_ANSWER"
+      ],
+      [
+        "q-a-2",
+        "o-03",
+        "VOCABULARY_IN_CONTEXT"
+      ],
+      [
+        "q-a-3",
+        "o-04",
+        "REFERENCE_IDENTIFICATION"
+      ],
+      [
+        "q-a-4",
+        "o-05",
+        "MULTIPLE_CHOICE"
+      ],
+      [
+        "q-a-5",
+        "o-06",
+        "MATCHING_SENTENCE_ENDINGS"
+      ],
+      [
+        "q-a-6",
+        "o-07",
+        "MATCHING_SENTENCE_ENDINGS"
+      ],
+      [
+        "q-a-7",
+        "o-08",
+        "MATCHING_SENTENCE_ENDINGS"
+      ],
+      [
+        "q-a-8",
+        "o-09",
+        "MULTIPLE_CHOICE"
+      ],
+      [
+        "q-a-9",
+        "o-10",
+        "MULTIPLE_CHOICE"
+      ]
+    ],
+    "slots": [
+      {
+        "slot": "passage-a",
+        "band": "B2",
+        "genre": "opinion_article",
+        "topic": "public services",
+        "purpose": "information_and_argument",
+        "words": {
+          "min": 600,
+          "max": 950,
+          "target": 750
+        },
+        "questions": [
+          {
+            "slot": "q-a-1",
+            "family": "SHORT_ANSWER",
+            "competency": "R02",
+            "difficulty": "A2",
+            "opportunity_id": "o-01",
+            "max_words": 12
+          },
+          {
+            "slot": "q-a-2",
+            "family": "VOCABULARY_IN_CONTEXT",
+            "competency": "R03",
+            "difficulty": "A2",
+            "opportunity_id": "o-03"
+          },
+          {
+            "slot": "q-a-3",
+            "family": "REFERENCE_IDENTIFICATION",
+            "competency": "R06",
+            "difficulty": "A2",
+            "opportunity_id": "o-04"
+          },
+          {
+            "slot": "q-a-4",
+            "family": "MULTIPLE_CHOICE",
+            "competency": "R01",
+            "difficulty": "B1",
+            "opportunity_id": "o-05"
+          },
+          {
+            "slot": "q-a-5",
+            "family": "MATCHING_SENTENCE_ENDINGS",
+            "competency": "R04",
+            "difficulty": "B1",
+            "opportunity_id": "o-06",
+            "group": "g-a"
+          },
+          {
+            "slot": "q-a-6",
+            "family": "MATCHING_SENTENCE_ENDINGS",
+            "competency": "R08",
+            "difficulty": "B2",
+            "opportunity_id": "o-07",
+            "group": "g-a"
+          },
+          {
+            "slot": "q-a-7",
+            "family": "MATCHING_SENTENCE_ENDINGS",
+            "competency": "R05",
+            "difficulty": "C2",
+            "opportunity_id": "o-08",
+            "group": "g-a"
+          },
+          {
+            "slot": "q-a-8",
+            "family": "MULTIPLE_CHOICE",
+            "competency": "R07",
+            "difficulty": "C1",
+            "opportunity_id": "o-09"
+          },
+          {
+            "slot": "q-a-9",
+            "family": "MULTIPLE_CHOICE",
+            "competency": "R09",
+            "difficulty": "C2",
+            "opportunity_id": "o-10"
+          }
+        ],
+        "word_budget": [
+          55,
+          86
+        ],
+        "groups": [
+          {
+            "ref": "g-a",
+            "family": "MATCHING_SENTENCE_ENDINGS",
+            "questions": [
+              "q-a-5",
+              "q-a-6",
+              "q-a-7"
+            ]
+          }
+        ],
+        "paragraphs": {
+          "min": 7,
+          "max": 11
+        },
+        "complexity": "Include accessible explicit details throughout the passage alongside nuanced claims, qualifications and perspectives that support C1 and C2 reading demands."
+      }
+    ],
+    "unused_approved": []
+  },
+  "artifact": "events/000050-20261231-041621+0330-questions-allocation-resolved.json"
+}

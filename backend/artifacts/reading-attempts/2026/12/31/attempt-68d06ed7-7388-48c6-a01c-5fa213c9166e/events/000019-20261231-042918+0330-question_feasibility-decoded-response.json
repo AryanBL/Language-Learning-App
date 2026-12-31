@@ -1,0 +1,177 @@
+{
+  "sequence": 19,
+  "timestamp_utc": "2026-12-31T00:59:18.782884Z",
+  "timestamp_local": "2026-12-31T04:29:18.782884+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-31 04:29:18 +0330",
+  "filename": "20261231-042918+0330",
+  "stage": "question_feasibility",
+  "event": "decoded-response",
+  "status": null,
+  "code": null,
+  "section": "Question generation",
+  "data": {
+    "passage_version": "3145a77abc72a7bd4c4886a730b0bdb9a3c67edc97ee570d07d4422143fd2ee1",
+    "opportunities": [
+      {
+        "id": "o-01",
+        "family": "SHORT_ANSWER",
+        "competency": "R02",
+        "difficulty": "A2",
+        "concept": "Fixture concept for o-01",
+        "reasoning": "Fixture reading operation for o-01",
+        "evidence_sentence_ids": [
+          "a1"
+        ],
+        "explanation": "Fixture evidence is available.",
+        "feasibility": "promising",
+        "task_id": null
+      },
+      {
+        "id": "o-02",
+        "family": "SHORT_ANSWER",
+        "competency": "R02",
+        "difficulty": "B2",
+        "concept": "Fixture concept for o-02",
+        "reasoning": "Fixture reading operation for o-02",
+        "evidence_sentence_ids": [
+          "a1"
+        ],
+        "explanation": "Fixture evidence is available.",
+        "feasibility": "promising",
+        "task_id": null
+      },
+      {
+        "id": "o-03",
+        "family": "VOCABULARY_IN_CONTEXT",
+        "competency": "R03",
+        "difficulty": "A2",
+        "concept": "Fixture concept for o-03",
+        "reasoning": "Fixture reading operation for o-03",
+        "evidence_sentence_ids": [
+          "c1"
+        ],
+        "explanation": "Fixture evidence is available.",
+        "feasibility": "promising",
+        "task_id": null
+      },
+      {
+        "id": "o-04",
+        "family": "REFERENCE_IDENTIFICATION",
+        "competency": "R06",
+        "difficulty": "A2",
+        "concept": "Fixture concept for o-04",
+        "reasoning": "Fixture reading operation for o-04",
+        "evidence_sentence_ids": [
+          "b1",
+          "b2"
+        ],
+        "explanation": "Fixture evidence is available.",
+        "feasibility": "promising",
+        "task_id": null
+      },
+      {
+        "id": "o-05",
+        "family": "MULTIPLE_CHOICE",
+        "competency": "R01",
+        "difficulty": "B1",
+        "concept": "Fixture concept for o-05",
+        "reasoning": "Fixture reading operation for o-05",
+        "evidence_sentence_ids": [
+          "e1",
+          "g1"
+        ],
+        "explanation": "Fixture evidence is available.",
+        "feasibility": "promising",
+        "task_id": null
+      },
+      {
+        "id": "o-06",
+        "family": "MATCHING_SENTENCE_ENDINGS",
+        "competency": "R04",
+        "difficulty": "B1",
+        "concept": "Fixture concept for o-06",
+        "reasoning": "Fixture reading operation for o-06",
+        "evidence_sentence_ids": [
+          "f1"
+        ],
+        "explanation": "Fixture evidence is available.",
+        "feasibility": "promising",
+        "task_id": "g-a"
+      },
+      {
+        "id": "o-07",
+        "family": "MATCHING_SENTENCE_ENDINGS",
+        "competency": "R08",
+        "difficulty": "B2",
+        "concept": "Fixture concept for o-07",
+        "reasoning": "Fixture reading operation for o-07",
+        "evidence_sentence_ids": [
+          "g1"
+        ],
+        "explanation": "Fixture evidence is available.",
+        "feasibility": "promising",
+        "task_id": "g-a"
+      },
+      {
+        "id": "o-08",
+        "family": "MATCHING_SENTENCE_ENDINGS",
+        "competency": "R05",
+        "difficulty": "C2",
+        "concept": "Fixture concept for o-08",
+        "reasoning": "Fixture reading operation for o-08",
+        "evidence_sentence_ids": [
+          "h1"
+        ],
+        "explanation": "Fixture evidence is available.",
+        "feasibility": "promising",
+        "task_id": "g-a"
+      },
+      {
+        "id": "o-09",
+        "family": "MULTIPLE_CHOICE",
+        "competency": "R07",
+        "difficulty": "C1",
+        "concept": "Fixture concept for o-09",
+        "reasoning": "Fixture reading operation for o-09",
+        "evidence_sentence_ids": [
+          "i1"
+        ],
+        "explanation": "Fixture evidence is available.",
+        "feasibility": "promising",
+        "task_id": null
+      },
+      {
+        "id": "o-10",
+        "family": "MULTIPLE_CHOICE",
+        "competency": "R09",
+        "difficulty": "C2",
+        "concept": "Fixture concept for o-10",
+        "reasoning": "Fixture reading operation for o-10",
+        "evidence_sentence_ids": [
+          "j1",
+          "a1"
+        ],
+        "explanation": "Fixture evidence is available.",
+        "feasibility": "promising",
+        "task_id": null
+      },
+      {
+        "id": "o-11",
+        "family": "SHORT_ANSWER",
+        "competency": "R02",
+        "difficulty": "A2",
+        "concept": "Alternate opening detail",
+        "reasoning": "Fixture reading operation for o-01",
+        "evidence_sentence_ids": [
+          "a1"
+        ],
+        "explanation": "Fixture evidence is available.",
+        "feasibility": "promising",
+        "task_id": null
+      }
+    ]
+  },
+  "artifact": "events/000019-20261231-042918+0330-question_feasibility-decoded-response.json"
+}

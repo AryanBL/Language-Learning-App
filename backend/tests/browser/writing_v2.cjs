@@ -220,7 +220,7 @@ const en = 'I can help at the library on Friday.\n\nCould we meet by the entranc
     await click('Prepare reading assessment', current);
     await click('Start reading assessment', current);
     await click('Review and submit', current);
-    await click('Submit both passages', 'dialog[open]');
+    await click('Submit answers', 'dialog[open]');
     await click('Continue', current);
     for (let ordinal = 1; ordinal <= 5; ordinal++) {
       await page.waitForFunction(ordinal =>

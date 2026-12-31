@@ -1,0 +1,82 @@
+{
+  "sequence": 30,
+  "timestamp_utc": "2026-12-31T00:59:19.168437Z",
+  "timestamp_local": "2026-12-31T04:29:19.168437+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-31 04:29:19 +0330",
+  "filename": "20261231-042919+0330",
+  "stage": "questions",
+  "event": "allocation-succeeded",
+  "status": null,
+  "code": null,
+  "section": "Question generation",
+  "data": {
+    "passage_version": "3145a77abc72a7bd4c4886a730b0bdb9a3c67edc97ee570d07d4422143fd2ee1",
+    "selected_count": 10,
+    "preferred_count": 10,
+    "minimum_count": 8,
+    "fallback_reason": null,
+    "opportunities": [
+      {
+        "id": "o-09",
+        "family": "MULTIPLE_CHOICE"
+      },
+      {
+        "id": "o-05",
+        "family": "MULTIPLE_CHOICE"
+      },
+      {
+        "id": "o-02",
+        "family": "SHORT_ANSWER"
+      },
+      {
+        "id": "o-06",
+        "family": "MATCHING_SENTENCE_ENDINGS"
+      },
+      {
+        "id": "o-07",
+        "family": "MATCHING_SENTENCE_ENDINGS"
+      },
+      {
+        "id": "o-08",
+        "family": "MATCHING_SENTENCE_ENDINGS"
+      },
+      {
+        "id": "o-01",
+        "family": "SHORT_ANSWER"
+      },
+      {
+        "id": "o-03",
+        "family": "VOCABULARY_IN_CONTEXT"
+      },
+      {
+        "id": "o-04",
+        "family": "REFERENCE_IDENTIFICATION"
+      },
+      {
+        "id": "o-10",
+        "family": "MULTIPLE_CHOICE"
+      }
+    ],
+    "competencies": [
+      "R01",
+      "R02",
+      "R03",
+      "R04",
+      "R05",
+      "R06",
+      "R07",
+      "R08",
+      "R09"
+    ],
+    "difficulty": {
+      "C1": 1,
+      "B1": 2,
+      "B2": 2,
+      "C2": 2,
+      "A2": 3
+    }
+  },
+  "artifact": "events/000030-20261231-042919+0330-questions-allocation-succeeded.json"
+}

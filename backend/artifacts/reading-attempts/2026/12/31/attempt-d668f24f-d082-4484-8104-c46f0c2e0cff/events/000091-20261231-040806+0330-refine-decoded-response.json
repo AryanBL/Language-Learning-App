@@ -1,0 +1,41 @@
+{
+  "sequence": 91,
+  "timestamp_utc": "2026-12-31T00:38:06.331495Z",
+  "timestamp_local": "2026-12-31T04:08:06.331495+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-31 04:08:06 +0330",
+  "filename": "20261231-040806+0330",
+  "stage": "refine",
+  "event": "decoded-response",
+  "status": null,
+  "code": null,
+  "section": "Refinement",
+  "data": {
+    "questions": {
+      "q-a-1": {
+        "slot": "q-a-1",
+        "prompt": "Which auxiliary record is listed? Give the full detail on attempt 2.",
+        "justification": "Fixture",
+        "family": "SHORT_ANSWER",
+        "answer": [
+          "site-36775000-alternate"
+        ],
+        "normalization": {
+          "ignore_case": true,
+          "surrounding_punctuation": ""
+        },
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "a",
+              "text": "site-36775000-alternate"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "artifact": "events/000091-20261231-040806+0330-refine-decoded-response.json"
+}

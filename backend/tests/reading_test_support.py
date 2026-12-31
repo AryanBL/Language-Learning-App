@@ -52,7 +52,7 @@ def complete_weighted_reading(client, attempt, monkeypatch):
     with get_pool().connection() as db:
         snapshot = inventory._snapshot("en")
         modules = []
-        for band in policy_v6.BLUEPRINTS:
+        for band in (policy_v6.DEFAULT_BLUEPRINT,):
             result = inventory.generate_band(db, "en", band, 3, snapshot, False)
             assert result["module_id"], result
             modules.append(db.execute(

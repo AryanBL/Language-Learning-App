@@ -1,0 +1,301 @@
+{
+  "sequence": 88,
+  "timestamp_utc": "2026-12-31T00:59:21.435312Z",
+  "timestamp_local": "2026-12-31T04:29:21.435312+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-31 04:29:21 +0330",
+  "filename": "20261231-042921+0330",
+  "stage": "rejection_adjudication",
+  "event": "adjudication-verdict",
+  "status": null,
+  "code": null,
+  "section": "Reviews",
+  "data": {
+    "request": {
+      "id": "cf7c83efd53a1f8dc15e529bdbc1565777585eb22b3dc2978b6f2119edd49a5b",
+      "rejection": {
+        "stage": "answer_semantics",
+        "code": "opportunity_answer_changed",
+        "entity": "q-a-5",
+        "path": [
+          "questions",
+          "q-a-5",
+          "options"
+        ],
+        "observed": {
+          "slot": "q-a-5",
+          "opportunity_id": "o-05",
+          "family": "MULTIPLE_CHOICE",
+          "approved_opportunity": {
+            "concept": "Fixture concept for o-05",
+            "reasoning": "Fixture reading operation for o-05",
+            "competency": "R01",
+            "difficulty": "B1"
+          },
+          "prompt": "What site-85471091 detail appears at number 5?",
+          "options": [
+            {
+              "id": "option-11c584a17e1f3ddb1a03d5f984ccf997",
+              "text": "Detail 5 choice d"
+            },
+            {
+              "id": "option-15a6fe572be25bde5c26fad49d471249",
+              "text": "Detail 5 choice c"
+            },
+            {
+              "id": "option-d131d6eb9e651c67f5bc72dde06dd813",
+              "text": "Detail 5 choice b"
+            },
+            {
+              "id": "option-f05af393373ef931a50acd12a961876b",
+              "text": "Detail 5 choice a with different wording again"
+            }
+          ],
+          "keyed_option": {
+            "id": "option-f05af393373ef931a50acd12a961876b",
+            "text": "Detail 5 choice a with different wording again"
+          },
+          "keyed_answer": "option-f05af393373ef931a50acd12a961876b",
+          "approved_answer": "Detail 5 choice a",
+          "evidence_identifiers": [
+            "e1",
+            "g1"
+          ],
+          "authored_evidence": [
+            {
+              "id": "span-4302bc5ff5ff9198aa03e40475dc2126",
+              "passage_id": "passage-153952a6fd24e95cd03135f7a6973270",
+              "paragraph_id": "para-5b4e41730ad6ec3bb6bb3aaa149168e9",
+              "paragraph_ref": "e",
+              "sentence_ids": [
+                "e1"
+              ],
+              "start": 19,
+              "end": 35,
+              "offset_unit": "paragraph_character",
+              "text": "site-85471091-04"
+            },
+            {
+              "id": "span-baac090dabc0bfb06fd039088bf74130",
+              "passage_id": "passage-153952a6fd24e95cd03135f7a6973270",
+              "paragraph_id": "para-88b0f14913d7c0f2e50681dfa5b91344",
+              "paragraph_ref": "g",
+              "sentence_ids": [
+                "g1"
+              ],
+              "start": 0,
+              "end": 35,
+              "offset_unit": "paragraph_character",
+              "text": "The register lists site-85471091-06"
+            }
+          ],
+          "group_context": null,
+          "response_context": {},
+          "target_paragraph": null,
+          "reason": "The key differs from the scripted fixture answer.",
+          "semantic_verdict": "not_equivalent",
+          "problem_field": "keyed_option",
+          "reviewer_sentence_ids": [
+            "e1",
+            "g1"
+          ]
+        },
+        "category": "educational",
+        "severity": null,
+        "expected": "Make the final item express the approved meaning with one grounded answer. Preserve the approved opportunity and the private key.",
+        "original": null,
+        "actual": {
+          "slot": "q-a-5",
+          "opportunity_id": "o-05",
+          "family": "MULTIPLE_CHOICE",
+          "approved_opportunity": {
+            "concept": "Fixture concept for o-05",
+            "reasoning": "Fixture reading operation for o-05",
+            "competency": "R01",
+            "difficulty": "B1"
+          },
+          "prompt": "What site-85471091 detail appears at number 5?",
+          "options": [
+            {
+              "id": "option-11c584a17e1f3ddb1a03d5f984ccf997",
+              "text": "Detail 5 choice d"
+            },
+            {
+              "id": "option-15a6fe572be25bde5c26fad49d471249",
+              "text": "Detail 5 choice c"
+            },
+            {
+              "id": "option-d131d6eb9e651c67f5bc72dde06dd813",
+              "text": "Detail 5 choice b"
+            },
+            {
+              "id": "option-f05af393373ef931a50acd12a961876b",
+              "text": "Detail 5 choice a with different wording again"
+            }
+          ],
+          "keyed_option": {
+            "id": "option-f05af393373ef931a50acd12a961876b",
+            "text": "Detail 5 choice a with different wording again"
+          },
+          "keyed_answer": "option-f05af393373ef931a50acd12a961876b",
+          "approved_answer": "Detail 5 choice a",
+          "evidence_identifiers": [
+            "e1",
+            "g1"
+          ],
+          "authored_evidence": [
+            {
+              "id": "span-4302bc5ff5ff9198aa03e40475dc2126",
+              "passage_id": "passage-153952a6fd24e95cd03135f7a6973270",
+              "paragraph_id": "para-5b4e41730ad6ec3bb6bb3aaa149168e9",
+              "paragraph_ref": "e",
+              "sentence_ids": [
+                "e1"
+              ],
+              "start": 19,
+              "end": 35,
+              "offset_unit": "paragraph_character",
+              "text": "site-85471091-04"
+            },
+            {
+              "id": "span-baac090dabc0bfb06fd039088bf74130",
+              "passage_id": "passage-153952a6fd24e95cd03135f7a6973270",
+              "paragraph_id": "para-88b0f14913d7c0f2e50681dfa5b91344",
+              "paragraph_ref": "g",
+              "sentence_ids": [
+                "g1"
+              ],
+              "start": 0,
+              "end": 35,
+              "offset_unit": "paragraph_character",
+              "text": "The register lists site-85471091-06"
+            }
+          ],
+          "group_context": null,
+          "response_context": {},
+          "target_paragraph": null,
+          "reason": "The key differs from the scripted fixture answer.",
+          "semantic_verdict": "not_equivalent",
+          "problem_field": "keyed_option",
+          "reviewer_sentence_ids": [
+            "e1",
+            "g1"
+          ]
+        },
+        "rejection_code": "opportunity_answer_changed",
+        "competency": null,
+        "required_correction": "Make the final item express the approved meaning with one grounded answer. Preserve the approved opportunity and the private key.",
+        "immutable_fields": [
+          "passage",
+          "paragraph_ids",
+          "sentence_ids",
+          "group_banks",
+          "question_ids",
+          "allocation",
+          "unaffected_slots"
+        ],
+        "available_identifiers": [],
+        "passage_context": {
+          "paragraphs": [],
+          "sentence_ids": []
+        },
+        "recoverability": "refine_question"
+      },
+      "content": {
+        "slot": "q-a-5",
+        "opportunity_id": "o-05",
+        "family": "MULTIPLE_CHOICE",
+        "approved_opportunity": {
+          "concept": "Fixture concept for o-05",
+          "reasoning": "Fixture reading operation for o-05",
+          "competency": "R01",
+          "difficulty": "B1"
+        },
+        "prompt": "What site-85471091 detail appears at number 5?",
+        "options": [
+          {
+            "id": "option-11c584a17e1f3ddb1a03d5f984ccf997",
+            "text": "Detail 5 choice d"
+          },
+          {
+            "id": "option-15a6fe572be25bde5c26fad49d471249",
+            "text": "Detail 5 choice c"
+          },
+          {
+            "id": "option-d131d6eb9e651c67f5bc72dde06dd813",
+            "text": "Detail 5 choice b"
+          },
+          {
+            "id": "option-f05af393373ef931a50acd12a961876b",
+            "text": "Detail 5 choice a with different wording again"
+          }
+        ],
+        "keyed_option": {
+          "id": "option-f05af393373ef931a50acd12a961876b",
+          "text": "Detail 5 choice a with different wording again"
+        },
+        "keyed_answer": "option-f05af393373ef931a50acd12a961876b",
+        "approved_answer": "Detail 5 choice a",
+        "evidence_identifiers": [
+          "e1",
+          "g1"
+        ],
+        "authored_evidence": [
+          {
+            "id": "span-4302bc5ff5ff9198aa03e40475dc2126",
+            "passage_id": "passage-153952a6fd24e95cd03135f7a6973270",
+            "paragraph_id": "para-5b4e41730ad6ec3bb6bb3aaa149168e9",
+            "paragraph_ref": "e",
+            "sentence_ids": [
+              "e1"
+            ],
+            "start": 19,
+            "end": 35,
+            "offset_unit": "paragraph_character",
+            "text": "site-85471091-04"
+          },
+          {
+            "id": "span-baac090dabc0bfb06fd039088bf74130",
+            "passage_id": "passage-153952a6fd24e95cd03135f7a6973270",
+            "paragraph_id": "para-88b0f14913d7c0f2e50681dfa5b91344",
+            "paragraph_ref": "g",
+            "sentence_ids": [
+              "g1"
+            ],
+            "start": 0,
+            "end": 35,
+            "offset_unit": "paragraph_character",
+            "text": "The register lists site-85471091-06"
+          }
+        ],
+        "group_context": null,
+        "response_context": {},
+        "target_paragraph": null
+      },
+      "evidence_sentence_ids": [
+        "e1",
+        "g1"
+      ],
+      "required_evidence_sentence_ids": []
+    },
+    "passage_version": "3145a77abc72a7bd4c4886a730b0bdb9a3c67edc97ee570d07d4422143fd2ee1",
+    "classification": "semantically_adjudicable",
+    "status": "ambiguous",
+    "forced_approval": false,
+    "final_outcome": "pending",
+    "last_candidate_id": "64f13cdd-9829-4f0e-bc3b-71dc967b74fe",
+    "provider": "injected",
+    "model": "synthetic-v1",
+    "response": {
+      "id": "cf7c83efd53a1f8dc15e529bdbc1565777585eb22b3dc2978b6f2119edd49a5b",
+      "verdict": "ambiguous",
+      "explanation": "No adjudication is recorded for this fixture rejection.",
+      "evidence": [],
+      "judgment_relation": null,
+      "judgment_scope_matches": false,
+      "searched_full_passage": false
+    }
+  },
+  "artifact": "events/000088-20261231-042921+0330-rejection_adjudication-adjudication-verdict.json"
+}

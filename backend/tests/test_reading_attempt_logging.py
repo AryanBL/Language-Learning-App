@@ -311,6 +311,7 @@ def test_malformed_wire_body_is_durable_before_decoder(local_bank, monkeypatch):
         monkeypatch.setenv(f"READING_{role}_PROVIDER", "openai")
         monkeypatch.setenv(f"READING_{role}_MODEL", "gpt-4.1-mini")
     monkeypatch.setenv("READING_PASSAGE_ATTEMPTS", "1")
+    monkeypatch.setenv("READING_CANDIDATE_ATTEMPTS", "1")
     monkeypatch.setenv("READING_MAX_CALLS_PER_MODULE", str(bank.GENERATION_OPERATIONS))
 
     async def exchange(config, body, metadata, max_bytes, deadline):

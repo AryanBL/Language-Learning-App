@@ -1,0 +1,394 @@
+{
+  "sequence": 5,
+  "timestamp_utc": "2026-12-31T00:38:02.359839Z",
+  "timestamp_local": "2026-12-31T04:08:02.359839+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-31 04:08:02 +0330",
+  "filename": "20261231-040802+0330",
+  "stage": "passage",
+  "event": "operation-started",
+  "status": "running",
+  "code": null,
+  "section": "Passage generation",
+  "data": {
+    "module_id": "1310a7e9-79c5-46cf-aa00-4d9e0bd31657",
+    "operation": "generate",
+    "request": {
+      "_candidate_id": "1310a7e9-79c5-46cf-aa00-4d9e0bd31657",
+      "slots": [
+        {
+          "slot": "passage-a",
+          "band": "B2",
+          "genre": "opinion_article",
+          "topic": "public services",
+          "purpose": "information_and_argument",
+          "words": {
+            "min": 600,
+            "max": 950,
+            "target": 750
+          },
+          "questions": [],
+          "word_budget": [
+            55,
+            86
+          ],
+          "groups": [],
+          "paragraphs": {
+            "min": 7,
+            "max": 11
+          },
+          "complexity": "Include accessible explicit details throughout the passage alongside nuanced claims, qualifications and perspectives that support C1 and C2 reading demands."
+        }
+      ],
+      "skill_version": "2.6.0",
+      "previous_content": [],
+      "_transport_retries": 2,
+      "assessment_contract": {
+        "scoring_units": 10,
+        "difficulty_ranges": {
+          "A2": {
+            "min": 2,
+            "max": 4
+          },
+          "B1": {
+            "min": 1,
+            "max": 3
+          },
+          "B2": {
+            "min": 1,
+            "max": 3
+          },
+          "C1": {
+            "min": 1,
+            "max": 2
+          },
+          "C2": {
+            "min": 1,
+            "max": 3
+          }
+        },
+        "minimum_distinct_competencies": 6,
+        "competencies": {
+          "R02": {
+            "operation": "Locate or paraphrase information expressly stated in the passage.",
+            "families": [
+              "SHORT_ANSWER",
+              "SENTENCE_COMPLETION",
+              "MULTIPLE_CHOICE",
+              "TRUE_FALSE_NOT_GIVEN"
+            ]
+          },
+          "R03": {
+            "operation": "Use surrounding language to determine the intended sense of a word or phrase.",
+            "families": [
+              "SHORT_ANSWER",
+              "SENTENCE_COMPLETION",
+              "VOCABULARY_IN_CONTEXT",
+              "MULTIPLE_CHOICE"
+            ]
+          },
+          "R06": {
+            "operation": "Resolve a referring expression or interpret a cohesive link.",
+            "families": [
+              "REFERENCE_IDENTIFICATION",
+              "MATCHING_SENTENCE_ENDINGS"
+            ]
+          },
+          "R01": {
+            "operation": "Identify the main message or summarize the text as a whole.",
+            "families": [
+              "MULTIPLE_CHOICE"
+            ]
+          },
+          "R04": {
+            "operation": "Derive a warranted implication from textual clues.",
+            "families": [
+              "MULTIPLE_CHOICE",
+              "MATCHING_SENTENCE_ENDINGS"
+            ]
+          },
+          "R08": {
+            "operation": "Explain the relationship between a claim, reason, and evidence using the text.",
+            "families": [
+              "SHORT_ANSWER",
+              "SENTENCE_COMPLETION",
+              "MULTIPLE_CHOICE",
+              "TRUE_FALSE_NOT_GIVEN",
+              "YES_NO_NOT_GIVEN",
+              "MATCHING_SENTENCE_ENDINGS"
+            ]
+          },
+          "R07": {
+            "operation": "Identify the author's position or communicative intent from textual evidence.",
+            "families": [
+              "MULTIPLE_CHOICE",
+              "TRUE_FALSE_NOT_GIVEN",
+              "YES_NO_NOT_GIVEN"
+            ]
+          },
+          "R09": {
+            "operation": "Integrate information from separated parts of the same passage into a single supported interpretation.",
+            "families": [
+              "MULTIPLE_CHOICE"
+            ]
+          },
+          "R05": {
+            "operation": "Identify the function, order, or relationship of parts of the discourse.",
+            "families": [
+              "MULTIPLE_CHOICE",
+              "MATCHING_SENTENCE_ENDINGS"
+            ]
+          }
+        },
+        "max_multiple_choice": 6,
+        "minimum_families": 2,
+        "family_answers": {
+          "SHORT_ANSWER": "One uniquely supported contiguous extract answering a single request. A count question must accept the exact count alone. For a count and a separate time or other detail, ask for one coherent passage description or use a compatible selection family.",
+          "SENTENCE_COMPLETION": "One contiguous passage extract containing only the words in the gap.",
+          "VOCABULARY_IN_CONTEXT": "One concise keyed sense in the same grammatical role as the expression. Plan three plausible competing senses.",
+          "REFERENCE_IDENTIFICATION": "Use null answer. Supply the reference kind, exact target and exact, complete antecedent of up to 8 words, each with its actual sentence ID. Where a phrase repeats in its sentence, give an exact enclosing excerpt that singles out the occurrence. Give the grammatical or discourse link and check three distinct, eliminable alternatives.",
+          "MULTIPLE_CHOICE": "One passage-supported keyed option text. Plan three plausible alternatives.",
+          "TRUE_FALSE_NOT_GIVEN": "TRUE for explicit support of a factual proposition, FALSE for contradiction of the same proposition, or NOT_GIVEN when neither holds anywhere in the passage.",
+          "YES_NO_NOT_GIVEN": "YES for the writer's endorsement, NO for an incompatible writer position, or NOT_GIVEN when the passage establishes neither. Distinguish reported views.",
+          "MATCHING_SENTENCE_ENDINGS": "One keyed ending per stem in a shared bank. Check that the entire completed sentence is grammatical and supported."
+        },
+        "grouped_families": [
+          "MATCHING_SENTENCE_ENDINGS"
+        ],
+        "standalone_judgment_families": [
+          "TRUE_FALSE_NOT_GIVEN",
+          "YES_NO_NOT_GIVEN"
+        ],
+        "extractive_units": {
+          "min": 0,
+          "max": 4
+        },
+        "preferences": {
+          "multiple_choice": 3,
+          "minimum_families": 3,
+          "extractive_units": {
+            "min": 1,
+            "max": 3
+          }
+        },
+        "extractive_word_limits": {
+          "SHORT_ANSWER": 12,
+          "SENTENCE_COMPLETION": 12
+        },
+        "evidence_minimum": {
+          "anchored_spans_per_answer": 1,
+          "separated_spans_for_R09": 2,
+          "not_given_scope": "all_paragraphs"
+        }
+      },
+      "passage_plan": {
+        "level": "B2",
+        "target_words": 750,
+        "paragraphs": [
+          {
+            "ref": "a",
+            "objective": "Frame the question and establish the writer's position",
+            "advisory_words": 84
+          },
+          {
+            "ref": "b",
+            "objective": "Explain the background and competing interests",
+            "advisory_words": 84
+          },
+          {
+            "ref": "c",
+            "objective": "Develop the first reason and its basis",
+            "advisory_words": 84
+          },
+          {
+            "ref": "d",
+            "objective": "Show how a concrete example supports the reason",
+            "advisory_words": 83
+          },
+          {
+            "ref": "e",
+            "objective": "Develop an alternative view fairly",
+            "advisory_words": 83
+          },
+          {
+            "ref": "f",
+            "objective": "Qualify the claim in light of a limitation",
+            "advisory_words": 83
+          },
+          {
+            "ref": "g",
+            "objective": "Compare the implications of the two views",
+            "advisory_words": 83
+          },
+          {
+            "ref": "h",
+            "objective": "Develop a distinct, relevant implication or contrasting example",
+            "advisory_words": 83
+          },
+          {
+            "ref": "i",
+            "objective": "Draw a qualified conclusion from the preceding reasons",
+            "advisory_words": 83
+          }
+        ],
+        "assessment_contract": {
+          "scoring_units": 10,
+          "difficulty_ranges": {
+            "A2": {
+              "min": 2,
+              "max": 4
+            },
+            "B1": {
+              "min": 1,
+              "max": 3
+            },
+            "B2": {
+              "min": 1,
+              "max": 3
+            },
+            "C1": {
+              "min": 1,
+              "max": 2
+            },
+            "C2": {
+              "min": 1,
+              "max": 3
+            }
+          },
+          "minimum_distinct_competencies": 6,
+          "competencies": {
+            "R02": {
+              "operation": "Locate or paraphrase information expressly stated in the passage.",
+              "families": [
+                "SHORT_ANSWER",
+                "SENTENCE_COMPLETION",
+                "MULTIPLE_CHOICE",
+                "TRUE_FALSE_NOT_GIVEN"
+              ]
+            },
+            "R03": {
+              "operation": "Use surrounding language to determine the intended sense of a word or phrase.",
+              "families": [
+                "SHORT_ANSWER",
+                "SENTENCE_COMPLETION",
+                "VOCABULARY_IN_CONTEXT",
+                "MULTIPLE_CHOICE"
+              ]
+            },
+            "R06": {
+              "operation": "Resolve a referring expression or interpret a cohesive link.",
+              "families": [
+                "REFERENCE_IDENTIFICATION",
+                "MATCHING_SENTENCE_ENDINGS"
+              ]
+            },
+            "R01": {
+              "operation": "Identify the main message or summarize the text as a whole.",
+              "families": [
+                "MULTIPLE_CHOICE"
+              ]
+            },
+            "R04": {
+              "operation": "Derive a warranted implication from textual clues.",
+              "families": [
+                "MULTIPLE_CHOICE",
+                "MATCHING_SENTENCE_ENDINGS"
+              ]
+            },
+            "R08": {
+              "operation": "Explain the relationship between a claim, reason, and evidence using the text.",
+              "families": [
+                "SHORT_ANSWER",
+                "SENTENCE_COMPLETION",
+                "MULTIPLE_CHOICE",
+                "TRUE_FALSE_NOT_GIVEN",
+                "YES_NO_NOT_GIVEN",
+                "MATCHING_SENTENCE_ENDINGS"
+              ]
+            },
+            "R07": {
+              "operation": "Identify the author's position or communicative intent from textual evidence.",
+              "families": [
+                "MULTIPLE_CHOICE",
+                "TRUE_FALSE_NOT_GIVEN",
+                "YES_NO_NOT_GIVEN"
+              ]
+            },
+            "R09": {
+              "operation": "Integrate information from separated parts of the same passage into a single supported interpretation.",
+              "families": [
+                "MULTIPLE_CHOICE"
+              ]
+            },
+            "R05": {
+              "operation": "Identify the function, order, or relationship of parts of the discourse.",
+              "families": [
+                "MULTIPLE_CHOICE",
+                "MATCHING_SENTENCE_ENDINGS"
+              ]
+            }
+          },
+          "max_multiple_choice": 6,
+          "minimum_families": 2,
+          "family_answers": {
+            "SHORT_ANSWER": "One uniquely supported contiguous extract answering a single request. A count question must accept the exact count alone. For a count and a separate time or other detail, ask for one coherent passage description or use a compatible selection family.",
+            "SENTENCE_COMPLETION": "One contiguous passage extract containing only the words in the gap.",
+            "VOCABULARY_IN_CONTEXT": "One concise keyed sense in the same grammatical role as the expression. Plan three plausible competing senses.",
+            "REFERENCE_IDENTIFICATION": "Use null answer. Supply the reference kind, exact target and exact, complete antecedent of up to 8 words, each with its actual sentence ID. Where a phrase repeats in its sentence, give an exact enclosing excerpt that singles out the occurrence. Give the grammatical or discourse link and check three distinct, eliminable alternatives.",
+            "MULTIPLE_CHOICE": "One passage-supported keyed option text. Plan three plausible alternatives.",
+            "TRUE_FALSE_NOT_GIVEN": "TRUE for explicit support of a factual proposition, FALSE for contradiction of the same proposition, or NOT_GIVEN when neither holds anywhere in the passage.",
+            "YES_NO_NOT_GIVEN": "YES for the writer's endorsement, NO for an incompatible writer position, or NOT_GIVEN when the passage establishes neither. Distinguish reported views.",
+            "MATCHING_SENTENCE_ENDINGS": "One keyed ending per stem in a shared bank. Check that the entire completed sentence is grammatical and supported."
+          },
+          "grouped_families": [
+            "MATCHING_SENTENCE_ENDINGS"
+          ],
+          "standalone_judgment_families": [
+            "TRUE_FALSE_NOT_GIVEN",
+            "YES_NO_NOT_GIVEN"
+          ],
+          "extractive_units": {
+            "min": 0,
+            "max": 4
+          },
+          "preferences": {
+            "multiple_choice": 3,
+            "minimum_families": 3,
+            "extractive_units": {
+              "min": 1,
+              "max": 3
+            }
+          },
+          "extractive_word_limits": {
+            "SHORT_ANSWER": 12,
+            "SENTENCE_COMPLETION": 12
+          },
+          "evidence_minimum": {
+            "anchored_spans_per_answer": 1,
+            "separated_spans_for_R09": 2,
+            "not_given_scope": "all_paragraphs"
+          }
+        },
+        "competency_content_plan": {
+          "minimum_distinct_competencies": 6,
+          "content_options": {
+            "R02": "Distinct, explicitly stated information with a clear subject and context.",
+            "R03": "A word or phrase whose intended sense is recoverable from surrounding language.",
+            "R06": "Natural links between referring expressions and clear antecedents in context.",
+            "R01": "A coherent central message developed across the passage.",
+            "R04": "Complementary textual clues that jointly warrant a conclusion left unstated.",
+            "R08": "An identifiable claim and the reason or evidence the writer uses to support it.",
+            "R07": "A discernible authorial attitude, stance, purpose or claim distinct from other views.",
+            "R09": "Complementary information in separate paragraphs that must be combined.",
+            "R05": "A discernible function, contrast, qualification or progression in the discourse."
+          },
+          "direction": "Develop the topics and relationships that serve the genre and argument. Use the alternatives flexibly and leave room for distinct reading demands."
+        }
+      },
+      "segment": "passage",
+      "_http_reserve": 4
+    }
+  },
+  "artifact": "events/000005-20261231-040802+0330-passage-operation-started.json"
+}

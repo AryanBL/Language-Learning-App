@@ -1,0 +1,251 @@
+{
+  "sequence": 62,
+  "timestamp_utc": "2026-12-31T00:59:29.563550Z",
+  "timestamp_local": "2026-12-31T04:29:29.563550+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-31 04:29:29 +0330",
+  "filename": "20261231-042929+0330",
+  "stage": "configuration",
+  "event": "assessment-contract",
+  "status": "passed",
+  "code": null,
+  "section": "Generation configuration",
+  "data": {
+    "module_id": "e05bb915-1948-484f-a3d8-25876809de50",
+    "blueprint": {
+      "id": "B2",
+      "version": "2.6.0",
+      "competency_version": "1.0.0",
+      "intended_use": "full module",
+      "target_band": "B2",
+      "passage_count": 1,
+      "scoring_unit_count": 10,
+      "min_scoring_unit_count": 8,
+      "require_independent_passages": true,
+      "passage_specs": [
+        {
+          "difficulty_ranges": {
+            "A2": {
+              "min": 2,
+              "max": 4
+            },
+            "B1": {
+              "min": 1,
+              "max": 3
+            },
+            "B2": {
+              "min": 1,
+              "max": 3
+            },
+            "C1": {
+              "min": 1,
+              "max": 2
+            },
+            "C2": {
+              "min": 1,
+              "max": 3
+            }
+          },
+          "paragraphs": {
+            "min": 7,
+            "max": 11
+          },
+          "band": "B2",
+          "count": 1,
+          "scoring_units_per_passage": 10,
+          "words": {
+            "min": 600,
+            "max": 950,
+            "target": 750
+          },
+          "genre_purposes": {
+            "opinion_article": "information_and_argument",
+            "feature_article": "information_and_argument",
+            "formal_correspondence": "correspondence",
+            "reflective_narrative": "leisure"
+          },
+          "allowed_topics": [
+            "public services",
+            "technology in daily life",
+            "community decisions"
+          ],
+          "complexity": "Include accessible explicit details throughout the passage alongside nuanced claims, qualifications and perspectives that support C1 and C2 reading demands.",
+          "allowed_competencies": [
+            "R02",
+            "R03",
+            "R06",
+            "R01",
+            "R04",
+            "R08",
+            "R07",
+            "R09",
+            "R05"
+          ],
+          "allowed_families": [
+            "SHORT_ANSWER",
+            "SENTENCE_COMPLETION",
+            "VOCABULARY_IN_CONTEXT",
+            "REFERENCE_IDENTIFICATION",
+            "MULTIPLE_CHOICE",
+            "TRUE_FALSE_NOT_GIVEN",
+            "YES_NO_NOT_GIVEN",
+            "MATCHING_SENTENCE_ENDINGS"
+          ],
+          "extractive_max_words": {
+            "SHORT_ANSWER": 12,
+            "SENTENCE_COMPLETION": 12
+          }
+        }
+      ],
+      "min_distinct_competencies": 6,
+      "min_distinct_families": 2,
+      "max_multiple_choice_units": 6,
+      "extractive_units": {
+        "min": 0,
+        "max": 4
+      },
+      "evidence_minimum": {
+        "anchored_spans_per_answer": 1,
+        "separated_spans_for_R09": 2,
+        "not_given_scope": "all_paragraphs"
+      }
+    },
+    "slots": [
+      {
+        "slot": "passage-a",
+        "band": "B2",
+        "genre": "opinion_article",
+        "topic": "technology in daily life",
+        "purpose": "information_and_argument",
+        "words": {
+          "min": 600,
+          "max": 950,
+          "target": 750
+        },
+        "questions": [
+          {
+            "slot": "q-a-1",
+            "family": "SHORT_ANSWER",
+            "competency": "R02",
+            "difficulty": "A2",
+            "opportunity_id": "o-01",
+            "max_words": 12
+          },
+          {
+            "slot": "q-a-2",
+            "family": "SHORT_ANSWER",
+            "competency": "R02",
+            "difficulty": "B2",
+            "opportunity_id": "o-02",
+            "max_words": 12
+          },
+          {
+            "slot": "q-a-3",
+            "family": "VOCABULARY_IN_CONTEXT",
+            "competency": "R03",
+            "difficulty": "A2",
+            "opportunity_id": "o-03"
+          },
+          {
+            "slot": "q-a-4",
+            "family": "REFERENCE_IDENTIFICATION",
+            "competency": "R06",
+            "difficulty": "A2",
+            "opportunity_id": "o-04"
+          },
+          {
+            "slot": "q-a-5",
+            "family": "MULTIPLE_CHOICE",
+            "competency": "R01",
+            "difficulty": "B1",
+            "opportunity_id": "o-05"
+          },
+          {
+            "slot": "q-a-6",
+            "family": "MATCHING_SENTENCE_ENDINGS",
+            "competency": "R04",
+            "difficulty": "B1",
+            "opportunity_id": "o-06",
+            "group": "g-a"
+          },
+          {
+            "slot": "q-a-7",
+            "family": "MATCHING_SENTENCE_ENDINGS",
+            "competency": "R08",
+            "difficulty": "B2",
+            "opportunity_id": "o-07",
+            "group": "g-a"
+          },
+          {
+            "slot": "q-a-8",
+            "family": "MATCHING_SENTENCE_ENDINGS",
+            "competency": "R05",
+            "difficulty": "C2",
+            "opportunity_id": "o-08",
+            "group": "g-a"
+          },
+          {
+            "slot": "q-a-9",
+            "family": "MULTIPLE_CHOICE",
+            "competency": "R07",
+            "difficulty": "C1",
+            "opportunity_id": "o-09"
+          },
+          {
+            "slot": "q-a-10",
+            "family": "MULTIPLE_CHOICE",
+            "competency": "R09",
+            "difficulty": "C2",
+            "opportunity_id": "o-10"
+          }
+        ],
+        "word_budget": [
+          55,
+          86
+        ],
+        "groups": [
+          {
+            "ref": "g-a",
+            "family": "MATCHING_SENTENCE_ENDINGS",
+            "questions": [
+              "q-a-6",
+              "q-a-7",
+              "q-a-8"
+            ]
+          }
+        ],
+        "paragraphs": {
+          "min": 7,
+          "max": 11
+        },
+        "complexity": "Include accessible explicit details throughout the passage alongside nuanced claims, qualifications and perspectives that support C1 and C2 reading demands."
+      }
+    ],
+    "blueprint_version": "2.6.0",
+    "blueprint_hash": "7355364d3fe282d93ba874f03faed3a4609faf53d79d7d90201bf5fbf2890aa7",
+    "stage_configuration": {
+      "provider": "injected"
+    },
+    "budgets": {
+      "operations": 14,
+      "http": 16,
+      "recovery_attempts": 3,
+      "candidate_attempts": 4,
+      "length_repairs_per_candidate": 2,
+      "transport_retries_per_operation": 2,
+      "stage_attempt_limits": {
+        "passage": 2,
+        "passage_suitability": 3,
+        "question_feasibility": 3,
+        "opportunity_review": 3,
+        "questions": 2,
+        "review": 3
+      },
+      "question_refinements_per_candidate": 2,
+      "independent_review_attempts": 3,
+      "deadline_at": "2026-12-31T01:14:27.336000+00:00"
+    }
+  },
+  "artifact": "events/000062-20261231-042929+0330-configuration-assessment-contract.json"
+}

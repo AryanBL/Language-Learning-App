@@ -1,0 +1,25 @@
+{
+  "sequence": 55,
+  "timestamp_utc": "2026-12-31T00:59:29.234080Z",
+  "timestamp_local": "2026-12-31T04:29:29.234080+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-31 04:29:29 +0330",
+  "filename": "20261231-042929+0330",
+  "stage": "rejection_adjudication",
+  "event": "decoded-response",
+  "status": null,
+  "code": null,
+  "section": "Reviews",
+  "data": {
+    "verdicts": [
+      {
+        "id": "1f3e7220b13fcf826b8bf86d163f8fead1e813af27df1c7de98e8c0343b69f25",
+        "verdict": "ambiguous",
+        "evidence": [],
+        "explanation": "No adjudication is recorded for this fixture rejection."
+      }
+    ]
+  },
+  "artifact": "events/000055-20261231-042929+0330-rejection_adjudication-decoded-response.json"
+}

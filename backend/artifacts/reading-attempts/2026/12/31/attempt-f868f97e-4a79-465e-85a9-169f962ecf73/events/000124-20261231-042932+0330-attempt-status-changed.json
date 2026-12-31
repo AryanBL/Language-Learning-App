@@ -1,0 +1,83 @@
+{
+  "sequence": 124,
+  "timestamp_utc": "2026-12-31T00:59:32.367320Z",
+  "timestamp_local": "2026-12-31T04:29:32.367320+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-31 04:29:32 +0330",
+  "filename": "20261231-042932+0330",
+  "stage": "attempt",
+  "event": "status-changed",
+  "status": "approved",
+  "code": null,
+  "section": null,
+  "data": {
+    "reason": null,
+    "chain_operations": 13,
+    "elapsed_ms": 5093,
+    "usage": {
+      "operations": 13,
+      "requests_attempted": 0,
+      "responses_received": 0,
+      "validation_failures": 0,
+      "total_tokens": {
+        "sum": 130,
+        "observations": 13
+      }
+    },
+    "passage_word_counts": {
+      "initial_words": 748,
+      "final_words": 748
+    },
+    "retry_counters": {
+      "candidate_attempts": 1,
+      "candidate_retries": 0,
+      "passage_draft_repairs": 0,
+      "passage_length_repairs": 0,
+      "passage_opportunity_repairs": 0,
+      "opportunity_retries": 0,
+      "suitability_schema_corrections": 0,
+      "opportunity_schema_corrections": 0,
+      "opportunity_review_schema_corrections": 0,
+      "opportunity_semantic_revisions": 0,
+      "transport_retries": 0,
+      "provider_response_retries": 0,
+      "wire_compatibility_retries": 0,
+      "question_generation_repairs": 0,
+      "question_refinements": 2,
+      "independent_review_repairs": 0
+    },
+    "stages": {
+      "refine_draft": "passed",
+      "reference_resolution": "passed",
+      "assembly": "passed",
+      "canonical_schema": "passed",
+      "educational_validation": "passed",
+      "refinement": "validated",
+      "answer_semantics_draft": "passed",
+      "review_draft": "passed",
+      "review_assembly": "passed",
+      "review": "passed",
+      "duplicate_check": "passed",
+      "bank_acceptance": "passed"
+    },
+    "adjudication_by_rule": {
+      "answer_semantics/opportunity_answer_changed": {
+        "rejections": 2,
+        "verdicts": 2,
+        "false_positives": 0,
+        "false_positive_rate": 0.0
+      }
+    },
+    "adjudication_outcomes": {
+      "1f3e7220b13fcf826b8bf86d163f8fead1e813af27df1c7de98e8c0343b69f25": "rejected",
+      "0a979f6675680cd67de3f1e9f9bbde93bf89c025da522d44052eec6590452fca": "rejected"
+    },
+    "reported_cost": "Not available",
+    "generation_started_at": "2026-12-31T00:59:27.432179Z",
+    "generation_completed_at": "2026-12-31T00:59:32.367320Z",
+    "generation_duration_ms": 4924,
+    "generation_duration_seconds": 4.924
+  },
+  "artifact": "events/000124-20261231-042932+0330-attempt-status-changed.json"
+}

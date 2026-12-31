@@ -1,0 +1,1006 @@
+{
+  "sequence": 35,
+  "timestamp_utc": "2026-12-31T00:59:19.316843Z",
+  "timestamp_local": "2026-12-31T04:29:19.316843+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-31 04:29:19 +0330",
+  "filename": "20261231-042919+0330",
+  "stage": "questions",
+  "event": "operation-started",
+  "status": "running",
+  "code": null,
+  "section": "Question generation",
+  "data": {
+    "module_id": "1f306791-2823-446e-9029-3cf1eaf07a08",
+    "operation": "generate",
+    "request": {
+      "_candidate_id": "1f306791-2823-446e-9029-3cf1eaf07a08",
+      "slots": [
+        {
+          "slot": "passage-a",
+          "band": "B2",
+          "genre": "feature_article",
+          "topic": "public services",
+          "purpose": "information_and_argument",
+          "words": {
+            "min": 600,
+            "max": 950,
+            "target": 750
+          },
+          "questions": [
+            {
+              "slot": "q-a-1",
+              "family": "SHORT_ANSWER",
+              "competency": "R02",
+              "difficulty": "A2",
+              "opportunity_id": "o-01",
+              "max_words": 12
+            },
+            {
+              "slot": "q-a-2",
+              "family": "SHORT_ANSWER",
+              "competency": "R02",
+              "difficulty": "B2",
+              "opportunity_id": "o-02",
+              "max_words": 12
+            },
+            {
+              "slot": "q-a-3",
+              "family": "VOCABULARY_IN_CONTEXT",
+              "competency": "R03",
+              "difficulty": "A2",
+              "opportunity_id": "o-03"
+            },
+            {
+              "slot": "q-a-4",
+              "family": "REFERENCE_IDENTIFICATION",
+              "competency": "R06",
+              "difficulty": "A2",
+              "opportunity_id": "o-04"
+            },
+            {
+              "slot": "q-a-5",
+              "family": "MULTIPLE_CHOICE",
+              "competency": "R01",
+              "difficulty": "B1",
+              "opportunity_id": "o-05"
+            },
+            {
+              "slot": "q-a-6",
+              "family": "MATCHING_SENTENCE_ENDINGS",
+              "competency": "R04",
+              "difficulty": "B1",
+              "opportunity_id": "o-06",
+              "group": "g-a"
+            },
+            {
+              "slot": "q-a-7",
+              "family": "MATCHING_SENTENCE_ENDINGS",
+              "competency": "R08",
+              "difficulty": "B2",
+              "opportunity_id": "o-07",
+              "group": "g-a"
+            },
+            {
+              "slot": "q-a-8",
+              "family": "MATCHING_SENTENCE_ENDINGS",
+              "competency": "R05",
+              "difficulty": "C2",
+              "opportunity_id": "o-08",
+              "group": "g-a"
+            },
+            {
+              "slot": "q-a-9",
+              "family": "MULTIPLE_CHOICE",
+              "competency": "R07",
+              "difficulty": "C1",
+              "opportunity_id": "o-09"
+            },
+            {
+              "slot": "q-a-10",
+              "family": "MULTIPLE_CHOICE",
+              "competency": "R09",
+              "difficulty": "C2",
+              "opportunity_id": "o-10"
+            }
+          ],
+          "word_budget": [
+            55,
+            86
+          ],
+          "groups": [
+            {
+              "ref": "g-a",
+              "family": "MATCHING_SENTENCE_ENDINGS",
+              "questions": [
+                "q-a-6",
+                "q-a-7",
+                "q-a-8"
+              ]
+            }
+          ],
+          "paragraphs": {
+            "min": 7,
+            "max": 11
+          },
+          "complexity": "Include accessible explicit details throughout the passage alongside nuanced claims, qualifications and perspectives that support C1 and C2 reading demands."
+        }
+      ],
+      "skill_version": "2.6.0",
+      "previous_content": [],
+      "_transport_retries": 2,
+      "assessment_contract": {
+        "scoring_units": 10,
+        "minimum_scoring_units": 8,
+        "difficulty_ranges": {
+          "A2": {
+            "min": 2,
+            "max": 4
+          },
+          "B1": {
+            "min": 1,
+            "max": 3
+          },
+          "B2": {
+            "min": 1,
+            "max": 3
+          },
+          "C1": {
+            "min": 1,
+            "max": 2
+          },
+          "C2": {
+            "min": 1,
+            "max": 3
+          }
+        },
+        "minimum_distinct_competencies": 6,
+        "competencies": {
+          "R02": {
+            "operation": "Locate or paraphrase information expressly stated in the passage.",
+            "families": [
+              "SHORT_ANSWER",
+              "SENTENCE_COMPLETION",
+              "MULTIPLE_CHOICE",
+              "TRUE_FALSE_NOT_GIVEN"
+            ]
+          },
+          "R03": {
+            "operation": "Use surrounding language to determine the intended sense of a word or phrase.",
+            "families": [
+              "SHORT_ANSWER",
+              "SENTENCE_COMPLETION",
+              "VOCABULARY_IN_CONTEXT",
+              "MULTIPLE_CHOICE"
+            ]
+          },
+          "R06": {
+            "operation": "Resolve a referring expression or interpret a cohesive link.",
+            "families": [
+              "REFERENCE_IDENTIFICATION",
+              "MATCHING_SENTENCE_ENDINGS"
+            ]
+          },
+          "R01": {
+            "operation": "Identify the main message or summarize the text as a whole.",
+            "families": [
+              "MULTIPLE_CHOICE"
+            ]
+          },
+          "R04": {
+            "operation": "Derive a warranted implication from textual clues.",
+            "families": [
+              "MULTIPLE_CHOICE",
+              "MATCHING_SENTENCE_ENDINGS"
+            ]
+          },
+          "R08": {
+            "operation": "Explain the relationship between a claim, reason, and evidence using the text.",
+            "families": [
+              "SHORT_ANSWER",
+              "SENTENCE_COMPLETION",
+              "MULTIPLE_CHOICE",
+              "TRUE_FALSE_NOT_GIVEN",
+              "YES_NO_NOT_GIVEN",
+              "MATCHING_SENTENCE_ENDINGS"
+            ]
+          },
+          "R07": {
+            "operation": "Identify the author's position or communicative intent from textual evidence.",
+            "families": [
+              "MULTIPLE_CHOICE",
+              "TRUE_FALSE_NOT_GIVEN",
+              "YES_NO_NOT_GIVEN"
+            ]
+          },
+          "R09": {
+            "operation": "Integrate information from separated parts of the same passage into a single supported interpretation.",
+            "families": [
+              "MULTIPLE_CHOICE"
+            ]
+          },
+          "R05": {
+            "operation": "Identify the function, order, or relationship of parts of the discourse.",
+            "families": [
+              "MULTIPLE_CHOICE",
+              "MATCHING_SENTENCE_ENDINGS"
+            ]
+          }
+        },
+        "max_multiple_choice": 6,
+        "minimum_families": 2,
+        "family_answers": {
+          "SHORT_ANSWER": "One uniquely supported contiguous extract answering a single request. A count question must accept the exact count alone. For a count and a separate time or other detail, ask for one coherent passage description or use a compatible selection family.",
+          "SENTENCE_COMPLETION": "One contiguous passage extract containing only the words in the gap.",
+          "VOCABULARY_IN_CONTEXT": "One concise keyed sense in the same grammatical role as the expression. Plan three plausible competing senses.",
+          "REFERENCE_IDENTIFICATION": "Use null answer. Supply the reference kind, exact target and exact, complete antecedent of up to 8 words, each with its actual sentence ID. Where a phrase repeats in its sentence, give an exact enclosing excerpt that singles out the occurrence. Give the grammatical or discourse link and check three distinct, eliminable alternatives.",
+          "MULTIPLE_CHOICE": "One passage-supported keyed option text. Plan three plausible alternatives.",
+          "TRUE_FALSE_NOT_GIVEN": "TRUE for explicit support of a factual proposition, FALSE for contradiction of the same proposition, or NOT_GIVEN when neither holds anywhere in the passage.",
+          "YES_NO_NOT_GIVEN": "YES for the writer's endorsement, NO for an incompatible writer position, or NOT_GIVEN when the passage establishes neither. Distinguish reported views.",
+          "MATCHING_SENTENCE_ENDINGS": "One keyed ending per stem in a shared bank. Check that the entire completed sentence is grammatical and supported."
+        },
+        "grouped_families": [
+          "MATCHING_SENTENCE_ENDINGS"
+        ],
+        "standalone_judgment_families": [
+          "TRUE_FALSE_NOT_GIVEN",
+          "YES_NO_NOT_GIVEN"
+        ],
+        "extractive_units": {
+          "min": 0,
+          "max": 4
+        },
+        "preferences": {
+          "multiple_choice": 3,
+          "minimum_families": 3,
+          "extractive_units": {
+            "min": 1,
+            "max": 3
+          }
+        },
+        "extractive_word_limits": {
+          "SHORT_ANSWER": 12,
+          "SENTENCE_COMPLETION": 12
+        },
+        "evidence_minimum": {
+          "anchored_spans_per_answer": 1,
+          "separated_spans_for_R09": 2,
+          "not_given_scope": "all_paragraphs"
+        }
+      },
+      "frozen_passages": [
+        {
+          "slot": "passage-a",
+          "title": "site-85471091",
+          "paragraphs": [
+            {
+              "ref": "a",
+              "text": "The register lists site-85471091-00, site-85471091-01, site-85471091-alternate. 4451365: People agreed to keep detailed records and come back before the end of the month. 9936023: The manager cancelled the appointment and put the newspapers back on their original shelf. 9550273: One director worried that changing the entrance would make the building harder to find. 7577418 2764490 5448576 6391028 3666278 129265 5784158 2395649 5318370 9272014 8470877 7288461 8700973 6372089 529943 6880362"
+            },
+            {
+              "ref": "b",
+              "text": "The register lists site-85471091-03. It is open. The cabinet and the ledger are locked, and the noticeboard is covered. 7738983: People agreed to keep detailed records and come back before the end of the month. 2052894: Before the holidays, the committee asked residents to write one observation on a postcard. 3041326: After lunch, visitors could examine the notes next to the window near the staircase. 5683094 6720787 3579327"
+            },
+            {
+              "ref": "c",
+              "text": "The register lists site-85471091-02. 4730223: People agreed to keep detailed records and come back before the end of the month. 6106771: The new assistant was patient with callers and always let them explain what had happened. 8346593: When the rain stopped, the younger volunteers carried every box back inside. 7591097: After lunch, visitors could examine the notes next to the window near the staircase. 6110118 6341616 5966355 4363475"
+            },
+            {
+              "ref": "d",
+              "text": "The register lists site-85471091-03. 1165059: After lunch, visitors could examine the notes next to the window near the staircase. 8796256: At first, the application arrived in a sealed envelope that someone left by the main door. 5071595: One director worried that changing the entrance would make the building harder to find. 2577359 2068019 6560820 1425379 1431202 402888 9059683 2199887 5667957 3686313 2916089 3233276 8453753 8692087 7060082 4734160 5581694"
+            },
+            {
+              "ref": "e",
+              "text": "The register lists site-85471091-04. 3962986: After lunch, visitors could examine the notes next to the window near the staircase. 5826906: Older visitors wanted a bench beside the water so they could rest during the walk. 6691901: At first, the application arrived in a sealed envelope that someone left by the main door. 6731353 2790931 3112449 4698936 4613325 2741915 3221957 8333490 5726714 1670236 2687248 8448946 229791 1867780 2156937 8404101"
+            },
+            {
+              "ref": "f",
+              "text": "The register lists site-85471091-05. 5588421: The night staff disagreed with the decision and asked the director to leave the gate open. 1162313: After lunch, visitors could examine the notes next to the window near the staircase. 305344: People agreed to keep detailed records and come back before the end of the month. 8627121 1847409 361632 6118601 4082985 2954567 6513364 5284992 380546 4055724 7621755 3337855 6753402 8785680 4196086 9538389"
+            },
+            {
+              "ref": "g",
+              "text": "The register lists site-85471091-06. 3190998: After lunch, visitors could examine the notes next to the window near the staircase. 6102711: The manager cancelled the appointment and put the newspapers back on their original shelf. 2073275: At first, the application arrived in a sealed envelope that someone left by the main door. 8880553 4888059 2729280 9572463 9915985 3838620 4927869 7176467 8184909 2980737 5294000 4838108 2058322 6149472 8777892 3965578 6910672"
+            },
+            {
+              "ref": "h",
+              "text": "The register lists site-85471091-07. 897017: The manager cancelled the appointment and put the newspapers back on their original shelf. 961494: Someone suggested putting the sign on the corner, where the afternoon sun would reach it. 375545: Older visitors wanted a bench beside the water so they could rest during the walk. 1157385 6049693 2901666 9653103 5111235 8070659 5812088 7073849 7500805 2680748 6015196 9567595 5544338 2405445 8351022 6148227 35591"
+            },
+            {
+              "ref": "i",
+              "text": "The register lists site-85471091-08. 29291: After lunch, visitors could examine the notes next to the window near the staircase. 4534669: Older visitors wanted a bench beside the water so they could rest during the walk. 7905871: The manager cancelled the appointment and put the newspapers back on their original shelf. 6831755: Before the holidays, the committee asked residents to write one observation on a postcard. 3843595 6408676 9619183"
+            },
+            {
+              "ref": "j",
+              "text": "The register lists site-85471091-09. 4556703: Several neighbours hoped to share the equipment, although the old timetable made that hard. 6611605: Someone suggested putting the sign on the corner, where the afternoon sun would reach it. 3214287: The manager cancelled the appointment and put the newspapers back on their original shelf. 5263423: Several neighbours hoped to share the equipment, although the old timetable made that hard. 3709476 4517064 2017198"
+            },
+            {
+              "ref": "k",
+              "text": "The register lists site-85471091-10. 1118376: The new assistant was patient with callers and always let them explain what had happened. 7063018: The new assistant was patient with callers and always let them explain what had happened. 5538215: Once the shelves were empty, people brought the books down to the tram stop together. 2709269 1380442 7583483 855934 9264758 5578009 4186526 6910241 6672672 1139629 6079681 6434425 8412368 2079245 1035315 3082088"
+            }
+          ]
+        }
+      ],
+      "passage_version": "3145a77abc72a7bd4c4886a730b0bdb9a3c67edc97ee570d07d4422143fd2ee1",
+      "sentence_index_version": "sentence-index-1",
+      "sentence_index": [
+        {
+          "id": "a1",
+          "paragraph": "a",
+          "start": 0,
+          "end": 79,
+          "text": "The register lists site-85471091-00, site-85471091-01, site-85471091-alternate."
+        },
+        {
+          "id": "a2",
+          "paragraph": "a",
+          "start": 80,
+          "end": 170,
+          "text": "4451365: People agreed to keep detailed records and come back before the end of the month."
+        },
+        {
+          "id": "a3",
+          "paragraph": "a",
+          "start": 171,
+          "end": 270,
+          "text": "9936023: The manager cancelled the appointment and put the newspapers back on their original shelf."
+        },
+        {
+          "id": "a4",
+          "paragraph": "a",
+          "start": 271,
+          "end": 367,
+          "text": "9550273: One director worried that changing the entrance would make the building harder to find."
+        },
+        {
+          "id": "a5",
+          "paragraph": "a",
+          "start": 368,
+          "end": 493,
+          "text": "7577418 2764490 5448576 6391028 3666278 129265 5784158 2395649 5318370 9272014 8470877 7288461 8700973 6372089 529943 6880362"
+        },
+        {
+          "id": "b1",
+          "paragraph": "b",
+          "start": 0,
+          "end": 36,
+          "text": "The register lists site-85471091-03."
+        },
+        {
+          "id": "b2",
+          "paragraph": "b",
+          "start": 37,
+          "end": 48,
+          "text": "It is open."
+        },
+        {
+          "id": "b3",
+          "paragraph": "b",
+          "start": 49,
+          "end": 119,
+          "text": "The cabinet and the ledger are locked, and the noticeboard is covered."
+        },
+        {
+          "id": "b4",
+          "paragraph": "b",
+          "start": 120,
+          "end": 210,
+          "text": "7738983: People agreed to keep detailed records and come back before the end of the month."
+        },
+        {
+          "id": "b5",
+          "paragraph": "b",
+          "start": 211,
+          "end": 310,
+          "text": "2052894: Before the holidays, the committee asked residents to write one observation on a postcard."
+        },
+        {
+          "id": "b6",
+          "paragraph": "b",
+          "start": 311,
+          "end": 404,
+          "text": "3041326: After lunch, visitors could examine the notes next to the window near the staircase."
+        },
+        {
+          "id": "b7",
+          "paragraph": "b",
+          "start": 405,
+          "end": 428,
+          "text": "5683094 6720787 3579327"
+        },
+        {
+          "id": "c1",
+          "paragraph": "c",
+          "start": 0,
+          "end": 36,
+          "text": "The register lists site-85471091-02."
+        },
+        {
+          "id": "c2",
+          "paragraph": "c",
+          "start": 37,
+          "end": 127,
+          "text": "4730223: People agreed to keep detailed records and come back before the end of the month."
+        },
+        {
+          "id": "c3",
+          "paragraph": "c",
+          "start": 128,
+          "end": 226,
+          "text": "6106771: The new assistant was patient with callers and always let them explain what had happened."
+        },
+        {
+          "id": "c4",
+          "paragraph": "c",
+          "start": 227,
+          "end": 312,
+          "text": "8346593: When the rain stopped, the younger volunteers carried every box back inside."
+        },
+        {
+          "id": "c5",
+          "paragraph": "c",
+          "start": 313,
+          "end": 406,
+          "text": "7591097: After lunch, visitors could examine the notes next to the window near the staircase."
+        },
+        {
+          "id": "c6",
+          "paragraph": "c",
+          "start": 407,
+          "end": 438,
+          "text": "6110118 6341616 5966355 4363475"
+        },
+        {
+          "id": "d1",
+          "paragraph": "d",
+          "start": 0,
+          "end": 36,
+          "text": "The register lists site-85471091-03."
+        },
+        {
+          "id": "d2",
+          "paragraph": "d",
+          "start": 37,
+          "end": 130,
+          "text": "1165059: After lunch, visitors could examine the notes next to the window near the staircase."
+        },
+        {
+          "id": "d3",
+          "paragraph": "d",
+          "start": 131,
+          "end": 230,
+          "text": "8796256: At first, the application arrived in a sealed envelope that someone left by the main door."
+        },
+        {
+          "id": "d4",
+          "paragraph": "d",
+          "start": 231,
+          "end": 327,
+          "text": "5071595: One director worried that changing the entrance would make the building harder to find."
+        },
+        {
+          "id": "d5",
+          "paragraph": "d",
+          "start": 328,
+          "end": 462,
+          "text": "2577359 2068019 6560820 1425379 1431202 402888 9059683 2199887 5667957 3686313 2916089 3233276 8453753 8692087 7060082 4734160 5581694"
+        },
+        {
+          "id": "e1",
+          "paragraph": "e",
+          "start": 0,
+          "end": 36,
+          "text": "The register lists site-85471091-04."
+        },
+        {
+          "id": "e2",
+          "paragraph": "e",
+          "start": 37,
+          "end": 130,
+          "text": "3962986: After lunch, visitors could examine the notes next to the window near the staircase."
+        },
+        {
+          "id": "e3",
+          "paragraph": "e",
+          "start": 131,
+          "end": 222,
+          "text": "5826906: Older visitors wanted a bench beside the water so they could rest during the walk."
+        },
+        {
+          "id": "e4",
+          "paragraph": "e",
+          "start": 223,
+          "end": 322,
+          "text": "6691901: At first, the application arrived in a sealed envelope that someone left by the main door."
+        },
+        {
+          "id": "e5",
+          "paragraph": "e",
+          "start": 323,
+          "end": 449,
+          "text": "6731353 2790931 3112449 4698936 4613325 2741915 3221957 8333490 5726714 1670236 2687248 8448946 229791 1867780 2156937 8404101"
+        },
+        {
+          "id": "f1",
+          "paragraph": "f",
+          "start": 0,
+          "end": 36,
+          "text": "The register lists site-85471091-05."
+        },
+        {
+          "id": "f2",
+          "paragraph": "f",
+          "start": 37,
+          "end": 136,
+          "text": "5588421: The night staff disagreed with the decision and asked the director to leave the gate open."
+        },
+        {
+          "id": "f3",
+          "paragraph": "f",
+          "start": 137,
+          "end": 230,
+          "text": "1162313: After lunch, visitors could examine the notes next to the window near the staircase."
+        },
+        {
+          "id": "f4",
+          "paragraph": "f",
+          "start": 231,
+          "end": 320,
+          "text": "305344: People agreed to keep detailed records and come back before the end of the month."
+        },
+        {
+          "id": "f5",
+          "paragraph": "f",
+          "start": 321,
+          "end": 446,
+          "text": "8627121 1847409 361632 6118601 4082985 2954567 6513364 5284992 380546 4055724 7621755 3337855 6753402 8785680 4196086 9538389"
+        },
+        {
+          "id": "g1",
+          "paragraph": "g",
+          "start": 0,
+          "end": 36,
+          "text": "The register lists site-85471091-06."
+        },
+        {
+          "id": "g2",
+          "paragraph": "g",
+          "start": 37,
+          "end": 130,
+          "text": "3190998: After lunch, visitors could examine the notes next to the window near the staircase."
+        },
+        {
+          "id": "g3",
+          "paragraph": "g",
+          "start": 131,
+          "end": 230,
+          "text": "6102711: The manager cancelled the appointment and put the newspapers back on their original shelf."
+        },
+        {
+          "id": "g4",
+          "paragraph": "g",
+          "start": 231,
+          "end": 330,
+          "text": "2073275: At first, the application arrived in a sealed envelope that someone left by the main door."
+        },
+        {
+          "id": "g5",
+          "paragraph": "g",
+          "start": 331,
+          "end": 466,
+          "text": "8880553 4888059 2729280 9572463 9915985 3838620 4927869 7176467 8184909 2980737 5294000 4838108 2058322 6149472 8777892 3965578 6910672"
+        },
+        {
+          "id": "h1",
+          "paragraph": "h",
+          "start": 0,
+          "end": 36,
+          "text": "The register lists site-85471091-07."
+        },
+        {
+          "id": "h2",
+          "paragraph": "h",
+          "start": 37,
+          "end": 135,
+          "text": "897017: The manager cancelled the appointment and put the newspapers back on their original shelf."
+        },
+        {
+          "id": "h3",
+          "paragraph": "h",
+          "start": 136,
+          "end": 233,
+          "text": "961494: Someone suggested putting the sign on the corner, where the afternoon sun would reach it."
+        },
+        {
+          "id": "h4",
+          "paragraph": "h",
+          "start": 234,
+          "end": 324,
+          "text": "375545: Older visitors wanted a bench beside the water so they could rest during the walk."
+        },
+        {
+          "id": "h5",
+          "paragraph": "h",
+          "start": 325,
+          "end": 458,
+          "text": "1157385 6049693 2901666 9653103 5111235 8070659 5812088 7073849 7500805 2680748 6015196 9567595 5544338 2405445 8351022 6148227 35591"
+        },
+        {
+          "id": "i1",
+          "paragraph": "i",
+          "start": 0,
+          "end": 36,
+          "text": "The register lists site-85471091-08."
+        },
+        {
+          "id": "i2",
+          "paragraph": "i",
+          "start": 37,
+          "end": 128,
+          "text": "29291: After lunch, visitors could examine the notes next to the window near the staircase."
+        },
+        {
+          "id": "i3",
+          "paragraph": "i",
+          "start": 129,
+          "end": 220,
+          "text": "4534669: Older visitors wanted a bench beside the water so they could rest during the walk."
+        },
+        {
+          "id": "i4",
+          "paragraph": "i",
+          "start": 221,
+          "end": 320,
+          "text": "7905871: The manager cancelled the appointment and put the newspapers back on their original shelf."
+        },
+        {
+          "id": "i5",
+          "paragraph": "i",
+          "start": 321,
+          "end": 420,
+          "text": "6831755: Before the holidays, the committee asked residents to write one observation on a postcard."
+        },
+        {
+          "id": "i6",
+          "paragraph": "i",
+          "start": 421,
+          "end": 444,
+          "text": "3843595 6408676 9619183"
+        },
+        {
+          "id": "j1",
+          "paragraph": "j",
+          "start": 0,
+          "end": 36,
+          "text": "The register lists site-85471091-09."
+        },
+        {
+          "id": "j2",
+          "paragraph": "j",
+          "start": 37,
+          "end": 137,
+          "text": "4556703: Several neighbours hoped to share the equipment, although the old timetable made that hard."
+        },
+        {
+          "id": "j3",
+          "paragraph": "j",
+          "start": 138,
+          "end": 236,
+          "text": "6611605: Someone suggested putting the sign on the corner, where the afternoon sun would reach it."
+        },
+        {
+          "id": "j4",
+          "paragraph": "j",
+          "start": 237,
+          "end": 336,
+          "text": "3214287: The manager cancelled the appointment and put the newspapers back on their original shelf."
+        },
+        {
+          "id": "j5",
+          "paragraph": "j",
+          "start": 337,
+          "end": 437,
+          "text": "5263423: Several neighbours hoped to share the equipment, although the old timetable made that hard."
+        },
+        {
+          "id": "j6",
+          "paragraph": "j",
+          "start": 438,
+          "end": 461,
+          "text": "3709476 4517064 2017198"
+        },
+        {
+          "id": "k1",
+          "paragraph": "k",
+          "start": 0,
+          "end": 36,
+          "text": "The register lists site-85471091-10."
+        },
+        {
+          "id": "k2",
+          "paragraph": "k",
+          "start": 37,
+          "end": 135,
+          "text": "1118376: The new assistant was patient with callers and always let them explain what had happened."
+        },
+        {
+          "id": "k3",
+          "paragraph": "k",
+          "start": 136,
+          "end": 234,
+          "text": "7063018: The new assistant was patient with callers and always let them explain what had happened."
+        },
+        {
+          "id": "k4",
+          "paragraph": "k",
+          "start": 235,
+          "end": 329,
+          "text": "5538215: Once the shelves were empty, people brought the books down to the tram stop together."
+        },
+        {
+          "id": "k5",
+          "paragraph": "k",
+          "start": 330,
+          "end": 456,
+          "text": "2709269 1380442 7583483 855934 9264758 5578009 4186526 6910241 6672672 1139629 6079681 6434425 8412368 2079245 1035315 3082088"
+        }
+      ],
+      "question_blueprints": [
+        {
+          "slot": "q-a-1",
+          "opportunity_id": "o-01",
+          "family": "SHORT_ANSWER",
+          "competency": "R02",
+          "difficulty": "A2",
+          "tested_concept": "Fixture concept for o-01",
+          "required_reasoning": "Fixture reading operation for o-01",
+          "correct_answer": "site-85471091-00",
+          "supporting_sentence_ids": [
+            "a1"
+          ],
+          "reading_scope": {
+            "mode": "explicit_detail",
+            "paragraph_refs": [
+              "a"
+            ]
+          },
+          "distractor_difficulty": "Simple, understandable alternatives with clear contextual elimination."
+        },
+        {
+          "slot": "q-a-2",
+          "opportunity_id": "o-02",
+          "family": "SHORT_ANSWER",
+          "competency": "R02",
+          "difficulty": "B2",
+          "tested_concept": "Fixture concept for o-02",
+          "required_reasoning": "Fixture reading operation for o-02",
+          "correct_answer": "site-85471091-01",
+          "supporting_sentence_ids": [
+            "a1"
+          ],
+          "reading_scope": {
+            "mode": "explicit_detail",
+            "paragraph_refs": [
+              "a"
+            ]
+          },
+          "distractor_difficulty": "Semantically plausible alternatives requiring careful interpretation."
+        },
+        {
+          "slot": "q-a-3",
+          "opportunity_id": "o-03",
+          "family": "VOCABULARY_IN_CONTEXT",
+          "competency": "R03",
+          "difficulty": "A2",
+          "tested_concept": "Fixture concept for o-03",
+          "required_reasoning": "Fixture reading operation for o-03",
+          "correct_answer": "Detail 3 choice a",
+          "supporting_sentence_ids": [
+            "c1"
+          ],
+          "reading_scope": {
+            "mode": "contextual",
+            "paragraph_refs": [
+              "c"
+            ]
+          },
+          "distractor_difficulty": "Simple, understandable alternatives with clear contextual elimination."
+        },
+        {
+          "slot": "q-a-4",
+          "opportunity_id": "o-04",
+          "family": "REFERENCE_IDENTIFICATION",
+          "competency": "R06",
+          "difficulty": "A2",
+          "tested_concept": "Fixture concept for o-04",
+          "required_reasoning": "Fixture reading operation for o-04",
+          "correct_answer": "The register",
+          "supporting_sentence_ids": [
+            "b2",
+            "b1"
+          ],
+          "reading_scope": {
+            "mode": "target_and_antecedent",
+            "paragraph_refs": [
+              "b"
+            ]
+          },
+          "distractor_difficulty": "Simple, understandable alternatives with clear contextual elimination."
+        },
+        {
+          "slot": "q-a-5",
+          "opportunity_id": "o-05",
+          "family": "MULTIPLE_CHOICE",
+          "competency": "R01",
+          "difficulty": "B1",
+          "tested_concept": "Fixture concept for o-05",
+          "required_reasoning": "Fixture reading operation for o-05",
+          "correct_answer": "Detail 5 choice a",
+          "supporting_sentence_ids": [
+            "e1",
+            "g1"
+          ],
+          "reading_scope": {
+            "mode": "whole_passage",
+            "paragraph_refs": [
+              "a",
+              "b",
+              "c",
+              "d",
+              "e",
+              "f",
+              "g",
+              "h",
+              "i",
+              "j",
+              "k"
+            ]
+          },
+          "distractor_difficulty": "Reasonable alternatives requiring attention to nearby context."
+        },
+        {
+          "slot": "q-a-6",
+          "opportunity_id": "o-06",
+          "family": "MATCHING_SENTENCE_ENDINGS",
+          "competency": "R04",
+          "difficulty": "B1",
+          "tested_concept": "Fixture concept for o-06",
+          "required_reasoning": "Fixture reading operation for o-06",
+          "correct_answer": "Endings option b",
+          "supporting_sentence_ids": [
+            "f1"
+          ],
+          "reading_scope": {
+            "mode": "contextual",
+            "paragraph_refs": [
+              "f"
+            ]
+          },
+          "distractor_difficulty": "Reasonable alternatives requiring attention to nearby context."
+        },
+        {
+          "slot": "q-a-7",
+          "opportunity_id": "o-07",
+          "family": "MATCHING_SENTENCE_ENDINGS",
+          "competency": "R08",
+          "difficulty": "B2",
+          "tested_concept": "Fixture concept for o-07",
+          "required_reasoning": "Fixture reading operation for o-07",
+          "correct_answer": "Endings option c",
+          "supporting_sentence_ids": [
+            "g1"
+          ],
+          "reading_scope": {
+            "mode": "contextual",
+            "paragraph_refs": [
+              "g"
+            ]
+          },
+          "distractor_difficulty": "Semantically plausible alternatives requiring careful interpretation."
+        },
+        {
+          "slot": "q-a-8",
+          "opportunity_id": "o-08",
+          "family": "MATCHING_SENTENCE_ENDINGS",
+          "competency": "R05",
+          "difficulty": "C2",
+          "tested_concept": "Fixture concept for o-08",
+          "required_reasoning": "Fixture reading operation for o-08",
+          "correct_answer": "Endings option d",
+          "supporting_sentence_ids": [
+            "h1"
+          ],
+          "reading_scope": {
+            "mode": "contextual",
+            "paragraph_refs": [
+              "h"
+            ]
+          },
+          "distractor_difficulty": "Subtle alternatives requiring precise linguistic and contextual discrimination."
+        },
+        {
+          "slot": "q-a-9",
+          "opportunity_id": "o-09",
+          "family": "MULTIPLE_CHOICE",
+          "competency": "R07",
+          "difficulty": "C1",
+          "tested_concept": "Fixture concept for o-09",
+          "required_reasoning": "Fixture reading operation for o-09",
+          "correct_answer": "Detail 9 choice a",
+          "supporting_sentence_ids": [
+            "i1"
+          ],
+          "reading_scope": {
+            "mode": "whole_passage",
+            "paragraph_refs": [
+              "a",
+              "b",
+              "c",
+              "d",
+              "e",
+              "f",
+              "g",
+              "h",
+              "i",
+              "j",
+              "k"
+            ]
+          },
+          "distractor_difficulty": "Strong competing interpretations requiring discourse-level reasoning."
+        },
+        {
+          "slot": "q-a-10",
+          "opportunity_id": "o-10",
+          "family": "MULTIPLE_CHOICE",
+          "competency": "R09",
+          "difficulty": "C2",
+          "tested_concept": "Fixture concept for o-10",
+          "required_reasoning": "Fixture reading operation for o-10",
+          "correct_answer": "Detail 10 choice a",
+          "supporting_sentence_ids": [
+            "j1",
+            "a1"
+          ],
+          "reading_scope": {
+            "mode": "whole_passage",
+            "paragraph_refs": [
+              "a",
+              "b",
+              "c",
+              "d",
+              "e",
+              "f",
+              "g",
+              "h",
+              "i",
+              "j",
+              "k"
+            ]
+          },
+          "distractor_difficulty": "Subtle alternatives requiring precise linguistic and contextual discrimination."
+        }
+      ],
+      "approved_references": [
+        {
+          "id": "s-f5823ff68ed40c1f5a35d5260932a9",
+          "slot": "q-a-4",
+          "target": {
+            "paragraph": "b",
+            "text": "It",
+            "sentence_id": "b2",
+            "context": null
+          },
+          "antecedent": {
+            "paragraph": "b",
+            "text": "The register",
+            "sentence_id": "b1",
+            "context": null
+          }
+        }
+      ],
+      "segment": "questions",
+      "_http_reserve": 1
+    }
+  },
+  "artifact": "events/000035-20261231-042919+0330-questions-operation-started.json"
+}

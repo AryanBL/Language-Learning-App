@@ -1,0 +1,144 @@
+{
+  "sequence": 38,
+  "timestamp_utc": "2026-12-31T00:46:21.496467Z",
+  "timestamp_local": "2026-12-31T04:16:21.496467+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-31 04:16:21 +0330",
+  "filename": "20261231-041621+0330",
+  "stage": "questions",
+  "event": "allocation-deficits",
+  "status": null,
+  "code": null,
+  "section": "Question generation",
+  "data": {
+    "passage_version": "99a04adec823d88f639c30e153bb411819ccc806d40debf0e76c2603ac4ec6e7",
+    "selectable_opportunities": [
+      {
+        "id": "o-01",
+        "family": "SHORT_ANSWER"
+      },
+      {
+        "id": "o-03",
+        "family": "VOCABULARY_IN_CONTEXT"
+      },
+      {
+        "id": "o-04",
+        "family": "REFERENCE_IDENTIFICATION"
+      },
+      {
+        "id": "o-05",
+        "family": "MULTIPLE_CHOICE"
+      },
+      {
+        "id": "o-09",
+        "family": "MULTIPLE_CHOICE"
+      },
+      {
+        "id": "o-10",
+        "family": "MULTIPLE_CHOICE"
+      },
+      {
+        "id": "o-06",
+        "family": "MATCHING_SENTENCE_ENDINGS"
+      },
+      {
+        "id": "o-07",
+        "family": "MATCHING_SENTENCE_ENDINGS"
+      },
+      {
+        "id": "o-08",
+        "family": "MATCHING_SENTENCE_ENDINGS"
+      }
+    ],
+    "question_shortfall": 1,
+    "difficulty_counts": {
+      "A2": 3,
+      "B1": 2,
+      "C1": 1,
+      "C2": 2,
+      "B2": 1
+    },
+    "difficulty_shortfall": {},
+    "bands_with_capacity": [
+      "A2",
+      "B1",
+      "B2",
+      "C1",
+      "C2"
+    ],
+    "difficulty_ranges": {
+      "A2": {
+        "min": 2,
+        "max": 4
+      },
+      "B1": {
+        "min": 1,
+        "max": 3
+      },
+      "B2": {
+        "min": 1,
+        "max": 3
+      },
+      "C1": {
+        "min": 1,
+        "max": 2
+      },
+      "C2": {
+        "min": 1,
+        "max": 3
+      }
+    },
+    "competencies_available": [
+      "R01",
+      "R02",
+      "R03",
+      "R04",
+      "R05",
+      "R06",
+      "R07",
+      "R08",
+      "R09"
+    ],
+    "competencies_covered": [
+      "R01",
+      "R02",
+      "R03",
+      "R04",
+      "R05",
+      "R06",
+      "R07",
+      "R08",
+      "R09"
+    ],
+    "uncovered_competencies": [],
+    "distinct_competency_shortfall": 0,
+    "family_counts": {
+      "SHORT_ANSWER": 1,
+      "VOCABULARY_IN_CONTEXT": 1,
+      "REFERENCE_IDENTIFICATION": 1,
+      "MULTIPLE_CHOICE": 3,
+      "MATCHING_SENTENCE_ENDINGS": 3
+    },
+    "minimum_family_shortfall": 0,
+    "unrepresented_families": [
+      "SENTENCE_COMPLETION",
+      "TRUE_FALSE_NOT_GIVEN",
+      "YES_NO_NOT_GIVEN"
+    ],
+    "families_at_cap": [],
+    "extractive_shortfall": 0,
+    "extractive_limits": {
+      "min": 0,
+      "max": 4
+    },
+    "approved_outside_selection": [],
+    "blocked_packages": [],
+    "unselectable_task_members": [],
+    "conflicts": [],
+    "partial_search_exhausted": false,
+    "allocation_search_exhausted": false,
+    "reason": "no_feasible_allocation"
+  },
+  "artifact": "events/000038-20261231-041621+0330-questions-allocation-deficits.json"
+}

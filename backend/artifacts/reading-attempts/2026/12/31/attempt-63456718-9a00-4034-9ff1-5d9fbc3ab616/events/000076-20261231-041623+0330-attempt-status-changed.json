@@ -1,0 +1,78 @@
+{
+  "sequence": 76,
+  "timestamp_utc": "2026-12-31T00:46:23.027764Z",
+  "timestamp_local": "2026-12-31T04:16:23.027764+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-31 04:16:23 +0330",
+  "filename": "20261231-041623+0330",
+  "stage": "attempt",
+  "event": "status-changed",
+  "status": "approved",
+  "code": null,
+  "section": null,
+  "data": {
+    "reason": null,
+    "chain_operations": 8,
+    "elapsed_ms": 3277,
+    "usage": {
+      "operations": 8,
+      "requests_attempted": 0,
+      "responses_received": 0,
+      "validation_failures": 0,
+      "total_tokens": {
+        "sum": 80,
+        "observations": 8
+      }
+    },
+    "passage_word_counts": {
+      "initial_words": 748,
+      "final_words": 748
+    },
+    "retry_counters": {
+      "candidate_attempts": 1,
+      "candidate_retries": 0,
+      "passage_draft_repairs": 0,
+      "passage_length_repairs": 0,
+      "passage_opportunity_repairs": 0,
+      "opportunity_retries": 2,
+      "suitability_schema_corrections": 0,
+      "opportunity_schema_corrections": 0,
+      "opportunity_review_schema_corrections": 0,
+      "opportunity_semantic_revisions": 2,
+      "transport_retries": 0,
+      "provider_response_retries": 0,
+      "wire_compatibility_retries": 0,
+      "question_generation_repairs": 0,
+      "question_refinements": 0,
+      "independent_review_repairs": 0
+    },
+    "stages": {
+      "passage_draft": "passed",
+      "passage_length_check": "passed",
+      "passage_suitability_draft": "passed",
+      "question_feasibility_draft": "passed",
+      "opportunity_review_draft": "passed",
+      "question_preflight": "passed",
+      "questions_draft": "passed",
+      "generate_draft": "passed",
+      "reference_resolution": "passed",
+      "assembly": "passed",
+      "canonical_schema": "passed",
+      "educational_validation": "passed",
+      "review_draft": "passed",
+      "review_assembly": "passed",
+      "review": "passed",
+      "duplicate_check": "passed",
+      "bank_acceptance": "passed"
+    },
+    "adjudication_by_rule": {},
+    "adjudication_outcomes": {},
+    "reported_cost": "Not available",
+    "generation_started_at": "2026-12-31T00:46:19.911256Z",
+    "generation_completed_at": "2026-12-31T00:46:23.027764Z",
+    "generation_duration_ms": 3106,
+    "generation_duration_seconds": 3.106
+  },
+  "artifact": "events/000076-20261231-041623+0330-attempt-status-changed.json"
+}

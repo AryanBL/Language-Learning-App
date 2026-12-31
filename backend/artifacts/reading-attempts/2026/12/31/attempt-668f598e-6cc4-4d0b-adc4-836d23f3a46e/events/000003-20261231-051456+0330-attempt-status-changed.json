@@ -1,0 +1,56 @@
+{
+  "sequence": 3,
+  "timestamp_utc": "2026-12-31T01:44:56.402596Z",
+  "timestamp_local": "2026-12-31T05:14:56.402596+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-31 05:14:56 +0330",
+  "filename": "20261231-051456+0330",
+  "stage": "attempt",
+  "event": "status-changed",
+  "status": "failed",
+  "code": null,
+  "section": null,
+  "data": {
+    "reason": "Invalid Reading stage configuration for passage, length_repair, questions, question_feasibility, opportunity_review, review, refine",
+    "chain_operations": "Unknown",
+    "elapsed_ms": 97,
+    "usage": {
+      "operations": 0,
+      "requests_attempted": 0,
+      "responses_received": 0,
+      "validation_failures": 0
+    },
+    "passage_word_counts": {
+      "initial_words": null,
+      "final_words": null
+    },
+    "retry_counters": {
+      "candidate_attempts": 1,
+      "candidate_retries": 0,
+      "passage_draft_repairs": 0,
+      "passage_length_repairs": 0,
+      "passage_opportunity_repairs": 0,
+      "opportunity_retries": 0,
+      "suitability_schema_corrections": 0,
+      "opportunity_schema_corrections": 0,
+      "opportunity_review_schema_corrections": 0,
+      "opportunity_semantic_revisions": 0,
+      "transport_retries": 0,
+      "provider_response_retries": 0,
+      "wire_compatibility_retries": 0,
+      "question_generation_repairs": 0,
+      "question_refinements": 0,
+      "independent_review_repairs": 0
+    },
+    "stages": {},
+    "adjudication_by_rule": {},
+    "adjudication_outcomes": {},
+    "reported_cost": "Not available",
+    "generation_started_at": null,
+    "generation_completed_at": null,
+    "generation_duration_ms": null,
+    "generation_duration_seconds": null
+  },
+  "artifact": "events/000003-20261231-051456+0330-attempt-status-changed.json"
+}

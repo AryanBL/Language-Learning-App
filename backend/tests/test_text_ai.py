@@ -851,7 +851,8 @@ def test_bank_failed_call_provenance_and_budget(
 ):
     migrate(database)
     # Reserve the remaining stages while allowing one passage schema retry.
-    s = settings(reading_max_calls_per_module=bank.GENERATION_OPERATIONS + 1)
+    s = settings(reading_max_calls_per_module=bank.GENERATION_OPERATIONS + 1,
+                 reading_candidate_attempts=1)
     monkeypatch.setattr(bank, "get_settings", lambda: s)
     delays = []
     monkeypatch.setattr(bank, "sleep", delays.append)

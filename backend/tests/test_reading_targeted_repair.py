@@ -261,6 +261,8 @@ def test_targeted_repair_uses_frozen_source_and_fresh_full_review(local_bank, ba
 def test_offline_lifecycle_rejects_exhausted_or_persistent_repairs(
     local_bank, monkeypatch, band, mode, repairs,
 ):
+    monkeypatch.setenv("READING_CANDIDATE_ATTEMPTS", "1")
+    bank.get_settings.cache_clear()
     if mode == "budget":
         monkeypatch.setenv("READING_MAX_CALLS_PER_MODULE", "6")
         bank.get_settings.cache_clear()

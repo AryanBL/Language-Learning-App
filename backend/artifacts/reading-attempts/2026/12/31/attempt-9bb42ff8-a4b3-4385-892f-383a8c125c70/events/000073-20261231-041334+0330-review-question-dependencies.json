@@ -1,0 +1,44 @@
+{
+  "sequence": 73,
+  "timestamp_utc": "2026-12-31T00:43:34.712144Z",
+  "timestamp_local": "2026-12-31T04:13:34.712144+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-31 04:13:34 +0330",
+  "filename": "20261231-041334+0330",
+  "stage": "review",
+  "event": "question-dependencies",
+  "status": null,
+  "code": null,
+  "section": "Reviews",
+  "data": {
+    "validated_slots": [
+      "q-a-1",
+      "q-a-2",
+      "q-a-3",
+      "q-a-4",
+      "q-a-5",
+      "q-a-6",
+      "q-a-7",
+      "q-a-8",
+      "q-a-9"
+    ],
+    "relationships": [
+      {
+        "relationship": "shared_evidence",
+        "slots": [
+          "q-a-1",
+          "q-a-9"
+        ]
+      },
+      {
+        "relationship": "shared_evidence",
+        "slots": [
+          "q-a-4",
+          "q-a-6"
+        ]
+      }
+    ]
+  },
+  "artifact": "events/000073-20261231-041334+0330-review-question-dependencies.json"
+}

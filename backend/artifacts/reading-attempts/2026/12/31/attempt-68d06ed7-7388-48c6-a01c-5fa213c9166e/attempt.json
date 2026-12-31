@@ -1,0 +1,312 @@
+{
+  "logging_schema_version": 1,
+  "attempt_id": "68d06ed7-7388-48c6-a01c-5fa213c9166e",
+  "parent_attempt_id": null,
+  "retry_number": 0,
+  "timezone": "Asia/Tehran",
+  "source_host": "AryanDesktop",
+  "reading_skill_version": "2.6.0",
+  "blueprint_id": "B2",
+  "blueprint_version": "2.6.0",
+  "blueprint_hash": "7355364d3fe282d93ba874f03faed3a4609faf53d79d7d90201bf5fbf2890aa7",
+  "cefr_level": "B2",
+  "language": "en",
+  "session_id": "b94093e2-826f-42ba-9b49-79ee86c7442a",
+  "generation_started_at": "2026-12-31T00:59:18.190556Z",
+  "generation_completed_at": "2026-12-31T00:59:21.620072Z",
+  "generation_duration_ms": 3418,
+  "generation_duration_seconds": 3.418,
+  "created": {
+    "timestamp_local": "2026-12-31T04:29:18.025599+03:30",
+    "timestamp_utc": "2026-12-31T00:59:18.025599Z",
+    "utc_offset": "+0330",
+    "timezone": "Asia/Tehran"
+  },
+  "completed": {
+    "timestamp_local": "2026-12-31T04:29:21.620072+03:30",
+    "timestamp_utc": "2026-12-31T00:59:21.620072Z",
+    "utc_offset": "+0330",
+    "timezone": "Asia/Tehran"
+  },
+  "final_status": "rejected",
+  "last_event": "events/000091-20261231-042921+0330-attempt-status-changed.json",
+  "stage_statuses": {
+    "attempt": "rejected",
+    "configuration": "passed",
+    "passage": "passed",
+    "passage_suitability": "returned",
+    "question_feasibility": "returned",
+    "opportunity_review": "returned",
+    "questions": "passed",
+    "answer_semantics": "rejected",
+    "rejection_adjudication": "returned",
+    "approval": "rejected",
+    "refine": "passed"
+  },
+  "operation_count": 10,
+  "usage": {
+    "operations": 10,
+    "requests_attempted": 0,
+    "responses_received": 0,
+    "validation_failures": 0,
+    "total_tokens": {
+      "sum": 100,
+      "observations": 10
+    }
+  },
+  "passage_word_counts": {
+    "initial_words": 748,
+    "final_words": 748
+  },
+  "retry_counters": {
+    "candidate_attempts": 1,
+    "candidate_retries": 0,
+    "passage_draft_repairs": 0,
+    "passage_length_repairs": 0,
+    "passage_opportunity_repairs": 0,
+    "opportunity_retries": 0,
+    "suitability_schema_corrections": 0,
+    "opportunity_schema_corrections": 0,
+    "opportunity_review_schema_corrections": 0,
+    "opportunity_semantic_revisions": 0,
+    "transport_retries": 0,
+    "provider_response_retries": 0,
+    "wire_compatibility_retries": 0,
+    "question_generation_repairs": 0,
+    "question_refinements": 1,
+    "independent_review_repairs": 0
+  },
+  "provider_and_model": {
+    "provider": "injected"
+  },
+  "validation_outcomes": [
+    {
+      "stage": "configuration",
+      "status": "passed",
+      "artifact": "events/000002-20261231-042918+0330-configuration-assessment-contract.json"
+    },
+    {
+      "stage": "passage",
+      "status": "passed",
+      "artifact": "events/000007-20261231-042918+0330-passage-validated-response.json"
+    },
+    {
+      "stage": "passage",
+      "status": "passed",
+      "artifact": "events/000009-20261231-042918+0330-passage-passage-validation.json"
+    },
+    {
+      "stage": "passage_suitability",
+      "status": "passed",
+      "artifact": "events/000013-20261231-042918+0330-passage_suitability-validated-response.json"
+    },
+    {
+      "stage": "question_feasibility",
+      "status": "passed",
+      "artifact": "events/000020-20261231-042918+0330-question_feasibility-validated-response.json"
+    },
+    {
+      "stage": "opportunity_review",
+      "status": "passed",
+      "artifact": "events/000026-20261231-042919+0330-opportunity_review-validated-response.json"
+    },
+    {
+      "stage": "passage",
+      "status": "passed",
+      "artifact": "events/000031-20261231-042919+0330-passage-passage-retained.json"
+    },
+    {
+      "stage": "questions",
+      "status": "passed",
+      "artifact": "events/000032-20261231-042919+0330-questions-allocation-resolved.json"
+    },
+    {
+      "stage": "passage",
+      "status": "passed",
+      "artifact": "events/000033-20261231-042919+0330-passage-passage-frozen.json"
+    },
+    {
+      "stage": "questions",
+      "status": "passed",
+      "artifact": "events/000037-20261231-042919+0330-questions-validated-response.json"
+    },
+    {
+      "stage": "questions",
+      "status": "passed",
+      "artifact": "events/000040-20261231-042919+0330-questions-candidate-validated.json"
+    },
+    {
+      "stage": "answer_semantics",
+      "status": "passed",
+      "artifact": "events/000050-20261231-042919+0330-answer_semantics-validated-response.json"
+    },
+    {
+      "stage": "rejection_adjudication",
+      "status": "passed",
+      "artifact": "events/000056-20261231-042920+0330-rejection_adjudication-validated-response.json"
+    },
+    {
+      "stage": "answer_semantics",
+      "status": "rejected",
+      "artifact": "events/000059-20261231-042920+0330-answer_semantics-validation-rejected.json"
+    },
+    {
+      "stage": "approval",
+      "status": "rejected",
+      "artifact": "events/000060-20261231-042920+0330-approval-candidate-rejected.json"
+    },
+    {
+      "stage": "configuration",
+      "status": "passed",
+      "artifact": "events/000062-20261231-042920+0330-configuration-assessment-contract.json"
+    },
+    {
+      "stage": "refine",
+      "status": "passed",
+      "artifact": "events/000066-20261231-042920+0330-refine-validated-response.json"
+    },
+    {
+      "stage": "questions",
+      "status": "passed",
+      "artifact": "events/000069-20261231-042920+0330-questions-candidate-validated.json"
+    },
+    {
+      "stage": "refine",
+      "status": "passed",
+      "artifact": "events/000070-20261231-042920+0330-refine-refinement-validated.json"
+    },
+    {
+      "stage": "answer_semantics",
+      "status": "passed",
+      "artifact": "events/000080-20261231-042921+0330-answer_semantics-validated-response.json"
+    },
+    {
+      "stage": "rejection_adjudication",
+      "status": "passed",
+      "artifact": "events/000086-20261231-042921+0330-rejection_adjudication-validated-response.json"
+    },
+    {
+      "stage": "answer_semantics",
+      "status": "rejected",
+      "artifact": "events/000089-20261231-042921+0330-answer_semantics-validation-rejected.json"
+    },
+    {
+      "stage": "approval",
+      "status": "rejected",
+      "artifact": "events/000090-20261231-042921+0330-approval-candidate-rejected.json"
+    },
+    {
+      "stage": "attempt",
+      "status": "rejected",
+      "artifact": "events/000091-20261231-042921+0330-attempt-status-changed.json"
+    }
+  ],
+  "recovery_count": 0,
+  "rejections": [
+    {
+      "artifact": "events/000059-20261231-042920+0330-answer_semantics-validation-rejected.json",
+      "stage": "answer_semantics",
+      "code": "opportunity_answer_changed"
+    },
+    {
+      "artifact": "events/000089-20261231-042921+0330-answer_semantics-validation-rejected.json",
+      "stage": "answer_semantics",
+      "code": "opportunity_answer_changed"
+    }
+  ],
+  "artifacts": [
+    "events/000001-20261231-042918+0330-attempt-created.json",
+    "events/000002-20261231-042918+0330-configuration-assessment-contract.json",
+    "events/000003-20261231-042918+0330-passage-passage-blueprint.json",
+    "events/000004-20261231-042918+0330-passage-stage-request-budget.json",
+    "events/000005-20261231-042918+0330-passage-operation-started.json",
+    "events/000006-20261231-042918+0330-passage-decoded-response.json",
+    "events/000007-20261231-042918+0330-passage-validated-response.json",
+    "events/000008-20261231-042918+0330-passage-operation-finished.json",
+    "events/000009-20261231-042918+0330-passage-passage-validation.json",
+    "events/000010-20261231-042918+0330-passage_suitability-stage-request-budget.json",
+    "events/000011-20261231-042918+0330-passage_suitability-operation-started.json",
+    "events/000012-20261231-042918+0330-passage_suitability-decoded-response.json",
+    "events/000013-20261231-042918+0330-passage_suitability-validated-response.json",
+    "events/000014-20261231-042918+0330-passage_suitability-operation-finished.json",
+    "events/000015-20261231-042918+0330-passage_suitability-suitability-record-validation.json",
+    "events/000016-20261231-042918+0330-passage_suitability-suitability-disposition.json",
+    "events/000017-20261231-042918+0330-question_feasibility-stage-request-budget.json",
+    "events/000018-20261231-042918+0330-question_feasibility-operation-started.json",
+    "events/000019-20261231-042918+0330-question_feasibility-decoded-response.json",
+    "events/000020-20261231-042918+0330-question_feasibility-validated-response.json",
+    "events/000021-20261231-042918+0330-question_feasibility-operation-finished.json",
+    "events/000022-20261231-042918+0330-questions-opportunities-discovered.json",
+    "events/000023-20261231-042918+0330-opportunity_review-stage-request-budget.json",
+    "events/000024-20261231-042918+0330-opportunity_review-operation-started.json",
+    "events/000025-20261231-042918+0330-opportunity_review-decoded-response.json",
+    "events/000026-20261231-042919+0330-opportunity_review-validated-response.json",
+    "events/000027-20261231-042919+0330-opportunity_review-operation-finished.json",
+    "events/000028-20261231-042919+0330-questions-opportunity-review.json",
+    "events/000029-20261231-042919+0330-questions-opportunities-qualified.json",
+    "events/000030-20261231-042919+0330-questions-allocation-succeeded.json",
+    "events/000031-20261231-042919+0330-passage-passage-retained.json",
+    "events/000032-20261231-042919+0330-questions-allocation-resolved.json",
+    "events/000033-20261231-042919+0330-passage-passage-frozen.json",
+    "events/000034-20261231-042919+0330-questions-stage-request-budget.json",
+    "events/000035-20261231-042919+0330-questions-operation-started.json",
+    "events/000036-20261231-042919+0330-questions-decoded-response.json",
+    "events/000037-20261231-042919+0330-questions-validated-response.json",
+    "events/000038-20261231-042919+0330-questions-operation-finished.json",
+    "events/000039-20261231-042919+0330-reference_resolution-reference-spans.json",
+    "events/000040-20261231-042919+0330-questions-candidate-validated.json",
+    "events/000041-20261231-042919+0330-answer_semantics-normalized-answer-comparison.json",
+    "events/000042-20261231-042919+0330-answer_semantics-normalized-answer-comparison.json",
+    "events/000043-20261231-042919+0330-answer_semantics-normalized-answer-comparison.json",
+    "events/000044-20261231-042919+0330-answer_semantics-normalized-answer-comparison.json",
+    "events/000045-20261231-042919+0330-answer_semantics-normalized-answer-comparison.json",
+    "events/000046-20261231-042919+0330-answer_semantics-normalized-answer-comparison.json",
+    "events/000047-20261231-042919+0330-answer_semantics-normalized-answer-comparison.json",
+    "events/000048-20261231-042919+0330-answer_semantics-operation-started.json",
+    "events/000049-20261231-042919+0330-answer_semantics-decoded-response.json",
+    "events/000050-20261231-042919+0330-answer_semantics-validated-response.json",
+    "events/000051-20261231-042919+0330-answer_semantics-operation-finished.json",
+    "events/000052-20261231-042919+0330-answer_semantics-semantic-answer-verdict.json",
+    "events/000053-20261231-042919+0330-rejection_adjudication-adjudication-request.json",
+    "events/000054-20261231-042919+0330-rejection_adjudication-operation-started.json",
+    "events/000055-20261231-042920+0330-rejection_adjudication-decoded-response.json",
+    "events/000056-20261231-042920+0330-rejection_adjudication-validated-response.json",
+    "events/000057-20261231-042920+0330-rejection_adjudication-operation-finished.json",
+    "events/000058-20261231-042920+0330-rejection_adjudication-adjudication-verdict.json",
+    "events/000059-20261231-042920+0330-answer_semantics-validation-rejected.json",
+    "events/000060-20261231-042920+0330-approval-candidate-rejected.json",
+    "events/000061-20261231-042920+0330-attempt-refinement-started.json",
+    "events/000062-20261231-042920+0330-configuration-assessment-contract.json",
+    "events/000063-20261231-042920+0330-refine-before-refinement.json",
+    "events/000064-20261231-042920+0330-refine-operation-started.json",
+    "events/000065-20261231-042920+0330-refine-decoded-response.json",
+    "events/000066-20261231-042920+0330-refine-validated-response.json",
+    "events/000067-20261231-042920+0330-refine-operation-finished.json",
+    "events/000068-20261231-042920+0330-reference_resolution-reference-spans.json",
+    "events/000069-20261231-042920+0330-questions-candidate-validated.json",
+    "events/000070-20261231-042920+0330-refine-refinement-validated.json",
+    "events/000071-20261231-042920+0330-answer_semantics-normalized-answer-comparison.json",
+    "events/000072-20261231-042920+0330-answer_semantics-normalized-answer-comparison.json",
+    "events/000073-20261231-042920+0330-answer_semantics-normalized-answer-comparison.json",
+    "events/000074-20261231-042920+0330-answer_semantics-normalized-answer-comparison.json",
+    "events/000075-20261231-042920+0330-answer_semantics-normalized-answer-comparison.json",
+    "events/000076-20261231-042920+0330-answer_semantics-normalized-answer-comparison.json",
+    "events/000077-20261231-042920+0330-answer_semantics-normalized-answer-comparison.json",
+    "events/000078-20261231-042920+0330-answer_semantics-operation-started.json",
+    "events/000079-20261231-042921+0330-answer_semantics-decoded-response.json",
+    "events/000080-20261231-042921+0330-answer_semantics-validated-response.json",
+    "events/000081-20261231-042921+0330-answer_semantics-operation-finished.json",
+    "events/000082-20261231-042921+0330-answer_semantics-semantic-answer-verdict.json",
+    "events/000083-20261231-042921+0330-rejection_adjudication-adjudication-request.json",
+    "events/000084-20261231-042921+0330-rejection_adjudication-operation-started.json",
+    "events/000085-20261231-042921+0330-rejection_adjudication-decoded-response.json",
+    "events/000086-20261231-042921+0330-rejection_adjudication-validated-response.json",
+    "events/000087-20261231-042921+0330-rejection_adjudication-operation-finished.json",
+    "events/000088-20261231-042921+0330-rejection_adjudication-adjudication-verdict.json",
+    "events/000089-20261231-042921+0330-answer_semantics-validation-rejected.json",
+    "events/000090-20261231-042921+0330-approval-candidate-rejected.json",
+    "events/000091-20261231-042921+0330-attempt-status-changed.json"
+  ],
+  "final_rejection_reason": "opportunity_answer_changed",
+  "last_completed_stage": "rejection_adjudication"
+}
