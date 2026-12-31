@@ -172,13 +172,18 @@ def run(workdir, scripts, writing):
                 )
                 reading_journeys = {"reading_weighted.cjs", "three_skill.cjs", "writing_v2.cjs"}
                 if reading_journeys.intersection(scripts.split(",")):
-                    from app.assessment.reading import bank, supply_plan
+                    from app.assessment.reading import bank, policy_v6, supply_plan
 
                     answers = {}
                     with patch.dict(os.environ, env):
                         get_settings.cache_clear()
                         jobs = supply_plan.pair_jobs("en", [], "browser-v2.6.0")
-                        for position, band in enumerate(("B2", "C1"), 1):
+                        blueprints = (
+                            ("B2", policy_v6.DEFAULT_BLUEPRINT)
+                            if "reading_weighted.cjs" in scripts.split(",")
+                            else (policy_v6.DEFAULT_BLUEPRINT,)
+                        )
+                        for position, band in enumerate(blueprints, 1):
                             result = bank.generate(db, "en", band, bank.ConfiguredContent(),
                                                    **jobs[band])
                             assert result.module_id, result.reasons

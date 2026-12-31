@@ -40,7 +40,10 @@ def placement(counts, *, single_passage=False):
     for band in BANDS[1:]:
         count = counts[band]
         required = min(2, count.total) if single_passage else 2
-        if required and count.correct >= required and points >= points_below + required * count.weight:
+        if (
+            required and count.correct >= required
+            and points >= points_below + required * count.weight
+        ):
             level = band
         points_below += count.total * count.weight
     return level, points, maximum

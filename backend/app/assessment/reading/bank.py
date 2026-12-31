@@ -52,7 +52,6 @@ from app.assessment.reading.contracts import (
     Review,
 )
 from app.assessment.reading.decisions import (
-    QUALITY_DIMENSIONS,
     REJECTING_SEVERITIES,
     review_contract_issues,
     review_quality_issues,
@@ -3837,7 +3836,6 @@ def _bypass_blind_review(assembly):
     candidate = assembly.candidate
     units = {unit.id: unit for unit in candidate.public.scoring_units}
     groups = {group.id: group for group in candidate.public.groups}
-    passages = {passage.id: passage for passage in candidate.public.passages}
     keys = {key.unit_id: key for key in candidate.private_answers}
     reviewed = []
     for unit_id, key in keys.items():
@@ -4764,7 +4762,9 @@ def _resume_candidate(db, module_id, content, row, semantic, candidate_id_factor
                             return exhausted()
                         draft = ask(review_context, reviewed.Review, data)
                         _check_review_contract(draft, profile)
-                        review = _assemble_review(draft, assembly, skill_version, evidence_provenance)
+                        review = _assemble_review(
+                            draft, assembly, skill_version, evidence_provenance
+                        )
                     review_record = review.model_dump()
                     _log_review(assembly, review, provenance)
                     provenance["evidence_provenance"] = dict(evidence_provenance)
@@ -6123,7 +6123,8 @@ def _generate(
                     "quality": review.quality.model_dump(),
                     "findings": [],
                 })
-            for review_attempt in range(0 if settings.reading_bypass_blind_review else review_limit):
+            review_attempts = 0 if settings.reading_bypass_blind_review else review_limit
+            for review_attempt in range(review_attempts):
                 review_rejection = None
                 try:
                     review_draft = ask(reviewed.Review, "review", review_data)

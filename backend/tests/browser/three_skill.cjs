@@ -224,7 +224,7 @@ async function assertCommunicationTrace() {
           await button(skillStep, fa ? 'شروع ارزیابی خواندن' : 'Start reading assessment');
           const {reading} = await (await started).json();
           const keys = JSON.parse(process.env.BROWSER_READING_FIXTURE_ANSWERS);
-          assert.equal(reading.module.scoring_units.length, 20);
+          assert.equal(reading.module.scoring_units.length, 10);
           await noOverflow();
           for (const [index, unit] of reading.module.scoring_units.entries()) {
             const answer = keys[unit.id];
