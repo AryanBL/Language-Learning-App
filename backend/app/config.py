@@ -136,7 +136,7 @@ class Settings(BaseSettings):
     writing_review_credential_alias: str = ""
     writing_independent_review_enabled: bool = True
     writing_v3_attempt_log_directory: str = "logs/writing-v3-attempts"
-    writing_max_completion_tokens: int = Field(default=7200, gt=0)
+    writing_max_completion_tokens: int = Field(default=12000, gt=0)
     writing_call_timeout_seconds: float = Field(default=120, gt=0, le=600)
     writing_call_deadline_seconds: float = Field(default=120, gt=0, le=600)
 

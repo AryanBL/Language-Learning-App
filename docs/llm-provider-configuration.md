@@ -21,36 +21,34 @@ With a local server, use its URL and served model ID. From Compose, use an addre
 To configure multiple endpoints, give each one a name in `AI_CUSTOM_PROVIDERS`. Each entry accepts `base_url`, an optional default `model`, an optional `api_key`, and an optional `max_tokens_field` of `max_tokens` or `max_completion_tokens`. The generic adapter is the default. Set `adapter` to a built-in provider name when the endpoint uses that provider’s wire conventions.
 
 ```dotenv
-AI_CUSTOM_PROVIDERS={"local":{"base_url":"http://inference:8000/v1","model":"new/local-model"},"qwen-workspace":{"base_url":"https://your-workspace.ap-southeast-1.maas.aliyuncs.com/compatible-mode/v1","adapter":"qwen","model":"qwen3.5-plus"}}
+AI_CUSTOM_PROVIDERS={"local":{"base_url":"http://inference:8000/v1","model":"new/local-model"},"qwen-workspace":{"base_url":"https://your-workspace.ap-southeast-1.maas.aliyuncs.com/compatible-mode/v1","adapter":"qwen","model":"qwen3.5-plus","api_key":"<workspace-key>"}}
 AI_DEFAULT_PROVIDER=local
-AI_CREDENTIALS={"qwen-workspace":{"review":"<workspace-key>"}}
 READING_REVIEW_PROVIDER=qwen-workspace
 READING_REVIEW_MODEL=qwen3.5-plus
-READING_REVIEW_CREDENTIAL_ALIAS=review
 ```
 
 ## Diagnostic routes
 
-Each diagnostic has one primary provider/model pair and an optional independent reviewer pair. Stage-specific token limits, timeouts, output modes and Reading credential aliases remain available.
+Each diagnostic section has one primary provider/model pair. Its independent reviewer has a separate pair that is required only while independent review is enabled. Give the reviewer its own named provider entry when it needs a different key.
 
 ```dotenv
-READING_PROVIDER=custom
+READING_PROVIDER=main
 READING_MODEL=your-reading-model
 READING_INDEPENDENT_REVIEW_ENABLED=true
-READING_REVIEW_PROVIDER=custom
+READING_REVIEW_PROVIDER=reviewer
 READING_REVIEW_MODEL=your-reading-reviewer
 
 WRITING_DIAGNOSTIC_V3_ENABLED=false
-WRITING_PROVIDER=custom
+WRITING_PROVIDER=main
 WRITING_MODEL=your-writing-model
 WRITING_INDEPENDENT_REVIEW_ENABLED=true
-WRITING_REVIEW_PROVIDER=custom
+WRITING_REVIEW_PROVIDER=reviewer
 WRITING_REVIEW_MODEL=your-writing-reviewer
 ```
 
-The Reading reviewer handles the independent blind review. Generation, required semantic checks, refinement and the report use the primary pair. Writing uses the primary pair for generation, task admission, validity, assessment, repairs, adjudication and report generation. Its reviewer independently checks task admission, language, sufficiency, relevance, linguistic judgments and narrative feedback. Disabling independent review leaves mandatory checks and repairs active.
+The Reading reviewer handles the independent blind review. Generation, required semantic checks, refinement and the report use the primary pair. Writing uses the primary pair for generation, task admission, validity, assessment, repairs, adjudication and report generation. Its reviewer independently checks task admission, language, sufficiency, relevance, linguistic judgments and narrative feedback. Disabling independent review skips the reviewer route and leaves mandatory checks and repairs active, so the reviewer pair may be omitted.
 
-The optional `WRITING_CREDENTIAL_ALIAS` and `WRITING_REVIEW_CREDENTIAL_ALIAS` keys select credentials already stored in `AI_CREDENTIALS`. Reading can keep its existing generation, refinement, review and report aliases for the corresponding requests. Every alias belongs to the provider it selects.
+Put each provider's key on its `AI_CUSTOM_PROVIDERS` entry, or use the built-in provider's `<PROVIDER>_API_KEY` or `CUSTOM_API_KEY` setting. Stage-specific token limits, timeouts, sampling, output modes and request parameters remain available. Legacy per-operation credential aliases in `AI_CREDENTIALS` remain supported for existing deployments but are not needed for new configuration.
 
 ## Configure a request
 
@@ -72,8 +70,8 @@ Use extra JSON for provider options such as a seed. Core fields such as the mode
 ## Migrate an existing .env
 
 1. Remove `OPENAI_BASE_URL`, `OPENROUTER_BASE_URL`, `DEEPSEEK_BASE_URL`, `QWEN_BASE_URL`, `ZAI_BASE_URL`, and `MOONSHOT_BASE_URL`. Keep your API keys and provider model defaults.
-2. If a removed variable pointed to a regional, workspace, or alternate host, move that URL to `CUSTOM_BASE_URL` or to a named entry in `AI_CUSTOM_PROVIDERS`. Move the endpoint’s key to `CUSTOM_API_KEY`, the named entry, or a named stage credential. Point the affected stage or shared default to the new provider name. Set the entry’s `adapter` when you need the original provider’s wire conventions.
-3. Set the primary pair for each diagnostic and the reviewer pair wherever independent review is enabled. Replace old Reading generation, refinement, report and passage-model identity keys. Set `READING_INDEPENDENT_REVIEW_ENABLED` to the inverse of the old `READING_BYPASS_BLIND_REVIEW` setting. The canonical keys are required for new diagnostic work.
+2. If a removed variable pointed to a regional, workspace, or alternate host, move that URL to `CUSTOM_BASE_URL` or to a named entry in `AI_CUSTOM_PROVIDERS`. Move the endpoint’s key to `CUSTOM_API_KEY` or the matching named provider entry’s `api_key`. Point the affected diagnostic route or shared default to the new provider name. Set the entry’s `adapter` when you need the original provider’s wire conventions.
+3. Set one primary provider/model pair for each diagnostic section and a reviewer pair only when its independent review is enabled. Replace old Reading generation, refinement, report and passage-model identity keys. Set `READING_INDEPENDENT_REVIEW_ENABLED` to the inverse of the old `READING_BYPASS_BLIND_REVIEW` setting.
 4. Recreate the API container after editing `.env`. For a host-run backend, restart the process. From `backend`, inspect settings without sending a provider request.
 
 ```sh

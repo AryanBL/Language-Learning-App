@@ -7,7 +7,11 @@ from uuid import uuid4
 from fastapi import HTTPException
 from psycopg.types.json import Jsonb
 
-from app.assessment.text_ai.configuration import ProviderError, resolve_writing_v3
+from app.assessment.text_ai.configuration import (
+    PERMANENT_ERRORS,
+    ProviderError,
+    resolve_writing_v3,
+)
 from app.assessment.writing_v3 import policy
 from app.config import get_settings
 from app.profiles.service import owned_profile
@@ -204,11 +208,12 @@ def retryable(db, attempt):
         """SELECT slot,error_code FROM writing_v3_jobs
            WHERE attempt_id=%s AND state='failed'""", (attempt,)
     ).fetchall()
+    non_retryable = {
+        "stage_budget_exhausted", "attempt_budget_exhausted", "repeated_defect",
+        "recovery_exhausted", "response_context_limit", *PERMANENT_ERRORS,
+    }
     return bool(slots) and all(
-        row["error_code"] not in {"stage_budget_exhausted", "attempt_budget_exhausted",
-                                 "repeated_defect", "recovery_exhausted",
-                                 "response_context_limit"}
-        for row in slots
+        row["error_code"] not in non_retryable for row in slots
     )
 
 

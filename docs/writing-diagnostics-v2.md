@@ -206,7 +206,7 @@ Provider precedence is `WRITING_<OPERATION>_PROVIDER`, then `AI_DEFAULT_PROVIDER
 | `AI_CREDENTIALS` | JSON mapping of alias to provider and key. Without an override, use the provider’s `*_API_KEY`. |
 | `AI_MODEL_PROFILES` | JSON map of additional Custom or OpenRouter capability declarations, keyed by `provider/model`. |
 | `AI_PRICING` | JSON map of USD per million tokens, keyed by `provider/model`. |
-| `WRITING_MAX_COMPLETION_TOKENS` | Shared default of 7,200, subject to model limits. |
+| `WRITING_MAX_COMPLETION_TOKENS` | Shared default of 12,000, subject to model limits. |
 | `WRITING_CALL_TIMEOUT_SECONDS`, `WRITING_CALL_DEADLINE_SECONDS` | Both default to 120 seconds. Timeout bounds each HTTP connection, write and read inactivity phase. Deadline bounds the operation's exchanges and immediate retries. Each accepts positive values up to 600 seconds. |
 | `WRITING_MAX_ATTEMPTS_PER_OPERATION` | One to three immediate attempts per operation invocation, including the first. Defaults to two. |
 | `AI_LOG_USAGE`, `AI_LOG_COST`, `AI_LOG_REQUEST_METADATA` | Log the corresponding metrics. Default to `true`. Private database provenance is recorded independently. |

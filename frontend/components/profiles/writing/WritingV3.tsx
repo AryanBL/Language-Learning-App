@@ -35,6 +35,7 @@ type Attempt = {
   classification: { status: "CONFIRMED" | "INSUFFICIENT"; level: string | null;
     source_task: number | null; ceiling: string } | null;
   feedback: Feedback | null; feedback_failed: boolean; retry_available: boolean;
+  status: "CONFIRMED" | "INSUFFICIENT" | "EVALUATION_FAILED" | null;
   error: string | null;
 };
 type Availability = { enabled: boolean; history: { id: string; state: State; created_at: string }[] };
@@ -50,6 +51,31 @@ const dimensions: Record<string, [string, string]> = {
   orthography: ["Spelling and punctuation", "املا و نشانه‌گذاری"],
   flexibility: ["Expressive flexibility", "انعطاف در بیان"],
 };
+
+function failureLabel(attempt: Attempt, t: Label) {
+  switch (attempt.error) {
+    case "quota_exhausted":
+    case "promotion_quota_exhausted":
+    case "payment_required":
+      return t("The writing service has no provider quota left. Nothing has been lost; try again after the service quota is restored.",
+        "سهمیهٔ سرویس نوشتن تمام شده است. چیزی از دست نرفته؛ پس از بازگردانی سهمیه دوباره امتحان کنید.");
+    case "invalid_credentials":
+    case "configuration":
+    case "unsupported_model":
+    case "unsupported_parameters":
+      return t("The writing service is not configured correctly. Nothing has been lost.",
+        "سرویس نوشتن درست تنظیم نشده است. چیزی از دست نرفته است.");
+    case "rate_limit":
+      return t("The writing service is busy. Nothing has been lost; try again shortly.",
+        "سرویس نوشتن شلوغ است. چیزی از دست نرفته؛ کمی بعد دوباره امتحان کنید.");
+    default:
+      return attempt.status === "EVALUATION_FAILED"
+        ? t("Evaluation could not finish. Your writing has been saved.",
+            "ارزیابی کامل نشد. نوشته‌ها ذخیره شده‌اند.")
+        : t("The writing tasks could not be prepared. Nothing has been lost; try again shortly.",
+            "آماده‌سازی تکالیف نوشتن ممکن نشد. چیزی از دست نرفته؛ کمی بعد دوباره امتحان کنید.");
+  }
+}
 
 function outcomeLabel(status: string, t: Label) {
   switch (status) {
@@ -290,6 +316,21 @@ export default function WritingV3({ profile, locale, attemptId, readOnly, onUpda
     finally { setBusy(false); }
   }
 
+  async function archiveAndRestart() {
+    if (!attempt) return;
+    setBusy(true);
+    setError(false);
+    try {
+      await api<Attempt>(attemptPath(attempt.id) + "/archive", post({}));
+      requestId.current = crypto.randomUUID();
+      const value = await api<Attempt>(path, post({ request_id: requestId.current }));
+      requestId.current = null;
+      setAttempt(value);
+      setAvailability(await api<Availability>(path));
+    } catch { setError(true); }
+    finally { setBusy(false); }
+  }
+
   if (!attemptId && !availability?.enabled && !availability?.history.length) return null;
   return <section className={attemptId ? "skill-step writing-v3" : "workspace-card writing-v3"}
     aria-label={t("Writing Diagnostic V3", "ارزیابی نوشتن نسخهٔ ۳")}>
@@ -331,15 +372,23 @@ export default function WritingV3({ profile, locale, attemptId, readOnly, onUpda
       {attempt.classification && <Report attempt={attempt} t={t} />}
       {(attempt.state === "failed" || attempt.feedback_failed) && <Notice tone="error">
         {attempt.feedback_failed ? t("Feedback is temporarily unavailable.", "بازخورد فعلاً در دسترس نیست.")
-          : t("Evaluation could not finish. Your writing has been saved.", "ارزیابی کامل نشد. نوشته‌ها ذخیره شده‌اند.")}
+          : failureLabel(attempt, t)}
         {attempt.retry_available && !readOnly && <button className="secondary" type="button" disabled={busy}
           onClick={() => void run(() => api<Attempt>(attemptPath(attempt.id) + "/retry", post({})))}>
           {t("Retry", "تلاش دوباره")}
         </button>}
+        {attemptId && attempt.state === "failed" && !attempt.retry_available && !readOnly && <p>
+          {t("This section cannot be retried. Archive the diagnostic to start a new one.",
+            "این بخش قابل تکرار نیست. برای شروع ارزیابی تازه، ارزیابی را بایگانی کنید.")}
+        </p>}
       </Notice>}
-      {!attemptId && ["draft", "failed"].includes(attempt.state) && <button className="secondary" type="button" disabled={busy}
+      {!attemptId && attempt.state === "draft" && !readOnly && <button className="secondary" type="button" disabled={busy}
         onClick={() => void run(() => api<Attempt>(attemptPath(attempt.id) + "/archive", post({})), true)}>
         {t("Archive attempt", "بایگانی ارزیابی")}
+      </button>}
+      {!attemptId && attempt.state === "failed" && !readOnly && <button className="secondary" type="button" disabled={busy}
+        onClick={() => void archiveAndRestart()}>
+        {t("Archive and start a new diagnostic", "بایگانی و شروع ارزیابی تازه")}
       </button>}
     </>}
   </section>;

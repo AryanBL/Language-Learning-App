@@ -229,7 +229,8 @@ export default function ThreeSkill({ profile, locale, onReport, section, planRea
                 <span className="icon-tile"><Icon size={17} aria-hidden="true" /></span>
                 <span><strong>{name(step.skill)}</strong><small>{reviewed ? evidenceLabel(outcome.status, outcome.level, locale) :
                   step.state === "complete" ? local("Completed", "تکمیل‌شده") :
-                  step.state.endsWith("_failed") ? evidenceLabel("technical_failure", null, locale) :
+                  step.state === "failed" || step.state.endsWith("_failed")
+                    ? evidenceLabel("technical_failure", null, locale) :
                   current?.id === step.id ? local("Current section", "بخش فعلی") : local("Available", "در دسترس")}</small></span>
                 {!reviewed && step.state === "complete" && <Check size={16} aria-hidden="true" />}
               </button>

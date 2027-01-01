@@ -210,6 +210,7 @@ class Wire:
         self.release = {slot: Event() for slot in range(1, 4)}
         self.calls = []
         self.reject_linguistic = False
+        self.tasks_error = None
         self.fail_slot = None
         self.defer_slot = None
         self.deferrals = 0
@@ -221,6 +222,8 @@ class Wire:
         slot = data.get("task", {}).get("position")
         self.calls.append((stage, slot, config.model, session, data))
         if stage == "tasks":
+            if self.tasks_error:
+                raise ProviderError(self.tasks_error)
             result = task_set() if "artifact" not in data else self.review()
         elif stage == "language":
             if slot == self.fail_slot:
@@ -467,6 +470,31 @@ def test_invalid_tasks_do_not_prevent_a_valid_result(site, monkeypatch):
         "INSUFFICIENT_CONTENT", "VALID", "OFF_TOPIC",
     ]
     assert {slot for stage, slot, *_ in wire.calls if stage == "linguistic"} == {2}
+
+
+@pytest.mark.usefixtures("setup_v3")
+def test_permanent_provider_failure_is_not_retryable(site, monkeypatch):
+    client, mail = site
+    wire = Wire()
+    wire.tasks_error = "quota_exhausted"
+    signin(client, mail)
+    profile = client.post(
+        "/api/profiles", json={"learning_language": "en", "support_language": "en"}
+    ).json()["id"]
+    monkeypatch.setattr(transport, "_exchange", wire.exchange)
+    response = client.post(
+        f"/api/profiles/{profile}/writing-v3", json={"request_id": str(uuid4())}
+    )
+    assert response.status_code == 200
+    path = "/api/writing-v3/" + response.json()["id"]
+    assert run_batch()
+    result = client.get(path).json()
+    assert result["state"] == "failed"
+    assert result["error"] == "quota_exhausted"
+    assert result["status"] is None
+    assert result["tasks"] == []
+    assert not result["retry_available"]
+    assert client.post(path + "/retry", json={}).status_code == 409
 
 
 @pytest.mark.usefixtures("setup_v3")
