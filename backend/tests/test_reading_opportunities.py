@@ -542,7 +542,7 @@ def test_restored_review_binds_the_pool_to_the_frozen_passage(monkeypatch):
 
 
 @pytest.mark.parametrize("stage", preflight.STAGES)
-def test_preflight_wire_schema_and_independent_model_route(stage):
+def test_preflight_wire_schema_and_primary_model_route(stage):
     import json
 
     from pydantic import SecretStr
@@ -560,21 +560,19 @@ def test_preflight_wire_schema_and_independent_model_route(stage):
         schema = body["response_format"]["json_schema"]["schema"]
         assert len({row["paragraph"] for row in packet["sentence_index"]}) == len(index.paragraphs)
         assert not {"slots", "frozen_passages", "private_answers"} & packet.keys()
+        assert config.model == "gpt-4.1-mini"
         if stage == preflight.REVIEW:
-            assert config.model == "gpt-4.1"
             assert set(schema["properties"]) == {
                 "passage_version", "verdicts", "conflicts", "passage_repairs", "passage_issue",
             }
             assert all(not {"answer", "distractors", "probe"} & row.keys()
                        for row in packet["opportunities"])
         elif stage == preflight.PLANNING:
-            assert config.model == "gpt-4.1-mini"
             assert set(schema["properties"]) == {"passage_version", "opportunities"}
             assert "Return at most 12 opportunities" in body["messages"][0]["content"]
             assert all(family in packet["assessment_contract"]["family_answers"]
                        for family in ctx.blueprint.specs[0].allowed_families)
         else:
-            assert config.model == "gpt-4.1-mini"
             assert set(schema["properties"]) == {"passage_version", "competencies"}
             assert packet["assessment_contract"] == contract
             assert body["max_completion_tokens"] == 16000
@@ -589,9 +587,9 @@ def test_preflight_wire_schema_and_independent_model_route(stage):
     provider = _content(exchange=exchange)
     provider.settings = provider.settings.model_copy(update={
         "openai_api_key": SecretStr("mock-wire-test"),
-        "reading_generation_provider": "openai",
+        "reading_provider": "openai",
+        "reading_model": "gpt-4.1-mini",
         "reading_generation_output_mode": "strict_json_schema",
-        "reading_questions_model": "gpt-4.1-mini",
         "reading_review_provider": "openai",
         "reading_review_model": "gpt-4.1",
         "reading_review_output_mode": "strict_json_schema",

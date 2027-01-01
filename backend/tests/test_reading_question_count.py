@@ -142,7 +142,7 @@ def test_empty_revision_stops_instead_of_repeating_the_same_deficit():
 @pytest.mark.parametrize("bypass", [False, True])
 def test_tight_budget_allows_authoring_with_or_without_blind_review(monkeypatch, bypass):
     monkeypatch.setenv("READING_MAX_CALLS_PER_MODULE", "6")
-    monkeypatch.setenv("READING_BYPASS_BLIND_REVIEW", str(bypass))
+    monkeypatch.setenv("READING_INDEPENDENT_REVIEW_ENABLED", str(not bypass))
     content, store = CompactContent("B2", 8, "qualified"), RecordingBank()
     result = bank.generate(store, "en", "B2", content, fixture=True)
     assert result.module_id, result.reasons
@@ -166,12 +166,12 @@ def test_interrupted_candidate_keeps_its_blind_review_setting(database, monkeypa
     migrate(database)
     with psycopg.connect(database, autocommit=True, row_factory=dict_row) as db:
         with monkeypatch.context() as settings:
-            settings.setenv("READING_BYPASS_BLIND_REVIEW", "true")
+            settings.setenv("READING_INDEPENDENT_REVIEW_ENABLED", "false")
             settings.setattr(bank, "_bypass_blind_review", interrupt)
             with pytest.raises(Interrupted):
                 bank.generate(db, "en", "B2", content, fixture=True)
 
-        monkeypatch.setenv("READING_BYPASS_BLIND_REVIEW", "false")
+        monkeypatch.setenv("READING_INDEPENDENT_REVIEW_ENABLED", "true")
         bank.get_settings.cache_clear()
         module_id = str(db.execute("SELECT id FROM reading_modules").fetchone()["id"])
         calls_before_resume = list(content.calls)

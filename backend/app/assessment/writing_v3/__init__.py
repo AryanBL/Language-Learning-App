@@ -1,0 +1,1 @@
+"""Standalone English writing diagnostic."""

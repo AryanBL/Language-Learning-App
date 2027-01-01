@@ -44,9 +44,9 @@ def complete_weighted_reading(client, attempt, monkeypatch):
     from app.config import get_settings
     from app.db import get_pool
 
-    for role in ("GENERATION", "REVIEW", "REFINEMENT"):
-        monkeypatch.setenv(f"READING_{role}_PROVIDER", "fixture")
-        monkeypatch.setenv(f"READING_{role}_MODEL", "synthetic-v1")
+    for prefix in ("READING_", "READING_REVIEW_"):
+        monkeypatch.setenv(f"{prefix}PROVIDER", "fixture")
+        monkeypatch.setenv(f"{prefix}MODEL", "synthetic-v1")
     get_settings.cache_clear()
     path = f"/api/attempts/{attempt}/reading/v4/phases"
     with get_pool().connection() as db:

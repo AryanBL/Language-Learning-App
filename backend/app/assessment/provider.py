@@ -1,6 +1,5 @@
 """Structured requests with bounded model failover inside a durable operation."""
 
-import json
 import re
 from dataclasses import replace
 from time import monotonic
@@ -25,7 +24,6 @@ from app.assessment.text_ai.configuration import (
     redact_model,
     resolve_legacy,
 )
-from app.assessment.writing.text_ai import transport as writing_transport
 from app.config import get_settings
 
 PROMPT_VERSION = "diagnostic-3"
@@ -275,41 +273,3 @@ def completion(
         if code != exc.code:
             raise ProviderError(code, exc.parameter, metadata=exc.metadata) from None
         raise
-
-
-def writing_completion(
-    schema, op, ctx, model, system=SYSTEM, *, max_tokens=2600, deadline=35
-):
-    key = get_settings().openai_api_key
-    if not key or model == "unconfigured":
-        raise ProviderError("configuration")
-    body = {
-        "model": model,
-        "store": False,
-        "max_completion_tokens": max_tokens,
-        "messages": [
-            {"role": "system", "content": system},
-            {"role": "user", "content": json.dumps({"operation": op, **ctx}, ensure_ascii=False)},
-        ],
-        "response_format": {
-            "type": "json_schema",
-            "json_schema": {
-                "name": schema.__name__,
-                "strict": True,
-                "schema": schema.model_json_schema(),
-            },
-        },
-    }
-    reply = writing_transport.send(
-        "https://api.openai.com/v1", key, body, httpx.Timeout(20, connect=5), deadline, "openai",
-        name=op,
-    )
-    if reply.error:
-        raise ProviderError(
-            reply.error,
-            provenance={
-                "actual_model": reply.actual_model,
-                "usage": reply.usage,
-            },
-        )
-    return reply.value, reply.actual_model, reply.usage

@@ -4,7 +4,6 @@ import pytest
 
 from app.assessment import provider
 from app.assessment.fixtures import simulate
-from app.assessment.writing.text_ai.transport import parse_chat_reply
 from app.config import get_settings
 
 
@@ -37,28 +36,6 @@ def test_listening_replacement_requires_another_blind_review(monkeypatch, accept
         with pytest.raises(provider.ProviderError, match="listening_review_failed"):
             provider.request("generate", context)
     assert calls == ["generate", "review_listening_task"] * 2
-
-
-def test_daily_writing_quota_does_not_trigger_transient_retries():
-    raw = b'{"error":{"message":"Rate limit exceeded: free-models-per-day"}}'
-    assert parse_chat_reply(429, raw, "openrouter", "test/model", None, 100).error == (
-        "daily_quota_exhausted"
-    )
-    assert parse_chat_reply(429, b"{}", "openrouter", "test/model", None, 100).error == (
-        "rate_limit"
-    )
-
-
-def test_privacy_routing_failure_is_not_a_missing_model():
-    raw = json.dumps({"error": {
-        "message": "No endpoints found matching your data policy (Free model training)."
-    }}).encode()
-    result = parse_chat_reply(404, raw, "openrouter", "test/model", None, 100)
-    assert result.error == "data_policy_unavailable"
-    assert result.value is None
-    assert parse_chat_reply(404, b"{}", "openrouter", "test/model", None, 100).error == (
-        "unsupported_model"
-    )
 
 
 @pytest.mark.parametrize("upstream,delay", [(True, None), (False, None), (True, "60")])

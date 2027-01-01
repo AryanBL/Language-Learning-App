@@ -10,7 +10,6 @@ from psycopg import sql
 from psycopg.conninfo import conninfo_to_dict, make_conninfo
 from psycopg.rows import dict_row
 
-from app.assessment.writing.text_ai.configuration import Overrides
 from app.auth.router import _attempts
 from app.config import Settings, get_settings
 from app.db import get_pool
@@ -23,8 +22,7 @@ PASSWORD = "sample-project-passphrase"
 @pytest.fixture(autouse=True)
 def isolate_dotenv(monkeypatch):
     # Never inherit a developer's live endpoints or credentials in offline tests.
-    for model in (Settings, Overrides):
-        monkeypatch.setitem(model.model_config, "env_file", None)
+    monkeypatch.setitem(Settings.model_config, "env_file", None)
     get_settings.cache_clear()
     yield
     get_settings.cache_clear()
@@ -124,10 +122,36 @@ def signin(client, messages, email="learner@example.org"):
 def configured_reading_site(site, database, monkeypatch):
     client, mail = site
     monkeypatch.setenv("APP_ENVIRONMENT", "test")
-    for role in ("GENERATION", "REVIEW", "REFINEMENT"):
-        monkeypatch.setenv(f"READING_{role}_PROVIDER", "fixture")
-        monkeypatch.setenv(f"READING_{role}_MODEL", "synthetic-v1")
+    for prefix in ("READING_", "READING_REVIEW_"):
+        monkeypatch.setenv(f"{prefix}PROVIDER", "fixture")
+        monkeypatch.setenv(f"{prefix}MODEL", "synthetic-v1")
     get_settings.cache_clear()
     signin(client, mail)
     with psycopg.connect(database, autocommit=True, row_factory=dict_row) as db:
         yield client, db
+
+@pytest.fixture
+def writing_v3_fixture(monkeypatch, tmp_path):
+    from app.assessment.text_ai import transport
+    from tests.test_writing_v3 import Wire
+
+    wire = Wire(level="C2")
+    for signal in wire.release.values():
+        signal.set()
+    for name, value in {
+        "APP_ENVIRONMENT": "test", "WRITING_DIAGNOSTIC_V3_ENABLED": "true",
+        "WRITING_PROVIDER": "custom", "WRITING_MODEL": "primary",
+        "WRITING_REVIEW_PROVIDER": "custom", "WRITING_REVIEW_MODEL": "reviewer",
+        "CUSTOM_BASE_URL": "https://unused.invalid",
+        "WRITING_V3_ATTEMPT_LOG_DIRECTORY": str(tmp_path / "writing-v3"),
+    }.items():
+        monkeypatch.setenv(name, value)
+    real_exchange = transport._exchange
+
+    async def exchange(config, *args, **kwargs):
+        if config.model in {"primary", "reviewer"}:
+            return await wire.exchange(config, *args, **kwargs)
+        return await real_exchange(config, *args, **kwargs)
+
+    monkeypatch.setattr(transport, "_exchange", exchange)
+    get_settings.cache_clear()

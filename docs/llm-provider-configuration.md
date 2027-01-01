@@ -1,6 +1,6 @@
 # Text model configuration
 
-The backend uses OpenAI-compatible Chat Completions for text requests. Writing, listening text, and other text features use the shared default. Reading v2.6.0 requires an explicit provider and model for generation, independent review and refinement. Listening audio has separate settings.
+The backend uses OpenAI-compatible Chat Completions for text requests. Reading and Writing V3 use explicit diagnostic routes. The shared defaults remain available to writing practice, listening text and other text features. Listening audio has separate settings.
 
 ## Choose a provider
 
@@ -29,30 +29,28 @@ READING_REVIEW_MODEL=qwen3.5-plus
 READING_REVIEW_CREDENTIAL_ALIAS=review
 ```
 
-Set both `PROVIDER` and `MODEL` for every Reading bank stage. A blank selection fails configuration validation. Optional passage, passage-repair and question models inherit the explicit generation model when blank.
+## Diagnostic routes
 
-### Separate providers for generation, review, and refinement
-
-Each reading operation can use a different provider and API key. The example below pins generation to Kilo Gateway, review to OpenRouter, and refinement to OpenCode Console. Put the real keys in `AI_CREDENTIALS` and `OPENROUTER_API_KEY`; do not commit them. The `READING_*_CREDENTIAL_ALIAS` variables select the stage credential from `AI_CREDENTIALS`.
+Each diagnostic has one primary provider/model pair and an optional independent reviewer pair. Stage-specific token limits, timeouts, output modes and Reading credential aliases remain available.
 
 ```dotenv
-AI_CUSTOM_PROVIDERS={"kilo":{"base_url":"https://api.kilo.ai/api/gateway","model":"nvidia/nemotron-3.5-super-vl:free","adapter":"custom","max_tokens_field":"max_tokens"},"opencode":{"base_url":"https://opencode.ai/inference/openai/v1","model":"deepseek-v4.1-flash","adapter":"custom","max_tokens_field":"max_tokens"}}
-AI_CREDENTIALS={"kilo":{"generate":"<kilo-key>"},"opencode":{"refine":"<opencode-key>"}}
-OPENROUTER_API_KEY=<openrouter-key>
-READING_GENERATION_PROVIDER=kilo
-READING_GENERATION_MODEL=nvidia/nemotron-3.5-super-vl:free
-READING_GENERATION_CREDENTIAL_ALIAS=generate
-READING_GENERATION_OUTPUT_MODE=strict_json_schema
-READING_REVIEW_PROVIDER=openrouter
-READING_REVIEW_MODEL=nvidia/nemotron-3.5-super-vl:free
-READING_REVIEW_OUTPUT_MODE=strict_json_schema
-READING_REFINEMENT_PROVIDER=opencode
-READING_REFINEMENT_MODEL=deepseek-v4.1-flash
-READING_REFINEMENT_CREDENTIAL_ALIAS=refine
-READING_REFINEMENT_OUTPUT_MODE=prompt_json
+READING_PROVIDER=custom
+READING_MODEL=your-reading-model
+READING_INDEPENDENT_REVIEW_ENABLED=true
+READING_REVIEW_PROVIDER=custom
+READING_REVIEW_MODEL=your-reading-reviewer
+
+WRITING_DIAGNOSTIC_V3_ENABLED=false
+WRITING_PROVIDER=custom
+WRITING_MODEL=your-writing-model
+WRITING_INDEPENDENT_REVIEW_ENABLED=true
+WRITING_REVIEW_PROVIDER=custom
+WRITING_REVIEW_MODEL=your-writing-reviewer
 ```
 
-All three stages use the provider’s public Chat Completions endpoint. OpenCode Console serves the OpenAI-compatible endpoint at `https://opencode.ai/inference/openai/v1`; free-tier OpenCode models require the OpenCode client, so direct API use selects a paid model ID such as `deepseek-v4.1-flash`. `prompt_json` is used for refinement to avoid assuming structured-output support for a model profile that is not registered in the backend; add a profile in `AI_MODEL_PROFILES` and use `strict_json_schema` when the selected model supports it.
+The Reading reviewer handles the independent blind review. Generation, required semantic checks, refinement and the report use the primary pair. Writing uses the primary pair for generation, task admission, validity, assessment, repairs, adjudication and report generation. Its reviewer independently checks task admission, language, sufficiency, relevance, linguistic judgments and narrative feedback. Disabling independent review leaves mandatory checks and repairs active.
+
+The optional `WRITING_CREDENTIAL_ALIAS` and `WRITING_REVIEW_CREDENTIAL_ALIAS` keys select credentials already stored in `AI_CREDENTIALS`. Reading can keep its existing generation, refinement, review and report aliases for the corresponding requests. Every alias belongs to the provider it selects.
 
 ## Configure a request
 
@@ -75,7 +73,7 @@ Use extra JSON for provider options such as a seed. Core fields such as the mode
 
 1. Remove `OPENAI_BASE_URL`, `OPENROUTER_BASE_URL`, `DEEPSEEK_BASE_URL`, `QWEN_BASE_URL`, `ZAI_BASE_URL`, and `MOONSHOT_BASE_URL`. Keep your API keys and provider model defaults.
 2. If a removed variable pointed to a regional, workspace, or alternate host, move that URL to `CUSTOM_BASE_URL` or to a named entry in `AI_CUSTOM_PROVIDERS`. Move the endpoint’s key to `CUSTOM_API_KEY`, the named entry, or a named stage credential. Point the affected stage or shared default to the new provider name. Set the entry’s `adapter` when you need the original provider’s wire conventions.
-3. Set the provider and model pairs for generation, review and refinement. If an unregistered model uses strict schema output, set the stage's output mode explicitly.
+3. Set the primary pair for each diagnostic and the reviewer pair wherever independent review is enabled. Replace old Reading generation, refinement, report and passage-model identity keys. Set `READING_INDEPENDENT_REVIEW_ENABLED` to the inverse of the old `READING_BYPASS_BLIND_REVIEW` setting. The canonical keys are required for new diagnostic work.
 4. Recreate the API container after editing `.env`. For a host-run backend, restart the process. From `backend`, inspect settings without sending a provider request.
 
 ```sh
@@ -86,8 +84,10 @@ python -m app.assessment.reading validate
 
 ## Implementation report
 
-The shared resolver separates model defaults, endpoints, credentials, adapter selection, and optional capability presets. Registered providers retain their request conventions. Unknown IDs can use the same transport and response validation as known ones. Reading still validates generated objects, requires independent review, and applies the same refinement and approval gates. Usage and cost are recorded when reported, with requested and reported model IDs captured separately.
+The shared resolver separates model defaults, endpoints, credentials, adapter selection, and optional capability presets. Registered providers retain their request conventions. Unknown IDs can use the same transport and response validation as known ones. Reading validates generated objects and applies its refinement and approval gates. Its independent blind review uses the optional reviewer route. Usage and cost are recorded when reported, with requested and reported model IDs captured separately.
 
-Tests mock the provider connection, including anonymous Kilo requests, per-stage overrides, all output modes, and parameter rejection without retry or fallback. Offline validation checks configuration. Provider access, quota, parameter support, and model quality still depend on the endpoint. APIs using a different protocol require a dedicated adapter.
+Tests mock provider connections, including route selection, output modes, and parameter rejection. Offline validation checks configuration. Provider access, quota, parameter support, and model quality still depend on the endpoint. APIs using a different protocol require a dedicated adapter.
 
 See the [reading operations guide](reading/README.md) for v2.6.0 budgets, recovery and replay.
+
+Writing V3 is available only in development and test deployments when `WRITING_DIAGNOSTIC_V3_ENABLED=true`. Complete the calibration requirements before enabling learner-facing production use. Configure the private timeline directory with `WRITING_V3_ATTEMPT_LOG_DIRECTORY`. Compose mounts this directory on the API container. PostgreSQL retains the event ledger and checkpointed evidence. Restricted audit payloads expire 30 days after attempt closure.

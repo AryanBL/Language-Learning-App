@@ -10,7 +10,7 @@ from app.assessment.reading.configuration import snapshot_for_start
 from app.assessment.reading.contracts import RUBRIC, ReadingResult, ReportView
 from app.assessment.reading.reports import report_view
 from app.assessment.repository import evidence
-from app.assessment.writing import repository as writing
+from app.assessment.writing_v3 import store as writing
 from app.footprints import traced
 from app.profiles.service import owned_profile
 
@@ -21,8 +21,8 @@ NOTICE = (
 )
 LIMITATIONS = [
     NOTICE,
-    "Reading uses two passages with questions across A1 to C2. Writing and listening use five "
-    "tasks each. The samples and cutoffs require calibration with representative learners.",
+    "Writing uses three tasks. The samples and cutoffs require calibration "
+    "with representative learners.",
 ]
 
 
@@ -83,23 +83,28 @@ def placement(db, attempts, *, review_available=True) -> Placement:
     skills = {}
     fixture = False
     for attempt in attempts:
-        if attempt.get("writing_v2"):
-            stored = db.execute(
-                "SELECT public FROM writing_v2_reports WHERE attempt_id=%s", (attempt["id"],),
-            ).fetchone() if review_available else None
-            result = stored["public"] if stored else None
+        if attempt.get("writing_v3"):
+            result = attempt.get("writing_result") if review_available else None
             status = (
-                ("technical_failure" if result["reason"] == "technical_failure" else
-                 "conflicting_evidence" if result["reason"] in
-                 ("unresolved_disagreement", "cross_task_conflict") else result["status"])
-                if result else "technical_failure" if attempt.get("error_code") else "incomplete"
+                ("supported" if result["status"] == "CONFIRMED" else "insufficient_evidence")
+                if result and attempt["state"] == "complete"
+                else "technical_failure" if attempt["state"] == "failed" else "incomplete"
             )
+            samples = db.execute(
+                """SELECT session_id,outcome->>'level' AS level FROM writing_v3_jobs
+                   WHERE attempt_id=%s AND slot BETWEEN 1 AND 3 AND outcome->>'level' IS NOT NULL
+                   ORDER BY slot""", (attempt["id"],),
+            ).fetchall() if result else []
             skills["writing"] = SkillReport(
                 attempt_id=str(attempt["id"]), level=result["level"] if result else None,
                 status=status, rubric_version=attempt["rubric_version"],
-                diverse_evidence=status == "supported", evidence=[],
+                diverse_evidence=status == "supported", evidence=[
+                    VerdictSummary(
+                        item_id=str(sample["session_id"]), task_band=sample["level"],
+                        verdict="meets", criterion=None,
+                    ) for sample in samples
+                ],
             )
-            fixture |= bool(result and result["fixture"])
             continue
         if attempt["rubric_version"] == RUBRIC:
             reading = (
@@ -182,14 +187,10 @@ def placement(db, attempts, *, review_available=True) -> Placement:
     covered = all(skills[skill].status == "supported" for skill in SKILLS)
     lowest = priority(order[0])
     highest = priority(order[-1])
-    writing_v2 = any(a.get("writing_v2") for a in attempts)
     weaknesses = [s for s in order if priority(s) == lowest and (lowest < 0 or lowest < highest)]
     weaknesses = [s for s in weaknesses
                   if s != "reading" or skills[s].status == "supported"]
-    if writing_v2:
-        # Operational or evidence gaps do not establish an area of weakness.
-        weaknesses = [s for s in weaknesses
-                      if skills[s].status in ("supported", "below_a1")]
+    weaknesses = [s for s in weaknesses if skills[s].status in ("supported", "below_a1")]
     return Placement(
         language=attempts[0]["language"],
         speaking="unassessed",
@@ -200,10 +201,7 @@ def placement(db, attempts, *, review_available=True) -> Placement:
         priorities=order if review_available else [],
         strengths=[s for s in order if priority(s) == highest and highest >= 0],
         weaknesses=weaknesses,
-        limitations=(
-            [NOTICE, "Writing uses adaptive samples. Reading, writing and listening estimates "
-             "require calibration with representative learners."] if writing_v2 else LIMITATIONS
-        ),
+        limitations=LIMITATIONS,
         fixture=fixture,
     )
 
@@ -212,19 +210,12 @@ def children(db, diagnostic):
     return db.execute(
         """SELECT * FROM (
              SELECT id,skill,state,language,rubric_version,result_level,created_at,
-                    reading_result,false AS writing_v2,NULL::text AS error_code
-             FROM assessment_attempts WHERE diagnostic_id=%s
+                    reading_result,false AS writing_v3,NULL::jsonb AS writing_result
+             FROM assessment_attempts WHERE diagnostic_id=%s AND skill IN ('reading','listening')
              UNION ALL
-             SELECT w.id,'writing',CASE w.state
-                 WHEN 'awaiting_task' THEN CASE WHEN w.error_code IS NULL
-                     OR w.error_code='writing_task_requested'
-                     THEN 'generating' ELSE 'generation_failed' END
-                 WHEN 'draft' THEN 'awaiting_answer' WHEN 'queued' THEN 'evaluating'
-                 ELSE w.state END,
-                 w.language,w.config->'versions'->>'analytic_rubric',r.public->>'level',
-                 w.created_at,NULL,true,w.error_code
-             FROM writing_v2_attempts w LEFT JOIN writing_v2_reports r ON r.attempt_id=w.id
-             WHERE w.diagnostic_id=%s
+             SELECT w.id,'writing',w.state,'en',w.policy->>'version',w.classification->>'level',
+                    w.created_at,NULL,true,w.classification
+             FROM writing_v3_attempts w WHERE w.diagnostic_id=%s
            ) steps ORDER BY array_position(ARRAY['reading','writing','listening'],skill)""",
         (diagnostic, diagnostic),
     ).fetchall()
@@ -235,9 +226,10 @@ def finalize(db, diagnostic):
     if diagnostic is None:
         return
     session = db.execute(
-        "SELECT completed_at,abandoned_at FROM diagnostics WHERE id=%s FOR UPDATE", (diagnostic,)
+        "SELECT completed_at,abandoned_at FROM diagnostics WHERE id=%s AND writing_v3 FOR UPDATE",
+        (diagnostic,),
     ).fetchone()
-    if session["completed_at"] or session["abandoned_at"]:
+    if not session or session["completed_at"] or session["abandoned_at"]:
         return
     attempts = children(db, diagnostic)
     if len(attempts) != 3 or any(item["state"] != "complete" for item in attempts):
@@ -254,7 +246,7 @@ def finalize(db, diagnostic):
 def attempt_rubric(skill):
     if skill == "reading":
         return RUBRIC
-    return LISTENING_RUBRIC if skill == "listening" else "cefr-1"
+    return LISTENING_RUBRIC
 
 
 def _create_attempt(db, profile, diagnostic, skill, language, support_language):
@@ -279,27 +271,24 @@ def start(db, owner, profile, request_id):
         )
         p = owned_profile(db, owner, profile)
         old = db.execute(
-            "SELECT id FROM diagnostics WHERE profile_id=%s AND request_id=%s",
+            "SELECT id FROM diagnostics WHERE profile_id=%s AND request_id=%s AND writing_v3",
             (profile, request_id),
         ).fetchone()
         if old:
             return old["id"]
         if db.execute(
-            """SELECT 1 FROM diagnostics WHERE profile_id=%s
+            """SELECT 1 FROM diagnostics WHERE profile_id=%s AND writing_v3
                AND completed_at IS NULL AND abandoned_at IS NULL""",
             (profile,),
         ).fetchone():
             raise HTTPException(409, "Resume the open diagnostic")
         diagnostic = uuid4()
         db.execute(
-            "INSERT INTO diagnostics(id,profile_id,request_id) VALUES (%s,%s,%s)",
+            "INSERT INTO diagnostics(id,profile_id,request_id,writing_v3) VALUES (%s,%s,%s,true)",
             (diagnostic, profile, request_id),
         )
-        for skill in SKILLS:
-            if skill == "writing" and writing.enabled():
-                writing.create(db, profile, uuid4(), p.learning_language, p.support_language,
-                               diagnostic)
-                continue
+        writing.create(db, profile, uuid4(), diagnostic)
+        for skill in ("reading", "listening"):
             _create_attempt(db, profile, diagnostic, skill, p.learning_language, p.support_language)
         return diagnostic
 
@@ -313,7 +302,7 @@ def list_sessions(db, owner, profile):
            FROM diagnostics d LEFT JOIN LATERAL (
                 SELECT report FROM diagnostic_reports WHERE diagnostic_id=d.id
                 ORDER BY revision DESC LIMIT 1
-           ) r ON true WHERE d.profile_id=%s ORDER BY d.created_at DESC,d.id""",
+           ) r ON true WHERE d.profile_id=%s AND d.writing_v3 ORDER BY d.created_at DESC,d.id""",
         (profile,),
     ).fetchall()
 
@@ -325,22 +314,12 @@ def detail(db, owner, diagnostic):
             """SELECT d.id,d.created_at,d.completed_at,d.abandoned_at,d.profile_id,
                p.learning_language,p.support_language FROM diagnostics d JOIN
                language_profiles p ON p.id=d.profile_id WHERE d.id=%s
-               AND p.owner_id=%s AND p.archived_at IS NULL FOR SHARE OF d""",
+               AND d.writing_v3 AND p.owner_id=%s AND p.archived_at IS NULL FOR SHARE OF d""",
             (diagnostic, owner),
         ).fetchone()
         if not session:
             raise HTTPException(404, "Diagnostic not found")
         attempts = children(db, diagnostic)
-        if (
-            not session["completed_at"]
-            and not session["abandoned_at"]
-            and all(attempt["skill"] != "reading" for attempt in attempts)
-        ):
-            _create_attempt(
-                db, session["profile_id"], diagnostic, "reading",
-                session["learning_language"], session["support_language"],
-            )
-            attempts = children(db, diagnostic)
         reports = db.execute(
             """SELECT revision,policy_version,report,justification,created_at
                FROM diagnostic_reports WHERE diagnostic_id=%s ORDER BY revision DESC""",
@@ -376,15 +355,24 @@ def detail(db, owner, diagnostic):
 @traced
 def abandon(db, owner, diagnostic):
     with db.transaction():
+        # Match the order used by the Writing V3 finalizer.
+        attempt = db.execute(
+            """SELECT w.id FROM writing_v3_attempts w JOIN language_profiles p ON w.profile_id=p.id
+               WHERE w.diagnostic_id=%s AND p.owner_id=%s FOR UPDATE OF w""",
+            (diagnostic, owner),
+        ).fetchone()
         updated = db.execute(
             """UPDATE diagnostics d SET abandoned_at=COALESCE(d.abandoned_at,now())
                FROM language_profiles p WHERE d.id=%s AND d.profile_id=p.id
-               AND p.owner_id=%s AND p.archived_at IS NULL AND d.completed_at IS NULL
+               AND p.owner_id=%s AND p.archived_at IS NULL
+               AND d.completed_at IS NULL AND d.writing_v3
                RETURNING d.id""",
             (diagnostic, owner),
         ).fetchone()
         if not updated:
             raise HTTPException(404, "Open diagnostic not found")
+        if attempt:
+            writing.archive_attempt(db, attempt["id"])
         db.execute(
             """UPDATE assessment_operations op
                SET status='failed',finished_at=now(),error_code='archived'

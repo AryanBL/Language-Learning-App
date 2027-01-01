@@ -13,13 +13,13 @@ import Diagnostics from "./Diagnostics";
 import { evidenceLabel } from "./copy";
 import { skillIcons } from "./skillIcons";
 import { showSection } from "./sections";
-import WritingDiagnostic from "./writing/WritingDiagnostic";
+import WritingV3 from "./writing/WritingV3";
 
 type Skill = Exclude<keyof typeof skills, "speaking">;
 type Failure = "load" | "archive" | { requestId: string };
 type Row = { id: string; created_at: string; completed_at: string | null; abandoned_at: string | null; overall: string | null };
 type Session = Row & {
-  attempts: { id: string; state: string; skill: Skill; writing_v2?: boolean }[];
+  attempts: { id: string; state: string; skill: Skill; writing_v3: boolean }[];
   result: { overall: string | null; status: string; policy_version: string; fixture: boolean;
     strengths: Skill[]; weaknesses: Skill[]; priorities: Skill[];
     skills: Record<Skill, ReadingFeedbackView & { reading?: ReadingResult; attempt_id: string; level: string | null; status: string; rubric_version: string }>;
@@ -40,22 +40,28 @@ export default function ThreeSkill({ profile, locale, onReport, section, planRea
   const [error, setError] = useState<Failure | null>(null);
   const [reload, setReload] = useState(0);
   const [historyError, setHistoryError] = useState(false);
+  const [canStart, setCanStart] = useState(false);
   const path = `/api/profiles/${profile}/diagnostics`;
 
   useEffect(() => {
     let mounted = true;
     async function load() {
       try {
-        const all = await api<Row[]>(path);
+        const [all, writing] = await Promise.all([
+          api<Row[]>(path), api<{enabled: boolean}>(`/api/profiles/${profile}/writing-v3`),
+        ]);
         const first = all.find(x => !x.completed_at && !x.abandoned_at) ?? all[0];
         const found = first ? await api<Session>(`/api/diagnostics/${first.id}`) : null;
-        if (mounted) { setRows(all); setSession(found); setError(null); setHistoryError(false); }
+        if (mounted) {
+          setRows(all); setSession(found); setCanStart(writing.enabled);
+          setError(null); setHistoryError(false);
+        }
       } catch { if (mounted) setError("load"); }
       finally { if (mounted) setBusy(false); }
     }
     void load();
     return () => { mounted = false; };
-  }, [path, reload]);
+  }, [path, profile, reload]);
 
   async function run(action: () => Promise<Session>, failure: Failure = "load") {
     setBusy(true); setError(null);
@@ -109,7 +115,6 @@ export default function ThreeSkill({ profile, locale, onReport, section, planRea
   const current = session?.attempts.find(attempt => attempt.skill === selected) ?? next;
   const result = session?.result;
   const reading = result?.skills.reading.reading;
-  const usesWritingV2 = session?.attempts.some(step => step.writing_v2);
   const open = rows.find(row => !row.completed_at && !row.abandoned_at);
   const latest = rows.find(row => row.completed_at);
   useEffect(() => { onHistory(!!latest); }, [latest, onHistory]);
@@ -148,7 +153,7 @@ export default function ThreeSkill({ profile, locale, onReport, section, planRea
     <div className="profile-actions">
       {latest && !open && <a className="button" href="#roadmap">{local("Go to your roadmap", "رفتن به نقشهٔ یادگیری")}</a>}
       {home && latest && !open && <a href="#diagnostic">{local("View results", "مشاهدهٔ نتایج")}</a>}
-      {!open && !(home && latest) && <button className={latest ? "secondary" : undefined} disabled={busy || !!error}
+      {!open && canStart && !(home && latest) && <button className={latest ? "secondary" : undefined} disabled={busy || !!error}
         onClick={() => begin()}>
         {rows.length ? local("Start a fresh diagnostic", "شروع ارزیابی تازه") : local("Start diagnostic", "شروع ارزیابی")}
         <ArrowRight size={17} className="direction-arrow" aria-hidden="true" />
@@ -173,6 +178,10 @@ export default function ThreeSkill({ profile, locale, onReport, section, planRea
       </select></label>}
       </details>}
     </div>
+    {!open && !canStart && !busy && !error && <Notice tone="info">
+      {local("New placement diagnostics are currently unavailable.",
+        "در حال حاضر امکان شروع ارزیابی تعیین سطح جدید وجود ندارد.")}
+    </Notice>}
     {confirmArchive && open && <ConfirmDialog title={local("Archive this diagnostic?", "این ارزیابی بایگانی شود؟")}
       onCancel={() => { if (!busy) { setConfirmArchive(false); setError(null); } }}>
       <p>{local("Archive this attempt and keep its saved answers in history?",
@@ -239,10 +248,8 @@ export default function ThreeSkill({ profile, locale, onReport, section, planRea
         <BandScale level={result.overall} label={local("CEFR bands", "سطوح CEFR")} />
         <p>{local("This is a provisional CEFR-aligned learning placement. Speaking has not yet been assessed.",
           "این تعیین سطح آموزشیِ اولیه بر اساس CEFR است. مهارت گفتن هنوز ارزیابی نشده است.")}</p>
-        <p>{usesWritingV2 ? local("Reading, listening and adaptive writing samples provide a limited basis for study planning.",
-          "نمونه‌های خواندن، شنیدن و نوشتن تطبیقی پوشش محدودی برای برنامه‌ریزی مطالعه دارند.") :
-          local("Writing and listening use five tasks each. These samples provide limited coverage.",
-            "نوشتن و شنیدن هر کدام پنج تکلیف دارند. این نمونه‌ها پوشش محدودی فراهم می‌کنند.")}</p>
+        <p>{local("Writing uses three tasks. The samples provide limited coverage.",
+          "نوشتن سه تکلیف دارد. نمونه‌ها پوشش محدودی فراهم می‌کنند.")}</p>
         {!result.overall && <p>{local("A provisional placement requires supported estimates in all three skills.",
           "برای تعیین سطح اولیه، شواهد کافی در هر سه مهارت لازم است.")}</p>}
         {result.fixture && <p className="fixture">{local("Simulated provider · test data", "ارائه‌دهندهٔ شبیه‌سازی‌شده · دادهٔ آزمایشی")}</p>}
@@ -258,9 +265,9 @@ export default function ThreeSkill({ profile, locale, onReport, section, planRea
           {" "}{local("Rubric", "روبریک")} <bdi>{[...new Set(Object.values(result.skills).map(skill => skill.rubric_version))].join(" · ")}</bdi></small>
         </details>}
       </div>}
-      {current && (current.writing_v2
-        ? <WritingDiagnostic key={current.id} profile={profile} locale={locale} attemptId={current.id}
-            combined reviewed={reviewed} readOnly={!!session.abandoned_at}
+      {current && (current.writing_v3
+        ? <WritingV3 key={current.id} profile={profile} locale={locale} attemptId={current.id}
+            readOnly={!!session.abandoned_at}
             onUpdate={() => updateSection(session, current.id)} />
         : <Diagnostics key={current.id} profile={profile} locale={locale} attemptId={current.id}
             readOnly={!!session.abandoned_at} outcome={reviewed ? result.skills[current.skill] : undefined}

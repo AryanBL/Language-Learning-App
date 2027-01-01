@@ -9,25 +9,31 @@ from pydantic import BaseModel
 from app.assessment.contracts import Band, Language, Skill, Verdict
 from app.assessment.reading.contracts import ReadingView
 
+AssessmentState = Literal[
+    "generating",
+    "awaiting_answer",
+    "evaluating",
+    "generation_failed",
+    "evaluation_failed",
+    "complete",
+]
 
-class Summary(BaseModel):
+
+class AttemptIdentity(BaseModel):
     id: UUID
     skill: Skill
-    state: Literal[
-        "generating",
-        "awaiting_answer",
-        "evaluating",
-        "generation_failed",
-        "evaluation_failed",
-        "complete",
-    ]
     result_level: Band | None
     created_at: datetime
     archived_at: datetime | None = None
 
 
-class CombinedSummary(Summary):
-    writing_v2: bool = False
+class Summary(AttemptIdentity):
+    state: AssessmentState
+
+
+class CombinedSummary(AttemptIdentity):
+    state: AssessmentState | Literal["draft", "reporting", "failed", "archived"]
+    writing_v3: bool = False
 
 
 class Task(BaseModel):

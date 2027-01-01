@@ -7,6 +7,7 @@ import subprocess
 import sys
 import tempfile
 import time
+from contextlib import nullcontext
 from pathlib import Path
 from unittest.mock import patch
 from uuid import uuid4
@@ -18,12 +19,6 @@ from psycopg import sql
 from psycopg.conninfo import make_conninfo
 from psycopg.rows import dict_row
 
-from app.assessment import provider
-from app.assessment.writing import evaluation as writing_evaluation
-from app.assessment.writing import fixtures as writing_fixtures
-from app.assessment.writing.skill import AI_OPERATIONS
-from app.assessment.writing.skill import bundle as writing_bundle
-from app.assessment.writing.text_ai.configuration import Overrides
 from app.auth import service as auth
 from app.config import Settings, get_settings
 from app.migrate import migrate
@@ -50,30 +45,16 @@ def server():
         from app import communication_trace
 
         communication_trace.TRACE_FILE = Path(trace_file)
-    original = provider.request
-    fail_once = True
-
-    def request(op, ctx):
-        nonlocal fail_once
-        if op == "evaluate" and fail_once:
-            fail_once = False
-            raise provider.ProviderError("timeout")
-        return original(op, ctx)
-
-    original_writing = writing_evaluation.evaluate
-    release = os.getenv("BROWSER_WRITING_RELEASE")
-
-    def writing_evaluate(*args):
-        if release and not Path(release).with_suffix(".used").exists():
-            for _ in range(400):
-                if Path(release).exists():
-                    Path(release).with_suffix(".used").touch()
-                    break
-                time.sleep(0.05)
-            raise provider.ProviderError("timeout")
-        return original_writing(*args)
-
     mailbox = Path(os.environ["BROWSER_MAILBOX"])
+    writing_v3_fixture = nullcontext()
+    if os.getenv("WRITING_DIAGNOSTIC_V3_ENABLED") == "true":
+        from app.assessment.text_ai import transport
+        from tests.test_writing_v3 import Wire
+
+        wire = Wire(level="C2" if os.getenv("BROWSER_COMBINED") == "1" else "B2")
+        for release_task in wire.release.values():
+            release_task.set()
+        writing_v3_fixture = patch.object(transport, "_exchange", wire.exchange)
 
     def deliver(email, token):
         if email == "journey@example.org":
@@ -82,11 +63,10 @@ def server():
             draft.replace(mailbox)
 
     with (
-        patch.object(provider, "request", request),
-        patch.object(writing_evaluation, "evaluate", writing_evaluate),
         patch.object(auth, "send_verification", deliver),
         patch.object(diagnostics, "snapshot_for_start", reading_snapshot),
         patch.object(service, "snapshot_for_start", reading_snapshot),
+        writing_v3_fixture,
     ):
         uvicorn.run(
             app,
@@ -99,16 +79,13 @@ def server():
 
 def main():
     configured = os.getenv("BROWSER_WORKFLOWS")
-    journeys = (
-        [(configured, os.getenv("BROWSER_WRITING_V2") == "1")] if configured else
-        [("workflow.cjs,three_skill.cjs", False), ("writing_v2.cjs", True)]
-    )
-    for scripts, writing in journeys:
+    journeys = [configured] if configured else ["three_skill.cjs", "writing_v3.cjs"]
+    for scripts in journeys:
         with tempfile.TemporaryDirectory(prefix="lingo-browser-") as workdir:
-            run(Path(workdir), scripts, writing)
+            run(Path(workdir), scripts)
 
 
-def run(workdir, scripts, writing):
+def run(workdir, scripts):
     schema = "browser_test_" + uuid4().hex
     test_url = os.environ["PROFILE_TEST_DATABASE_URL"]
     url = make_conninfo(test_url, options="-c search_path=" + schema)
@@ -122,17 +99,10 @@ def run(workdir, scripts, writing):
         "BROWSER_ORIGIN": origin,
         "FRONTEND_ORIGIN": origin,
         "NEXT_PUBLIC_API_URL": f"http://localhost:{api_port}",
+        "INTERNAL_API_URL": f"http://127.0.0.1:{api_port}",
         "DATABASE_URL": url,
         "AI_PROVIDER": "fixture",
         "AI_DEFAULT_PROVIDER": "fixture",
-        # A developer's live model settings in .env must not leak into fixtures.
-        **{
-            f"READING_{operation}_{field}": value
-            for operation in ("GENERATION", "REVIEW", "REFINEMENT")
-            for field, value in (
-                ("PROVIDER", "fixture"), ("MODEL", "synthetic-v1"), ("OUTPUT_MODE", " ")
-            )
-        },
         # Local live routes can set thinking toggles unsupported by fixtures.
         # Empty strings fall through to .env; whitespace resolves to None.
         "READING_GENERATION_THINKING": " ",
@@ -142,37 +112,42 @@ def run(workdir, scripts, writing):
         "READING_REVIEW_REASONING_EFFORT": " ",
         "READING_REFINEMENT_REASONING_EFFORT": " ",
         "READING_REVIEW_TEMPERATURE": " ",
+        "READING_PROVIDER": "fixture",
+        "READING_MODEL": "synthetic-v1",
+        "READING_REVIEW_PROVIDER": "fixture",
+        "READING_REVIEW_MODEL": "synthetic-v1",
+        "READING_INDEPENDENT_REVIEW_ENABLED": "true",
         "AUDIO_PROVIDER": "fixture",
         "READING_TIMED_SKILL": "2.6.0",
         "BROWSER_READING_PAIR": "1" if "reading_weighted.cjs" in scripts.split(",") else "0",
         "RUN_LIVE_AI_TESTS": "0",
+        "AI_LOG_REQUEST_METADATA": "false",
         "APP_ENVIRONMENT": "test",
         "COMMUNICATION_TRACE": "false",
-        "WRITING_DIAGNOSTIC_V2_ENABLED": "true" if writing else "false",
+        "WRITING_DIAGNOSTIC_V3_ENABLED": "true",
+        "BROWSER_COMBINED": "1" if "three_skill.cjs" in scripts.split(",") else "0",
+        "WRITING_PROVIDER": "custom",
+        "WRITING_MODEL": "primary",
+        "WRITING_REVIEW_PROVIDER": "custom",
+        "WRITING_REVIEW_MODEL": "reviewer",
+        "WRITING_INDEPENDENT_REVIEW_ENABLED": "true",
+        "CUSTOM_BASE_URL": "https://unused.invalid",
         "BROWSER_PASSWORD": secrets.token_urlsafe(24),
-        "BROWSER_EXPECT_TIMEOUT": "1",
         "BROWSER_MAILBOX": str(workdir / "mailbox"),
         "BROWSER_ASSETS": str(captures),
         "AUDIO_DIRECTORY": str(workdir / "audio"),
         "READING_ATTEMPT_LOG_DIRECTORY": str(workdir / "reading-attempts"),
+        "WRITING_V3_ATTEMPT_LOG_DIRECTORY": str(workdir / "writing-v3-attempts"),
     }
     if os.getenv("BROWSER_COMMUNICATION_TRACE") == "1":
         env["COMMUNICATION_TRACE"] = "true"
         env["BROWSER_COMMUNICATION_TRACE_FILE"] = str(workdir / "communication" / "traffic.jsonl")
-    if writing:
-        env["BROWSER_WRITING_RELEASE"] = str(workdir / "writing-release")
     with psycopg.connect(test_url, autocommit=True) as admin:
         admin.execute(sql.SQL("CREATE SCHEMA {}").format(sql.Identifier(schema)))
         processes = []
         try:
             migrate(url)
             with psycopg.connect(url, autocommit=True, row_factory=dict_row) as db:
-                if writing:
-                    skill = writing_bundle()
-                    config = skill.snapshot(
-                        "fixture", dict.fromkeys(AI_OPERATIONS, "writing-fixture-1")
-                    )
-                    writing_fixtures.seed(db, skill, config)
                 with patch.object(auth, "send_verification") as mailbox:
                     auth.register(db, "browser@example.org", env["BROWSER_PASSWORD"])
                 auth.verify(db, mailbox.call_args.args[1])
@@ -182,7 +157,7 @@ def run(workdir, scripts, writing):
                     owner,
                     ProfileCreate(learning_language="en", support_language="en"),
                 )
-                reading_journeys = {"reading_weighted.cjs", "three_skill.cjs", "writing_v2.cjs"}
+                reading_journeys = {"reading_weighted.cjs", "three_skill.cjs"}
                 if reading_journeys.intersection(scripts.split(",")):
                     from app.assessment.reading import bank, policy_v6, supply_plan
 
@@ -255,8 +230,7 @@ def run(workdir, scripts, writing):
 
 
 if __name__ == "__main__":
-    for model in (Settings, Overrides):
-        model.model_config["env_file"] = None
+    Settings.model_config["env_file"] = None
     get_settings.cache_clear()
     if sys.argv[1:] == ["serve"] and get_settings().app_environment == "test":
         server()

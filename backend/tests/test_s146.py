@@ -1,5 +1,6 @@
 import shutil
 from concurrent.futures import ThreadPoolExecutor
+from time import monotonic, sleep
 from uuid import uuid4
 
 import psycopg
@@ -20,7 +21,7 @@ ANSWERS = {
 
 
 @pytest.fixture
-def learner(site, monkeypatch, tmp_path):
+def learner(site, monkeypatch, tmp_path, writing_v3_fixture):
     c, mail = site
     command = get_settings().fixture_speech_command
     if not shutil.which(command):
@@ -85,13 +86,32 @@ def run_group(c, group, lang, *, monkeypatch, errors=False):
             result = complete_weighted_reading(c, sub["id"], monkeypatch)
             assert result.status_code == 200, result.text
             continue
+        if skill == "writing":
+            path = "/api/writing-v3/" + sub["id"]
+            deadline = monotonic() + 15
+            while c.get(path).json()["state"] != "draft" and monotonic() < deadline:
+                sleep(0.1)
+            assert len(c.get(path).json()["tasks"]) == 3
+            original = "The route " + "adds accessible transport. " * 34
+            result = c.post(path + "/submit", json={
+                "originals": [original] * 3, "revision": 0, **request_id(),
+            })
+            assert result.status_code == 200
+            deadline = monotonic() + 15
+            while c.get(path).json()["state"] != "complete" and monotonic() < deadline:
+                sleep(0.1)
+            assert c.get(path).json()["classification"]["level"] == "C2"
+            live = c.get("/api/diagnostics/" + group["id"]).json()
+            assert live["result"]["overall"] is None
+            assert all(not result["evidence"] for result in live["result"]["skills"].values())
+            continue
         path = "/api/attempts/" + sub["id"]
         for ordinal in range(1, 6):
             value = process(c, path, "generate", ordinal)
             assert value["state"] == "awaiting_answer", value["operations"]
             item = value["current"]
             item_path = path + "/items/" + item["id"]
-            body = {"answer": ANSWERS[lang] if skill == "writing" else str((ordinal - 1) % 4)}
+            body = {"answer": str((ordinal - 1) % 4)}
             if skill == "listening":
                 assert (
                     item["passage"] is None and "answer_index" not in item and "anchor" not in item
@@ -118,7 +138,7 @@ def run_group(c, group, lang, *, monkeypatch, errors=False):
             saved = c.post(item_path + "/response", json=body)
             assert saved.status_code == 200, saved.text
             assert c.post(item_path + "/response", json=body).status_code == 200
-            value = process(c, path, "evaluate", ordinal) if skill == "writing" else saved.json()
+            value = saved.json()
             if skill != "listening" or ordinal < 5:
                 assert value["history"][-1]["verdict"] is None
                 assert value["history"][-1]["feedback"] == {}
@@ -126,17 +146,15 @@ def run_group(c, group, lang, *, monkeypatch, errors=False):
                 assert value["history"][-1]["passage"] is None
                 assert "anchor" not in value["history"][-1]["feedback"]
                 assert c.post(item_path + "/audio", json=request_id()).status_code == 404
-        assert value["result_level"] == ("C2" if skill == "listening" else None)
-        if skill != "listening":
-            live = c.get("/api/diagnostics/" + group["id"]).json()
-            assert live["result"]["overall"] is None
-            assert all(not result["evidence"] for result in live["result"]["skills"].values())
-            assert all(attempt["result_level"] is None for attempt in live["attempts"])
+        assert value["result_level"] == "C2"
     report = c.get("/api/diagnostics/" + group["id"]).json()
     assert report["completed_at"]
     assert report["result"]["overall"] == "C2" and report["result"]["speaking"] == "unassessed"
     assert report["result"]["fixture"] and len(report["revisions"]) == 1
     for sub in report["attempts"]:
+        if sub["skill"] == "writing":
+            assert sub["writing_v3"] and sub["result_level"] == "C2"
+            continue
         review = c.get("/api/attempts/" + sub["id"]).json()
         assert review["result_level"] == "C2"
         assert all(item["verdict"] == "meets" for item in review["history"])

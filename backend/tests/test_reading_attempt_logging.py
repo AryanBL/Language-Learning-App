@@ -307,9 +307,9 @@ def test_benchmark_accounting_keeps_inconclusive_separate():
 
 
 def test_malformed_wire_body_is_durable_before_decoder(local_bank, monkeypatch):
-    for role in ("GENERATION", "REVIEW", "REFINEMENT"):
-        monkeypatch.setenv(f"READING_{role}_PROVIDER", "openai")
-        monkeypatch.setenv(f"READING_{role}_MODEL", "gpt-4.1-mini")
+    for prefix in ("READING_", "READING_REVIEW_"):
+        monkeypatch.setenv(f"{prefix}PROVIDER", "openai")
+        monkeypatch.setenv(f"{prefix}MODEL", "gpt-4.1-mini")
     monkeypatch.setenv("READING_PASSAGE_ATTEMPTS", "1")
     monkeypatch.setenv("READING_CANDIDATE_ATTEMPTS", "1")
     monkeypatch.setenv("READING_MAX_CALLS_PER_MODULE", str(bank.GENERATION_OPERATIONS))
@@ -556,15 +556,15 @@ def test_forward_migration_preserves_other_skills(database, tmp_path):
         }
         assert db.execute("SELECT id FROM accounts").fetchone()["id"] == owner
         assert db.execute("SELECT id FROM language_profiles").fetchone()["id"] == profile
-        loaded = diagnostics.detail(db, owner, diagnostic)
-        assert loaded["completed_at"] is None and loaded["abandoned_at"] is None
-        current_reading = db.execute(
-            "SELECT id, reading_config FROM assessment_attempts WHERE skill='reading'"
-        ).fetchone()
-        assert current_reading["id"] != reading
-        assert current_reading["reading_config"]["skill_version"] == "2.6.0"
-        assert current_reading["reading_config"]["snapshot_version"] == 6
-        assert len(diagnostics.detail(db, owner, diagnostic)["attempts"]) == 3
+        from fastapi import HTTPException
+
+        with pytest.raises(HTTPException) as retired:
+            diagnostics.detail(db, owner, diagnostic)
+        assert retired.value.status_code == 404
+        assert db.execute("SELECT id FROM diagnostics").fetchone()["id"] == diagnostic
+        assert db.execute(
+            "SELECT count(*) AS total FROM assessment_attempts WHERE skill='reading'"
+        ).fetchone()["total"] == 0
         assert not db.execute("SELECT * FROM reading_modules").fetchone()
         assert (
             db.execute("SELECT to_regclass('reading_deliveries') AS old").fetchone()["old"] is None

@@ -139,10 +139,10 @@ def default_identity(settings: Settings) -> tuple[str, str]:
 
 
 def reading_providers(settings: Settings) -> set[str]:
-    return {
-        provider for operation in OPERATIONS.values()
-        if (provider := getattr(settings, f"reading_{operation}_provider")) is not None
-    }
+    reviewer = (
+        settings.reading_review_provider if settings.reading_independent_review_enabled else None
+    )
+    return {provider for provider in (settings.reading_provider, reviewer) if provider}
 
 
 def _base_url(settings: Settings, provider: str) -> str:
@@ -364,19 +364,28 @@ def _resolve(
 
 @traced
 def resolve_reading(
-    settings: Settings, operation: str, *, require_credentials=True
+    settings: Settings, operation: str, *, require_credentials=True, reviewer=None,
 ) -> RequestConfig:
     prefix = "reading_report_" if operation == "report" else f"reading_{OPERATIONS[operation]}_"
 
     def options(name):
+        if operation == "review" and reviewer is False and name == "credential_alias" and (
+            not settings.reading_independent_review_enabled
+            or settings.reading_review_provider != provider
+        ):
+            return settings.reading_generation_credential_alias
         return getattr(settings, prefix + name)
 
-    provider = options("provider")
+    independent = operation == "review" if reviewer is None else reviewer
+    provider, model = (
+        (settings.reading_review_provider, settings.reading_review_model.strip())
+        if independent else (settings.reading_provider, settings.reading_model.strip())
+    )
+    route_prefix = "reading_review_" if independent else "reading_"
     if provider is None:
-        raise ProviderError("configuration", prefix + "provider")
-    model = options("model").strip()
+        raise ProviderError("configuration", route_prefix + "provider")
     if not model:
-        raise ProviderError("configuration", prefix + "model")
+        raise ProviderError("configuration", route_prefix + "model")
     safe = {
         "configuration_version": 1,
         "provider": redact_model(settings, provider),
@@ -398,10 +407,7 @@ def resolve_reading(
         )
         if operation == "report":
             from dataclasses import replace
-            if (
-                config.adapter not in {"openrouter", "custom", "kilo", "deepseek"}
-                or config.deadline_seconds >= 240
-            ):
+            if config.deadline_seconds >= 240:
                 raise ProviderError("configuration", "reading_report")
             config = replace(config, web_search=config.adapter == "openrouter")
         safe.update(config.metadata())
@@ -413,6 +419,25 @@ def resolve_reading(
             safe["hint"] = f"Set {prefix.upper()}MODEL to a valid model identifier."
         exc.metadata.update(safe, request_attempted=False)
         raise
+
+
+def resolve_writing_v3(settings: Settings, *, reviewer: bool) -> RequestConfig:
+    prefix = "writing_review_" if reviewer else "writing_"
+    provider = getattr(settings, prefix + "provider")
+    model = getattr(settings, prefix + "model").strip()
+    if not provider or not model:
+        raise ProviderError("configuration", prefix + ("provider" if not provider else "model"))
+
+    def options(name):
+        return getattr(settings, prefix + name) if name == "credential_alias" else None
+
+    cap = model_capability(settings, provider, model)
+    tokens = min(settings.writing_max_completion_tokens, cap.max_output_tokens or float("inf"))
+    return _resolve(
+        settings, provider, model, options, max_tokens=int(tokens),
+        timeout=settings.writing_call_timeout_seconds,
+        deadline=settings.writing_call_deadline_seconds, require_credentials=True,
+    )
 
 
 def resolve_legacy(

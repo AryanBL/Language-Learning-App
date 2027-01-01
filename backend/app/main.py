@@ -15,10 +15,8 @@ from psycopg_pool import PoolTimeout
 from app.assessment.reading.reports import worker as report_worker
 from app.assessment.reading.sessions import worker as reading_worker
 from app.assessment.router import router as assessment_router
-from app.assessment.writing import ai
-from app.assessment.writing.router import router as writing_router
-from app.assessment.writing.service import worker as writing_worker
-from app.assessment.writing.skill import SkillError, bundle
+from app.assessment.writing_v3.router import router as writing_v3_router
+from app.assessment.writing_v3.worker import worker as writing_v3_worker
 from app.auth.router import router
 from app.communication_trace import (
     COLLECTOR_PATH,
@@ -56,30 +54,17 @@ ALLOWED_FRONTEND_ORIGINS = allowed_frontend_origins()
 
 @asynccontextmanager
 async def lifespan(app):
-    if get_settings().writing_diagnostic_v2_enabled:
-        try:
-            checks = ai.inspect_config(ai.snapshot(bundle()))
-        except SkillError as exc:
-            logger.warning("Writing configuration unavailable: %s", exc)
-        else:
-            for operation, status in checks.items():
-                if not status["available"]:
-                    logger.warning(
-                        "Writing provider unavailable for %s: %s",
-                        operation,
-                        status.get("reason", "configuration"),
-                    )
     pool = get_pool()
     pool.open()
     stop = asyncio.Event()
-    writing = asyncio.create_task(writing_worker(stop))
     reading = asyncio.create_task(reading_worker(stop))
     reports = asyncio.create_task(report_worker(stop))
+    writing_v3 = asyncio.create_task(writing_v3_worker(stop))
     try:
         yield
     finally:
         stop.set()
-        await asyncio.gather(writing, reading, reports)
+        await asyncio.gather(reading, reports, writing_v3)
         pool.close()
         get_pool.cache_clear()
 
@@ -157,7 +142,7 @@ async def request_response(request: Request, call_next, request_id: str):
 app.include_router(router)
 app.include_router(profiles_router)
 app.include_router(assessment_router)
-app.include_router(writing_router)
+app.include_router(writing_v3_router)
 app.include_router(learning_router)
 
 

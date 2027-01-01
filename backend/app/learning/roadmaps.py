@@ -46,7 +46,8 @@ def plan_context(db, profile, p):
     source = db.execute(
         """SELECT r.diagnostic_id,r.revision,r.report FROM diagnostics d
            JOIN diagnostic_reports r ON r.diagnostic_id=d.id
-           WHERE d.profile_id=%s AND EXISTS (SELECT 1 FROM jsonb_each(r.report->'skills') s
+           WHERE d.profile_id=%s AND d.writing_v3
+             AND EXISTS (SELECT 1 FROM jsonb_each(r.report->'skills') s
                                              WHERE s.value->>'status'='supported')
            ORDER BY d.completed_at DESC,r.revision DESC LIMIT 1""",
         (profile,),

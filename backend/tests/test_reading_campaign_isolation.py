@@ -45,9 +45,9 @@ class CampaignBank(RecordingBank):
 @pytest.mark.parametrize("b2", ["approved", "timeout", "cancelled"])
 def test_campaign_isolates_both_full_lifecycles(storage, b2, request, monkeypatch, tmp_path):
     dsn = request.getfixturevalue("database") if storage == "postgres" else "test-dsn"
-    for role in ("GENERATION", "REVIEW", "REFINEMENT"):
-        monkeypatch.setenv(f"READING_{role}_PROVIDER", "openai")
-        monkeypatch.setenv(f"READING_{role}_MODEL", "gpt-4.1-mini")
+    for prefix in ("READING_", "READING_REVIEW_"):
+        monkeypatch.setenv(f"{prefix}PROVIDER", "openai")
+        monkeypatch.setenv(f"{prefix}MODEL", "gpt-4.1-mini")
     secret = "campaign-offline-secret"
     monkeypatch.setenv("OPENAI_API_KEY", secret)
     monkeypatch.setenv("READING_CUSTOM_RETRY_BASE_SECONDS", "0")

@@ -5,7 +5,6 @@ import pytest
 
 from app.assessment import llm_log, provider
 from app.assessment.text_ai.configuration import ProviderError
-from app.assessment.writing.text_ai import transport
 from app.config import get_settings
 
 
@@ -67,42 +66,6 @@ def test_metadata_rotation_and_unwritable_directory(tmp_path, monkeypatch):
     assert all("private" not in f.read_text() for f in files)
     monkeypatch.setattr(llm_log, "_append", lambda *_: 1 / 0)
     assert task() == "ok"
-
-
-def test_writing_rate_limit_body_and_retry_after(tmp_path, monkeypatch):
-    monkeypatch.setenv("DIAGNOSTIC_LLM_LOG", "full")
-    monkeypatch.setenv("DIAGNOSTIC_LLM_LOG_DIR", str(tmp_path))
-    monkeypatch.setenv("OPENAI_API_KEY", "synthetic-secret")
-    client = httpx.AsyncClient
-
-    def handle(request):
-        return httpx.Response(
-            429, headers={"Retry-After": "9"}, json={"error": "quota for synthetic-secret"}
-        )
-
-    monkeypatch.setattr(
-        httpx, "AsyncClient", lambda **kw: client(**kw, transport=httpx.MockTransport(handle))
-    )
-
-    @llm_log.workflow("writing")
-    def rate_limited():
-        return transport.send(
-            "https://example.test",
-            get_settings().openai_api_key,
-            {"model": "gpt-4.1-mini"},
-            2,
-            2,
-            "openai",
-            name="evaluate",
-        )
-
-    reply = rate_limited()
-    assert reply.error == "rate_limit" and reply.retry_after == 9
-    content = (tmp_path / "writing/calls.jsonl").read_text()
-    assert "synthetic-secret" not in content
-    response = next(json.loads(s) for s in content.splitlines() if '"event": "response"' in s)
-    assert response["http_status"] == 429
-    assert "quota for [redacted]" in response["payload"]["raw"]
 
 
 def _reading_result(module_id="module-1", reasons=()):

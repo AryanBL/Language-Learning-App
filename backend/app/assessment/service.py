@@ -8,7 +8,6 @@ from app.assessment.contracts import ChoiceTask, Evaluation
 from app.assessment.reading.configuration import snapshot_for_start
 from app.assessment.reading.contracts import RUBRIC
 from app.assessment.repository import evidence, owned
-from app.assessment.writing import repository as writing
 from app.db import get_pool
 from app.footprints import footprint, traced
 from app.profiles.service import owned_profile
@@ -16,6 +15,8 @@ from app.profiles.service import owned_profile
 
 @traced
 def start(db, owner, profile, body):
+    if body.skill == "writing":
+        raise HTTPException(404, "Start Writing V3 from the writing diagnostic")
     with db.transaction():
         # Serialize starts per profile, including different idempotency keys from two tabs.
         db.execute(
@@ -42,15 +43,6 @@ def start(db, owner, profile, body):
         if active:
             footprint("assessment.start.open_attempt_conflict")
             raise HTTPException(409, "An open attempt already exists for this skill")
-        if body.skill == "writing" and (
-            writing.enabled()
-            or db.execute(
-                """SELECT 1 FROM writing_v2_attempts WHERE profile_id=%s AND diagnostic_id IS NULL
-               AND state<>'complete' AND abandoned_at IS NULL""",
-                (profile,),
-            ).fetchone()
-        ):
-            raise HTTPException(409, "Start Writing V2 for this profile")
         attempt = uuid4()
         rubric = diagnostics.attempt_rubric(body.skill)
         footprint("assessment.start.prepare_attempt_insert")

@@ -2611,23 +2611,16 @@ def content_settings(settings, operation, *, segment=None):
             tokens = settings.reading_suitability_max_completion_tokens
         elif segment == preflight.PLANNING:
             tokens = settings.reading_opportunity_discovery_max_completion_tokens
-        stage_model = {
-            "passage": settings.reading_passage_model,
-            "length_repair": settings.reading_passage_repair_model
-            or settings.reading_passage_model,
-        }.get(segment, settings.reading_questions_model)
         return settings.model_copy(
-            update={
-                "reading_generation_max_completion_tokens": tokens,
-                "reading_generation_model": stage_model.strip()
-                or settings.reading_generation_model,
-            }
+            update={"reading_generation_max_completion_tokens": tokens}
         )
     return settings
 
 
-def resolve_content(settings, operation, *, require_credentials=True):
-    config = resolve_reading(settings, operation, require_credentials=require_credentials)
+def resolve_content(settings, operation, *, require_credentials=True, reviewer=None):
+    config = resolve_reading(
+        settings, operation, require_credentials=require_credentials, reviewer=reviewer,
+    )
     if (
         (config.explicit_thinking is False or config.reasoning_effort == "none")
         and config.adapter == "kilo" and config.model == "kilo-auto/free"
@@ -2641,7 +2634,7 @@ def resolve_content(settings, operation, *, require_credentials=True):
         label = {"generate": "generation", "review": "review", "refine": "refinement"}[operation]
         config = resolve_reading(
             settings.model_copy(update={f"reading_{label}_thinking": False}),
-            operation, require_credentials=require_credentials,
+            operation, require_credentials=require_credentials, reviewer=reviewer,
         )
     return config
 
@@ -2659,9 +2652,14 @@ def _stage_pins(settings, *, require_credentials=False):
     pins = {}
     for operation, segment in STAGE_ROUTES:
         role = segment or operation
+        reviewer = operation == "review" and segment is None
+        if reviewer and not settings.reading_independent_review_enabled:
+            continue
         effective = content_settings(settings, operation, segment=segment)
         try:
-            config = resolve_content(effective, operation, require_credentials=require_credentials)
+            config = resolve_content(
+                effective, operation, require_credentials=require_credentials, reviewer=reviewer,
+            )
         except ProviderError as exc:
             # Preserve enough to distinguish an incompatible role from any valid route.
             pins[role] = {"error": exc.code, "parameter": exc.parameter}
@@ -2793,11 +2791,17 @@ class ConfiguredContent:
             if segment == adjudication.STAGE:
                 system = adjudication.INSTRUCTION
             route_operation = "review" if segment == preflight.REVIEW else operation
+            reviewer = (
+                operation == "review"
+                and segment not in (*preflight.STAGES, *semantic_review.STAGES, adjudication.STAGE)
+            )
             configured = resolve_reading(
                 settings, route_operation, require_credentials=self.require_credentials,
+                reviewer=reviewer,
             )
             config = resolve_content(
                 settings, route_operation, require_credentials=self.require_credentials,
+                reviewer=reviewer,
             )
             optional_disable = (
                 configured.explicit_thinking is None and config.explicit_thinking is False
@@ -3040,6 +3044,7 @@ class ConfiguredContent:
             if paced and passage_only:
                 questions_route = resolve_content(
                     content_settings(self.settings, "generate", segment="questions"), "generate",
+                    reviewer=False,
                     require_credentials=self.require_credentials,
                 )
                 if reliability.route_identity(questions_route) != reliability.route_identity(
@@ -5387,7 +5392,7 @@ def _generate(
             "refinement_attempt": refinements,
             "fixture": fixture,
             "semantic_required": semantic is not None,
-            "bypass_blind_review": settings.reading_bypass_blind_review,
+            "bypass_blind_review": not settings.reading_independent_review_enabled,
             "routing_policy": snapshot.obj["routing_policy"],
             "scoring_policy": snapshot.obj["scoring_policy"],
             "minimum_distinct_competencies": ctx.blueprint.min_distinct_competencies,
@@ -6102,7 +6107,7 @@ def _generate(
                     FailureCategory.EXECUTION, FailureCategory.CONTRACT,
                 }
                 raise
-            if settings.reading_bypass_blind_review:
+            if not settings.reading_independent_review_enabled:
                 review = _bypass_blind_review(result)
                 evidence_provenance.update({
                     unit.unit_id: "reviewer_selected" for unit in review.units
@@ -6118,12 +6123,14 @@ def _generate(
                     review_rejection = _review_defects(review, result, exc)
                     raise review_rejection from None
                 provenance.setdefault("stages", {})["blind_review"] = "bypassed"
+                attempt_log.record("review", "independent-review-skipped",
+                                   status="SKIPPED_BY_CONFIGURATION")
                 review_draft = reviewed.Review.model_validate({
                     "units": [],
                     "quality": review.quality.model_dump(),
                     "findings": [],
                 })
-            review_attempts = 0 if settings.reading_bypass_blind_review else review_limit
+            review_attempts = review_limit if settings.reading_independent_review_enabled else 0
             for review_attempt in range(review_attempts):
                 review_rejection = None
                 try:

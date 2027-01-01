@@ -6,9 +6,7 @@ const assets = process.env.BROWSER_ASSETS;
 const traceFile = process.env.BROWSER_COMMUNICATION_TRACE_FILE;
 const diagnostic = '#three-skill-title';
 const skillStep = '.skill-step';
-const answers = {
-  en: 'I would like to explain the new plan and give my reasons for making this change.',
-};
+
 
 async function assertCommunicationTrace() {
   const expected = [
@@ -54,7 +52,7 @@ async function assertCommunicationTrace() {
         .find(el => el.textContent.trim() === text && !el.disabled), {}, selector, text);
     await btn.asElement().click();
   }
-  const ready = () => page.waitForSelector(skillStep + '[aria-busy="false"]');
+  const ready = () => page.waitForSelector(skillStep + ':not([aria-busy="true"])');
   const screenshot = async file => page.screenshot({path: path.join(assets, file)});
   async function noOverflow() {
     const sizes = await page.evaluate(() => {
@@ -250,8 +248,20 @@ async function assertCommunicationTrace() {
           }
           await button(skillStep, fa ? 'بازبینی و ثبت' : 'Review and submit');
           await button('dialog[open]', fa ? 'ثبت پاسخ‌ها' : 'Submit answers');
+        } else if (skill === 'writing') {
+          const field = skillStep + '.writing-v3 textarea';
+          await page.waitForSelector(field, {visible: true});
+          assert.equal(await page.$$eval(field, fields => fields.length), 3);
+          const response = 'The route ' + 'adds accessible transport. '.repeat(34) + 'A final insight.';
+          for (const editor of await page.$$(field)) {
+            await editor.focus();
+            await page.keyboard.sendCharacter(response);
+          }
+          await button(skillStep, fa ? 'ارسال پاسخ‌ها' : 'Submit responses');
+          await button('dialog[open]', fa ? 'ارسال پاسخ‌ها' : 'Submit responses');
+          continue;
         } else await button(skillStep, fa ? 'ادامه' : 'Continue');
-        for (let n = 1; skill !== 'reading' && n <= 5; n++) {
+        for (let n = 1; skill === 'listening' && n <= 5; n++) {
           await page.waitForFunction((sel, n) =>
             document.querySelector(sel + ' .diagnostic-task small')?.textContent.includes(' ' + n + ' ·'),
           {}, skillStep, n).catch(async error => {
@@ -277,19 +287,8 @@ async function assertCommunicationTrace() {
               await button(skillStep, fa ? 'ادامهٔ صدا' : 'Resume audio');
             }
           }
-          if (skill === 'writing') await page.type(skillStep + ' textarea', answers[language]);
-          else await page.click(skillStep + ' input[value="' + ((n - 1) % 4) + '"]');
+          await page.click(skillStep + ' input[value="' + ((n - 1) % 4) + '"]');
           await page.click(skillStep + ' form button');
-          if (!fa && n === 1 && skill === 'writing') {
-            const retry = skillStep + ' ::-p-text(Retry processing)';
-            if (await page.$(retry) || process.env.BROWSER_EXPECT_TIMEOUT === '1') {
-              await page.waitForSelector(retry);
-              await page.reload();
-              await ready();
-              assert.match(await page.$eval(skillStep + ' textarea', t => t.value), /new plan/);
-              await button(skillStep, 'Retry processing');
-            }
-          }
         }
         await page.waitForFunction((sel, label) =>
           label ? document.querySelector(sel + ' .diagnostic-stepper [aria-current]')?.textContent.includes(label) :
@@ -306,9 +305,10 @@ async function assertCommunicationTrace() {
         });
       await page.click('.diagnostic-stepper li:nth-child(2) button');
       await ready();
-      assert.equal(await page.$$eval(skillStep + ' details.evidence', rows => rows.length), 5);
-      await page.click(skillStep + ' details.evidence summary');
-      assert.equal(await page.$eval(skillStep + ' details.evidence', el => el.open), true);
+      await page.waitForSelector(skillStep + ' .writing-v3-profiles > section');
+      assert.equal(await page.$$eval(skillStep + ' .writing-v3-profiles > section',
+        rows => rows.length), 3);
+      assert.ok(await page.$(skillStep + ' .writing-v3-profiles blockquote'));
       await page.evaluate(() => document.querySelector('#diagnostic').scrollIntoView());
       if (!fa) await screenshot('placement-english.png');
       await page.evaluate(() => location.hash = 'roadmap');

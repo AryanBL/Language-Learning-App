@@ -11,7 +11,9 @@ from app.footprints import traced
 @traced
 def owned(db, owner, attempt, *, lock=False, writable=False):
     query = """SELECT a.* FROM assessment_attempts a JOIN language_profiles p ON a.profile_id=p.id
-               WHERE a.id=%s AND p.owner_id=%s AND p.archived_at IS NULL"""
+               WHERE a.id=%s AND p.owner_id=%s AND p.archived_at IS NULL AND a.skill<>'writing'
+               AND (a.diagnostic_id IS NULL OR EXISTS (
+                   SELECT 1 FROM diagnostics d WHERE d.id=a.diagnostic_id AND d.writing_v3))"""
     row = db.execute(query + (" FOR UPDATE OF a" if lock else ""), (attempt, owner)).fetchone()
     if not row:
         raise HTTPException(404, "Attempt not found")
@@ -117,6 +119,7 @@ def list_attempts(db, owner, profile):
     return db.execute(
         """SELECT id,skill,state,result_level,created_at,
             reading_abandoned_at AS archived_at FROM assessment_attempts
-            WHERE profile_id=%s AND diagnostic_id IS NULL ORDER BY created_at DESC,id""",
+            WHERE profile_id=%s AND diagnostic_id IS NULL AND skill<>'writing'
+            ORDER BY created_at DESC,id""",
         (profile,),
     ).fetchall()

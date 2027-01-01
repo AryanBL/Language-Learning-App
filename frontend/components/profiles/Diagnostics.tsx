@@ -7,8 +7,7 @@ import { api, ApiError } from "@/lib/api";
 import { skills, type Interface, type Language } from "@/lib/profiles";
 import { evidenceLabel } from "./copy";
 import ListeningPlayer from "./ListeningPlayer";
-import type { Availability } from "./writing/model";
-import WritingDiagnostic from "./writing/WritingDiagnostic";
+import WritingV3 from "./writing/WritingV3";
 import ReadingModule, { type ReadingView } from "./ReadingModule";
 
 type Skill = "reading" | "writing" | "listening";
@@ -66,11 +65,6 @@ export default function Diagnostics({ profile, locale, attemptId, onUpdate, read
   const heading = useId();
   const fa = locale === "fa";
   const label = (english: string, persian: string) => fa ? persian : english;
-  const [writing, setWriting] = useState<Availability | null>(null);
-  const [writingError, setWritingError] = useState(false);
-  const [writingReload, setWritingReload] = useState(0);
-  const [showWriting, setShowWriting] = useState(false);
-  const [writingReport, setWritingReport] = useState<string | null>(null);
   const [list, setList] = useState<Summary[]>([]);
   const [attempt, setAttempt] = useState<Attempt | null>(null);
   const [busy, setBusy] = useState(true);
@@ -95,22 +89,6 @@ export default function Diagnostics({ profile, locale, attemptId, onUpdate, read
     void restore();
     return () => { live = false; };
   }, [attemptId, path, profile, reload]);
-
-  useEffect(() => {
-    if (attemptId) return;
-    const request = new AbortController();
-    api<Availability>(`/api/profiles/${profile}/writing-v2`, {
-      signal: AbortSignal.any([request.signal, AbortSignal.timeout(15000)]),
-    }).then(available => {
-      if (!request.signal.aborted) {
-        setWriting(available);
-        setWritingError(false);
-      }
-    }).catch(() => {
-      if (!request.signal.aborted) setWritingError(true);
-    });
-    return () => request.abort();
-  }, [attemptId, profile, reload, writingReload]);
 
   const refreshProgress = useCallback(async () => {
     try {
@@ -208,52 +186,15 @@ export default function Diagnostics({ profile, locale, attemptId, onUpdate, read
       </fieldset>
     </form>
   </> : null;
-  if (showWriting && writing) return <>
-    <div className="profile-actions">
-      <button className="secondary" onClick={() => {
-        setShowWriting(false);
-        setWritingReport(null);
-        setReload(x => x + 1);
-      }}>
-        {label("Back to skill diagnostics", "بازگشت به ارزیابی مهارت‌ها")}
-      </button>
-      {writing.history.length > 1 && <label className="profile-fields">
-        {label("Writing history", "تاریخچهٔ نوشتن")}
-        <select value={writingReport ?? writing.latest ?? ""} onChange={(event) => {
-          setWritingReport(event.target.value);
-        }}>
-          {writing.history.map(item => <option key={item.id} value={item.id}>
-            {new Date(item.created_at).toLocaleString(locale)} · {item.archived
-              ? label("Archived", "بایگانی‌شده") : item.complete
-                ? label("Writing report", "گزارش نوشتن") : label("In progress", "در حال انجام")}
-          </option>)}
-        </select>
-      </label>}
-    </div>
-    <WritingDiagnostic key={writingReport ?? writing.latest ?? "new"} profile={profile} locale={locale}
-      attemptId={writingReport ?? writing.latest ?? undefined} canStart={writing.enabled} />
-  </>;
   return <section className={attemptId ? "diagnostic skill-step" : "workspace-card diagnostic"}
     aria-labelledby={heading} aria-busy={busy}>
     <h2 id={heading}>{attemptId && attempt ? name(attempt.skill) : label("Skill diagnostics", "ارزیابی مهارت‌ها")}</h2>
     {!attemptId && <div className="profile-actions">
-      {(["reading", "writing"] as const).map(skill => <button key={skill}
-        disabled={busy || (skill === "writing" && (!writing || writingError))}
-        onClick={() => {
-          if (skill === "writing" && writing?.enabled) setShowWriting(true);
-          else { setShowWriting(false); void act(() => openSkill(skill)); }
-        }}>
-        {name(skill)}
-      </button>)}
-      {!writing?.enabled && writing?.latest && <button className="secondary" disabled={busy}
-        onClick={() => setShowWriting(true)}>{label("Saved writing diagnostic", "ارزیابی نوشتن ذخیره‌شده")}</button>}
-    </div>}
-    {!attemptId && writingError && <Notice tone="error">
-      {label("Writing availability could not be loaded.", "وضعیت ارزیابی نوشتن بارگیری نشد.")}{" "}
-      <button type="button" className="secondary" onClick={() => setWritingReload(n => n + 1)}>
-        {label("Retry writing availability", "بررسی دوبارهٔ وضعیت نوشتن")}
+      <button disabled={busy} onClick={() => void act(() => openSkill("reading"))}>
+        {name("reading")}
       </button>
-    </Notice>}
+    </div>}
+    {!attemptId && <WritingV3 key={profile} profile={profile} locale={locale} />}
     {progressError && <Notice tone="error">
       {label("Reading was saved. The diagnostic summary could not be refreshed.",
         "مرحلهٔ خواندن ذخیره شد. خلاصهٔ ارزیابی به‌روز نشد.")}{" "}

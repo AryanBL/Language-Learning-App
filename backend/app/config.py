@@ -127,14 +127,18 @@ class Settings(BaseSettings):
     moonshot_base_url: str = "https://api.moonshot.ai/v1"
     openrouter_base_url: str = "https://openrouter.ai/api/v1"
     openrouter_zdr: bool = False
-    writing_diagnostic_v2_enabled: bool = False
-    writing_replenish_on_demand: bool = False
-    writing_v2_review_model: str = ""
-    writing_v2_second_model: str = ""
+    writing_diagnostic_v3_enabled: bool = False
+    writing_provider: OptionalProvider = None
+    writing_model: str = ""
+    writing_credential_alias: str = ""
+    writing_review_provider: OptionalProvider = None
+    writing_review_model: str = ""
+    writing_review_credential_alias: str = ""
+    writing_independent_review_enabled: bool = True
+    writing_v3_attempt_log_directory: str = "logs/writing-v3-attempts"
     writing_max_completion_tokens: int = Field(default=7200, gt=0)
     writing_call_timeout_seconds: float = Field(default=120, gt=0, le=600)
     writing_call_deadline_seconds: float = Field(default=120, gt=0, le=600)
-    writing_max_attempts_per_operation: int = Field(default=2, ge=1, le=3)
 
     reading_timed_skill: str = "2.6.0"
     reading_worker_language: Literal["en"] = "en"
@@ -150,10 +154,9 @@ class Settings(BaseSettings):
     reading_transport_retries: int = Field(default=2, ge=0, le=2)
     reading_question_refinements: int = Field(default=6, ge=0, le=10)
     reading_independent_review_attempts: int = Field(default=3, ge=1, le=3)
-    reading_bypass_blind_review: bool = False
-    reading_passage_model: str = ""
-    reading_passage_repair_model: str = ""
-    reading_questions_model: str = ""
+    reading_independent_review_enabled: bool = True
+    reading_provider: OptionalProvider = None
+    reading_model: str = ""
     reading_passage_max_completion_tokens: PositiveInt = 3500
     reading_questions_max_completion_tokens: PositiveInt = 8000
     reading_suitability_max_completion_tokens: PositiveInt = 16000
@@ -167,8 +170,6 @@ class Settings(BaseSettings):
     reading_similarity_enabled: bool = False
     reading_expiration_interval: float = Field(default=2, ge=0.25, le=60)
 
-    reading_report_provider: OptionalProvider = "openrouter"
-    reading_report_model: str = "nvidia/nemotron-3.5-super-vl:free"
     reading_report_credential_alias: str = ""
     reading_report_temperature: OptionalFloat = None
     reading_report_top_p: OptionalFloat = None
@@ -186,8 +187,6 @@ class Settings(BaseSettings):
         default_factory=dict, repr=False
     )
 
-    reading_generation_provider: OptionalProvider = None
-    reading_generation_model: str = ""
     reading_generation_credential_alias: str = ""
     reading_generation_temperature: OptionalFloat = None
     reading_generation_top_p: OptionalFloat = None
@@ -222,8 +221,6 @@ class Settings(BaseSettings):
     reading_review_output_mode: OptionalOutputMode = None
     reading_review_request_parameters: RequestParameters = Field(default_factory=dict, repr=False)
 
-    reading_refinement_provider: OptionalProvider = None
-    reading_refinement_model: str = ""
     reading_refinement_credential_alias: str = ""
     reading_refinement_temperature: OptionalFloat = None
     reading_refinement_top_p: OptionalFloat = None
@@ -274,12 +271,17 @@ class Settings(BaseSettings):
             self.ai_provider,
             self.audio_provider,
             self.ai_default_provider,
-            self.reading_generation_provider,
             self.reading_review_provider,
-            self.reading_refinement_provider,
+            self.reading_provider,
+            self.writing_provider,
+            self.writing_review_provider,
         ):
             raise ValueError("Fixtures require a development or test environment")
         return self
+
+    @property
+    def writing_v3_available(self) -> bool:
+        return self.writing_diagnostic_v3_enabled and self.app_environment != "production"
 
     frontend_origin: str = "http://localhost:3000"
     cookie_secure: bool = False

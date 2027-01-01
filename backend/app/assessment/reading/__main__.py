@@ -45,9 +45,14 @@ def inspect_operations(settings):
         ("refine", "refinement", None),
     )
     for operation, label, segment in stages:
+        if operation == "review" and not settings.reading_independent_review_enabled:
+            output[label] = {"status": "SKIPPED_BY_CONFIGURATION"}
+            continue
         try:
             effective = content_settings(settings, operation, segment=segment)
-            config = resolve_content(effective, operation, require_credentials=False)
+            config = resolve_content(
+                effective, operation, require_credentials=False, reviewer=operation == "review",
+            )
             output[label] = {
                 **config.metadata(),
                 "credential_present": bool(config.credential),

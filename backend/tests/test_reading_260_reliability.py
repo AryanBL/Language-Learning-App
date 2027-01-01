@@ -26,8 +26,8 @@ def _content(
     content = bank.ConfiguredContent(exchange=exchange)
     content.settings = get_settings().model_copy(
         update={
-            "reading_generation_provider": "openrouter",
-            "reading_generation_model": model,
+            "reading_provider": "openrouter",
+            "reading_model": model,
             "reading_generation_output_mode": mode,
             "reading_generation_thinking": thinking,
             "openrouter_api_key": SecretStr("bench-secret-do-not-log"),
@@ -97,7 +97,7 @@ def test_wire_modes_share_decoding_and_validation(mode, wire_format, invalid):
         data["slots"][0]["words"]["max"],
     ) == (invalid is None)
     (entry,) = content.metadata["inference_attempts"]
-    assert entry["requested_model"] == content.settings.reading_generation_model
+    assert entry["requested_model"] == content.settings.reading_model
     assert entry["actual_model"] == "recorded-actual-model"
     assert entry["upstream_provider"] == "Recorded Upstream"
 
@@ -247,7 +247,7 @@ def test_one_compatibility_retry(status, code, param, message, mode, required, r
     content.settings = content.settings.model_copy(update={"reading_generation_temperature": 0.3})
     if param == "reasoning_effort":
         content.settings = content.settings.model_copy(update={
-            "reading_generation_provider": "kilo",
+            "reading_provider": "kilo",
             "ai_custom_providers": {
                 "kilo": CustomProvider(base_url="https://api.kilo.ai/api/gateway"),
             },
@@ -308,8 +308,8 @@ def test_recorded_compatibility_error_does_not_change_requested_model(
     model = "gemini-3.8-flash" if provider == "gemini" else "test-model:free"
     content = _content(exchange=exchange)
     content.settings = content.settings.model_copy(update={
-        "reading_generation_provider": provider,
-        "reading_generation_model": model,
+        "reading_provider": provider,
+        "reading_model": model,
         "reading_generation_reasoning_effort": "minimal" if provider == "gemini" else "",
         "ai_custom_providers": {
             "gemini": CustomProvider(
@@ -376,14 +376,11 @@ def test_provider_cooldown_admission_charges_only_dispatched_posts(database, fai
         assert state == {"blocked": False, "failures": 0}
 
 
-def test_passage_preflight_skips_known_unavailable_questions_route(database):
+def test_passage_skips_unavailable_shared_primary_route(database):
     migrate(database)
     data, _ = _passage()
     content = _content(
         mode="json_object", exchange=lambda *_: pytest.fail("No passage request should be sent"),
-    )
-    content.settings = content.settings.model_copy(
-        update={"reading_questions_model": "nvidia/nemotron-3.5-lightning:free"},
     )
     questions = bank.resolve_content(
         bank.content_settings(content.settings, "generate", segment="questions"), "generate",
@@ -396,7 +393,7 @@ def test_passage_preflight_skips_known_unavailable_questions_route(database):
         reliability.report(db, route, 0, lease, ProviderError("rate_limit"))
         with pytest.raises(ProviderError, match="circuit_open") as blocked:
             content.complete(scope.PassageResponse, "generate", data, "")
-        assert blocked.value.metadata["preflight_stage"] == "questions"
+        assert blocked.value.metadata["circuit_reason"] == "rate_limit"
         assert bank._request_charge(content.metadata, 1) == 0
 
 
@@ -472,25 +469,21 @@ def test_mock_transport_records_dispatch_and_redacts_auth(monkeypatch):
 
 def test_stage_configuration_precedence_and_pin():
     settings = _content().settings
-    common = settings.reading_generation_model
-    assert (
-        bank.content_settings(settings, "generate", segment="questions").reading_generation_model
-        == common
+    common = settings.reading_model
+    canonical = settings.model_copy(update={
+        "reading_provider": settings.reading_provider,
+        "reading_model": common,
+    })
+    pins = bank._stage_pins(canonical)
+    segments = ("passage", "length_repair", "questions")
+    assert all(pins[segment]["model"] == common for segment in segments)
+    changed = canonical.model_copy(update={"reading_model": "nvidia/nemotron-3.5-lightning:free"})
+    assert all(pins[segment] != bank._stage_pins(changed)[segment] for segment in segments)
+    legacy = canonical.model_copy(update={"reading_provider": None, "reading_model": ""})
+    assert all(
+        bank._stage_pins(legacy)[segment]["parameter"] == "reading_provider"
+        for segment in segments
     )
-    changed = settings.model_copy(
-        update={
-            "reading_passage_model": "nvidia/nemotron-3.5-lightning:free",
-            "reading_passage_repair_model": "recursive/flint-v1.1:free",
-        }
-    )
-    assert bank.content_settings(
-        changed, "generate", segment="passage"
-    ).reading_generation_model == (changed.reading_passage_model)
-    assert bank.content_settings(
-        changed, "generate", segment="length_repair"
-    ).reading_generation_model == (changed.reading_passage_repair_model)
-    assert bank._stage_pins(settings)["questions"] == bank._stage_pins(changed)["questions"]
-    assert bank._stage_pins(settings)["passage"] != bank._stage_pins(changed)["passage"]
 
 
 @pytest.mark.parametrize("delta", [-100, 300])

@@ -4,6 +4,7 @@ import asyncio
 import json
 import logging
 import re
+from contextlib import nullcontext
 from time import monotonic
 from typing import Any
 
@@ -179,7 +180,7 @@ def _chat_events(raw, max_bytes):
     return result
 
 
-async def _exchange(config, body, metadata, max_bytes, deadline):
+async def _exchange(config, body, metadata, max_bytes, deadline, *, session=None):
     timeout = httpx.Timeout(config.timeout_seconds, connect=min(5, config.timeout_seconds))
     headers = {"Accept": "text/event-stream" if body.get("stream") else "application/json"}
     if config.credential:
@@ -189,7 +190,11 @@ async def _exchange(config, body, metadata, max_bytes, deadline):
     body_complete = False
     try:
         async with asyncio.timeout(deadline - monotonic()):
-            async with httpx.AsyncClient(timeout=timeout, follow_redirects=False) as client:
+            connection = (
+                nullcontext(session) if session is not None
+                else httpx.AsyncClient(timeout=timeout, follow_redirects=False)
+            )
+            async with connection as client:
                 if monotonic() >= deadline:
                     raise ProviderError("timeout")
                 metadata["request_attempted"] = True
@@ -197,7 +202,7 @@ async def _exchange(config, body, metadata, max_bytes, deadline):
                 if on_dispatch := metadata.get("_on_dispatch"):
                     on_dispatch(metadata)
                 async with client.stream(
-                    "POST", config.endpoint, headers=headers, json=body
+                    "POST", config.endpoint, headers=headers, json=body, timeout=timeout
                 ) as res:
                     metadata["request_latency_ms"] = _elapsed(started)
                     metadata["http_status"] = res.status_code
@@ -430,7 +435,11 @@ def _response(config, raw, status, metadata, name, *, reading_metadata=False):
 
 
 @traced
-def complete(
+def complete(*args, **kwargs):
+    return asyncio.run(complete_async(*args, **kwargs))
+
+
+async def complete_async(
     schema,
     operation,
     context,
@@ -525,8 +534,8 @@ def complete(
         with llm_log.exchange(operation, config.provider, body, config.credential,
                               config.timeout_seconds, config.deadline_seconds) as log:
             try:
-                status, raw = asyncio.run(
-                    (exchange or _exchange)(config, body, metadata, max_bytes, deadline)
+                status, raw = await (exchange or _exchange)(
+                    config, body, metadata, max_bytes, deadline
                 )
                 if reading_metadata:
                     metadata.update(response_bytes=len(raw), response_body_complete=True)

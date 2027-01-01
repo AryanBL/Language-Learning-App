@@ -131,6 +131,7 @@ def test_single_stage_reports_and_preserves_saved_draft(request, monkeypatch, mo
     client, db = request.getfixturevalue("configured_reading_site")
     profile = make_profile(client)
     if mode == "combined":
+        request.getfixturevalue("writing_v3_fixture")
         group = client.post(
             f"/api/profiles/{profile}/diagnostics", json={"request_id": str(uuid4())}
         ).json()
@@ -211,14 +212,17 @@ def test_single_stage_reports_and_preserves_saved_draft(request, monkeypatch, mo
         assert result is None
         with db.transaction():
             for other in (a for a in group["attempts"] if a["skill"] != "reading"):
+                if other["skill"] == "writing":
+                    db.execute(
+                        """UPDATE writing_v3_attempts SET state='complete',
+                           classification='{"status":"CONFIRMED","level":"B2"}' WHERE id=%s""",
+                        (other["id"],),
+                    )
+                    continue
                 identity = (other["id"],)
                 db.execute(
                     "UPDATE assessment_attempts SET state='awaiting_answer' WHERE id=%s", identity
                 )
-                if other["skill"] == "writing":
-                    db.execute(
-                        "UPDATE assessment_attempts SET state='evaluating' WHERE id=%s", identity
-                    )
                 db.execute(
                     """INSERT INTO assessment_items(id,attempt_id,ordinal,band,prompt)
                        SELECT gen_random_uuid(),%s,n,'B2','Fixture prompt'
@@ -328,7 +332,7 @@ def test_new_attempt_runs_to_completion_with_only_c1_stock(
 ):
     from app.config import get_settings
 
-    monkeypatch.setenv("READING_BYPASS_BLIND_REVIEW", str(bypass))
+    monkeypatch.setenv("READING_INDEPENDENT_REVIEW_ENABLED", str(not bypass))
     get_settings.cache_clear()
     client, db = configured_reading_site
     attempt = start(client, make_profile(client))

@@ -62,7 +62,7 @@ def generate(result, breakdown, *, trace_id=None):
         )
     metadata = {}
     with llm_log.capture("reading", trace_id=trace_id, operation="report"):
-        config = resolve_reading(get_settings(), "report")
+        config = resolve_reading(get_settings(), "report", reviewer=False)
         if config.thinking:
             config = resolve_reading(
                 get_settings().model_copy(
@@ -72,7 +72,7 @@ def generate(result, breakdown, *, trace_id=None):
                         "reading_report_thinking_budget": None,
                     }
                 ),
-                "report",
+                "report", reviewer=False,
             )
         instructions = (
             "Give concise English reading feedback based only on the provisional evidence. "

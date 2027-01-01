@@ -1,7 +1,6 @@
 from uuid import uuid4
 
 import httpx
-import psycopg
 import pytest
 from conftest import signin
 from pydantic import ValidationError
@@ -33,63 +32,6 @@ def start(client, language, skill):
     a = client.post(path, json=body).json()
     assert client.post(path, json=body).json()["id"] == a["id"]
     return "/api/attempts/" + a["id"]
-
-
-@pytest.mark.parametrize("skill", ["writing"])
-def test_whole_attempt(fixture_site, site, database, skill, monkeypatch):
-    from app.assessment import diagnostics
-
-    monkeypatch.setattr(diagnostics, "attempt_rubric", lambda _: "cefr-1")
-    lang = "en"
-    c = fixture_site
-    path = start(c, lang, skill)
-    for n in range(1, 6):
-        cmd = {"operation": "generate", "ordinal": n}
-        a = c.post(path + "/process", json=cmd).json()
-        assert a["state"] == "awaiting_answer", a["operations"]
-        assert "answer_index" not in a["current"] and "anchor" not in a["current"]
-        assert c.post(path + "/process", json=cmd).json()["current"] == a["current"]
-        item = a["current"]["id"]
-        route = f"{path}/items/{item}/response"
-        answer = (
-            str((n - 1) % 4)
-            if skill == "reading"
-            else "I would like to explain the new plan and give my reasons for this change."
-        )
-        body = {"answer": answer}
-        a = c.post(route, json=body).json()
-        assert c.post(route, json=body).status_code == 200
-        assert c.post(route, json={"answer": "changed"}).status_code == 409
-        if skill == "writing":
-            cmd = {"operation": "evaluate", "ordinal": n}
-            if n == 1:
-                with monkeypatch.context() as m:
-
-                    def timeout(op, ctx):
-                        raise provider.ProviderError("timeout")
-
-                    m.setattr(provider, "request", timeout)
-                    failed = c.post(path + "/process", json=cmd).json()
-                    assert failed["state"] == "evaluation_failed"
-                    assert c.get(path).json()["current"]["answer"] == answer
-                    assert failed["history"] == []
-            a = c.post(path + "/process", json=cmd).json()
-        assert len(a["history"]) == n
-        if n < 5:
-            assert all(row["verdict"] is None and row["feedback"] == {} for row in a["history"])
-    assert a["state"] == "complete" and a["result_level"] == "C2"
-    assert a["unassessed_skills"] == ["listening", "speaking"]
-    assert "overall" not in a
-    assert len(c.get(path).json()["history"]) == 5
-    with psycopg.connect(database) as db:
-        with pytest.raises(psycopg.Error), db.transaction():
-            db.execute("UPDATE assessment_responses SET answer='edited' WHERE item_id=%s", (item,))
-    c.post("/api/auth/logout")
-    assert c.get(path).status_code == 401
-    signin(c, site[1], "another@example.org")
-    assert c.get(path).status_code == 404
-    assert c.post(route, json=body).status_code == 404
-    assert c.post(path + "/process", json=cmd).status_code == 404
 
 
 def ctx(skill, lang, band):
@@ -166,27 +108,9 @@ def test_provider_boundary(monkeypatch):
     assert err.value.code == "invalid_output"
 
 
-def test_untrusted_text_and_insufficient_attempt(fixture_site):
-    c = fixture_site
-    path = start(c, "en", "writing")
-    for n in range(1, 6):
-        a = c.post(path + "/process", json={"operation": "generate", "ordinal": n}).json()
-        item = a["current"]["id"]
-        # Quotes and SQL punctuation must round-trip literally through bound parameters.
-        answer = "I don't know ; ' --"
-        a = c.post(f"{path}/items/{item}/response", json={"answer": answer}).json()
-        assert a["current"]["answer"] == answer
-        a = c.post(path + "/process", json={"operation": "evaluate", "ordinal": n}).json()
-    assert a["state"] == "complete" and a["result_level"] is None
-    assert all(row["verdict"] == "insufficient" for row in a["history"])
-
-
 def test_failed_generation_retry_limit(fixture_site, monkeypatch):
-    from app.assessment import diagnostics
-
-    monkeypatch.setattr(diagnostics, "attempt_rubric", lambda _: "cefr-1")
     c = fixture_site
-    path = start(c, "en", "writing")
+    path = start(c, "en", "listening")
 
     def fail(op, ctx):
         raise provider.ProviderError("invalid_output")

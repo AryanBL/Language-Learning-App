@@ -50,9 +50,9 @@ def test_missing_replay_is_rejected_before_provider_or_database(monkeypatch, tmp
 
 @pytest.mark.parametrize("mode", ["full", "partial", "tampered", "pending", "recover"])
 def test_wire_replay_reuses_production_lifecycle(database, monkeypatch, tmp_path, mode):
-    for role in ("GENERATION", "REVIEW", "REFINEMENT"):
-        monkeypatch.setenv(f"READING_{role}_PROVIDER", "openai")
-        monkeypatch.setenv(f"READING_{role}_MODEL", "gpt-4.1-mini")
+    for prefix in ("READING_", "READING_REVIEW_"):
+        monkeypatch.setenv(f"{prefix}PROVIDER", "openai")
+        monkeypatch.setenv(f"{prefix}MODEL", "gpt-4.1-mini")
     monkeypatch.setenv("OPENAI_API_KEY", "offline-test-credential")
     monkeypatch.setenv("DIAGNOSTIC_LLM_LOG", "off")
     get_settings.cache_clear()
