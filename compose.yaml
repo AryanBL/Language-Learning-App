@@ -68,6 +68,10 @@ services:
       READING_ATTEMPT_LOG_DIRECTORY: /srv/reading-attempts
       DATABASE_URL: postgresql://language:language_dev_only@db:5432/language
       FRONTEND_ORIGIN: ${FRONTEND_ORIGIN:-http://localhost:3000}
+      # Writing is V3-only; enable it explicitly so .env cannot fall back to
+      # a disabled or legacy configuration when starting through Compose.
+      WRITING_DIAGNOSTIC_V3_ENABLED: "true"
+      WRITING_INDEPENDENT_REVIEW_ENABLED: ${WRITING_INDEPENDENT_REVIEW_ENABLED:-true}
       WRITING_V3_ATTEMPT_LOG_DIRECTORY: /srv/writing-v3-attempts
       AUDIO_DIRECTORY: /srv/private-audio
       SMTP_HOST: mailpit

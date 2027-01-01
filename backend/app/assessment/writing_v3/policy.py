@@ -8,11 +8,11 @@ from typing import Any
 from app.assessment.contracts import BANDS, Band
 from app.assessment.writing_v3.contracts import Rating, Span
 
-VERSION = "writing-v3-offline-1"
+VERSION = "writing-v3-offline-2"
 TOKENIZER = "english-word-spans-1"
 RUBRIC = Path(__file__).with_name("rubric.md").read_text(encoding="utf-8")
-MINIMUMS = (20, 50, 80)
-RANGES = ((30, 60), (80, 140), (120, 200))
+MINIMUMS = (50, 240, 500)
+RANGES = ((50, 100), (240, 420), (500, 800))
 CEILINGS: tuple[Band, ...] = ("A2", "B2", "C2")
 CORE = ("grammar", "vocabulary", "coherence", "style_register")
 STAGE_CAP = 8

@@ -51,6 +51,11 @@ def task_set():
     ]}
 
 
+def test_configured_word_limits():
+    assert policy.MINIMUMS == (50, 240, 500)
+    assert policy.RANGES == ((50, 100), (240, 420), (500, 800))
+
+
 def test_word_count_and_evidence():
     assert policy.word_count("Don’t re‑open under 2.75 — café 3") == 6
     assert policy.word_count("e\u0301cole 👍 ;") == 1

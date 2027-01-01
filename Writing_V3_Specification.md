@@ -44,9 +44,9 @@ Exactly three tasks are generated in one coordinated generation operation and re
 
 | Task | Intended demand | Overall eligibility ceiling | Offline minimum English words | Suggested range (not a maximum) |
 |---|---|---:|---:|---:|
-| Task 1 | Basic written communication | A2 | 20 | 30–60 |
-| Task 2 | Developed, connected writing | B2 | 50 | 80–140 |
-| Task 3 | Advanced, nuanced and analytical writing | C2 | 80 | 120–200 |
+| Task 1 | Basic written communication | A2 | 50 | 50–100 |
+| Task 2 | Developed, connected writing | B2 | 240 | 240–420 |
+| Task 3 | Advanced, nuanced and analytical writing | C2 | 500 | 500–800 |
 
 The offline build uses these English-word minimums and suggested ranges. Reassess the values during human-rated calibration.
 
@@ -912,8 +912,8 @@ These references were discussed in prior design work. A fresh live web search wa
 
 | Policy | Current proposal |
 |---|---|
-| Minimum word counts | Task 1: 20; Task 2: 50; Task 3: 80 English words |
-| Suggested ranges | 30–60; 80–140; 120–200 respectively; guidance only, not maximums |
+| Minimum word counts | Task 1: 50; Task 2: 240; Task 3: 500 English words |
+| Suggested ranges | 50–100; 240–420; 500–800 respectively; guidance only, not maximums |
 | Independent-review flag default | `true` |
 | Independent-review flag scope | Task-set admission, language, MWSA, relevance, linguistic evaluation and narrative reports. Primary judgments, validation and targeted repairs stay active. |
 | Retry limits | Two attempts per category, eight dispatches per stage and 80 per attempt |
@@ -932,7 +932,7 @@ The offline build runs in development and test environments only. Keep the produ
 ## 18. Approved operational decisions
 
 - Start the three task evaluations concurrently after saving the original responses. Give each task a separate API session and task-specific context. A completed session signals its durable outcome and releases its resources. Overall classification and reporting begin once all three jobs have settled. A deferred job keeps the barrier open. A required stage failure records a technical result after all sessions have settled and retains sibling outcomes for controlled recovery.
-- Count English with a versioned tokenizer. Count contractions, hyphenated words and decimals as single tokens. The offline thresholds are 20/50/80. Suggested ranges are 30–60, 80–140 and 120–200.
+- Count English with a versioned tokenizer. Count contractions, hyphenated words and decimals as single tokens. The offline thresholds are 50/240/500. Suggested ranges are 50–100, 240–420 and 500–800.
 - Allow two retries or repairs per category. Count all dispatches against limits of eight per stage and 80 per attempt across the parallel sessions and resumed runs. Defer transient requests on their configured route.
 - Use one primary provider/model pair per diagnostic and one optional reviewer pair. Writing's review flag includes narrative reports. Keep review skips, validation, repairs, dispatches, task completion signals and the final classification in the attempt journal.
 - Keep restricted raw audit payloads for 30 days from attempt closure. Keep the metadata journal with the attempt. Learner submissions, accepted evidence and reports follow the attempt's data lifecycle.
